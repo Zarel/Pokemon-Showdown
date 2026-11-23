@@ -328,7 +328,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "OU",
 		doublesTier: "DOU",
 	},
-	petmodderreeonthestreet: {
+	petmodderappletunfan: {
 		tier: "OU",
 		doublesTier: "DOU",
 	},

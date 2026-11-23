@@ -34,6 +34,7 @@ export class RandomHallo extends RandomTeams {
 		const set = this.sampleIfArray(possibleSets);
 		const role = set.role;
 		const movePool: string[] = [];
+		if (petmodder) movePool.push('rubbadubsub')
 		for (const movename of set.movepool) {
 			if (petmodder && movename === 'Rubba Dub Sub') continue;
 			movePool.push(this.dex.moves.get(movename).id);
@@ -47,7 +48,6 @@ export class RandomHallo extends RandomTeams {
 
 		const types = new Set(species.types);
 		const abilities = petmodder ? [species.abilities[0]] : set.abilities!;
-		if (!abilities || !abilities.length) console.log('NO ABILITIES', species.id, petmodder, JSON.stringify(set));
 
 		// Get moves
 		let moves = this.randomMoveset(types, abilities, teamDetails, species, isLead, movePool, species.types[0], role, isDoubles);

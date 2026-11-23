@@ -34,7 +34,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			failskillswap: 1, cantsuppress: 1, breakable: 1, notransform: 1 },
 		onDamagePriority: 1,
 		onDamage(damage, target, source, effect) {
-			if (effect?.effectType === 'Move' && ['headlesshorsemanpumpkinhead'].includes(target.species.id)) {
+			if (effect?.effectType === 'Move' && target.species.id == 'headlesshorsemanpumpkinhead') {
 				this.add('-activate', target, 'ability: Spooky Disguise');
 				this.effectState.busted = true;
 				return 0;
@@ -42,10 +42,11 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		},
 		onCriticalHit(target, source, move) {
 			if (!target) return;
-			if (!['headlesshorsemanpumpkinhead'].includes(target.species.id)) {
+			if (target.species.id !== 'headlesshorsemanpumpkinhead') {
 				return;
 			}
-			const hitSub = target.volatiles['substitute'] && !move.flags['bypasssub'] && !(move.infiltrates && this.gen >= 6);
+			const hitSub = target.volatiles['substitute'] && !move.flags['bypasssub'] &&
+				!(move.infiltrates && this.gen >= 6);
 			if (hitSub) return;
 
 			if (!target.runImmunity(move)) return;
@@ -57,17 +58,17 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 				return;
 			}
 
-			const hitSub = target.volatiles['substitute'] && !move.flags['bypasssub'] && !(move.infiltrates && this.gen >= 6);
+			const hitSub = target.volatiles['substitute'] && !move.flags['bypasssub'] &&
+				!(move.infiltrates && this.gen >= 6);
 			if (hitSub) return;
 
 			if (!target.runImmunity(move)) return;
 			return 0;
 		},
 		onUpdate(pokemon) {
-			if (['headlesshorsemanpumpkinhead'].includes(pokemon.species.id) && this.effectState.busted) {
-				const speciesid = 'Headless Horseman';
-				pokemon.formeChange(speciesid, this.effect, true);
-				this.damage(pokemon.baseMaxhp / 8, pokemon, pokemon, this.dex.species.get(speciesid));
+			if (pokemon.species.id === 'headlesshorsemanpumpkinhead' && this.effectState.busted) {
+				pokemon.formeChange('headlesshorseman', this.effect, true);
+				this.damage(pokemon.baseMaxhp / 8, pokemon, pokemon, this.dex.species.get('headlesshorseman'));
 			}
 		},
 		onSourceAfterFaint(length, target, source, effect) {
@@ -349,10 +350,9 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		gen: 9,
 		rating: 4,
 		flags: {},
-		shortDesc: "Contact attackers become confused and have a 30% chance to become drowsy.",
+		shortDesc: "Attackers making contact have a 30% chance to become drowsy.",
 		onDamagingHit(damage, target, source, move) {
 			if (!this.checkMoveMakesContact(move, source, target)) return;
-			source.addVolatile('confusion', target, this.effect);
 			if (this.randomChance(3, 10) && !source.status && source.runStatusImmunity('slp')) {
 				source.addVolatile('yawn', target, this.effect);
 			}

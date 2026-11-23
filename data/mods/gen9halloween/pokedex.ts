@@ -553,7 +553,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		num: 10037,
 		name: "Yvonneon",
 		types: ["Fairy", "Fire"],
-		baseStats: { hp: 95, atk: 55, def: 85, spa: 120, spd: 135, spe: 60 },
+		baseStats: { hp: 95, atk: 65, def: 75, spa: 120, spd: 135, spe: 60 },
 		abilities: { 0: "Cute Charm", 1: "Moral Support", H: "Pixilate" },
 		heightm: 0,
 		weightkg: 50,
@@ -1009,7 +1009,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		eggGroups: ["Undiscovered"],
 		isNonstandard: "Unobtainable",
 		otherFormes: [
-			"Petmodder-StarPiranhaPlant", "Petmodder-Reeonthestreet", "Petmodder-anaconja", "Petmodder-eggdude", "Petmodder-Cyaneedle",
+			"Petmodder-StarPiranhaPlant", "Petmodder-AppletunFan", "Petmodder-anaconja", "Petmodder-eggdude", "Petmodder-Cyaneedle",
 			"Petmodder-iforgetwhyimhere", "Petmodder-bekama", "Petmodder-AthenaStrive9", "Petmodder-ShadePieD", "Petmodder-Orangesodapop",
 			"Petmodder-Mimik909", "Petmodder-shreyashhy", "Petmodder-Flareth13", "Petmodder-ANinjaDude", "Petmodder-Gaboswampert",
 			"Petmodder-zxgzxg", "Petmodder-Auctoria", "Petmodder-PileOfTrubbish", "Petmodder-KeeganSkymin4444", "Petmodder-desktop-ini",
@@ -1022,7 +1022,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 			"Petmodder-ShunBlight", "Petmodder-Tanny89k", "Petmodder-isAngy", "Petmodder-emikatana"
 		],
 		formeOrder: [
-			"Petmodder", "Petmodder-StarPiranhaPlant", "Petmodder-Reeonthestreet", "Petmodder-anaconja", "Petmodder-eggdude", "Petmodder-Cyaneedle",
+			"Petmodder", "Petmodder-StarPiranhaPlant", "Petmodder-AppletunFan", "Petmodder-anaconja", "Petmodder-eggdude", "Petmodder-Cyaneedle",
 			"Petmodder-iforgetwhyimhere", "Petmodder-bekama", "Petmodder-AthenaStrive9", "Petmodder-ShadePieD", "Petmodder-Orangesodapop",
 			"Petmodder-Mimik909", "Petmodder-shreyashhy", "Petmodder-Flareth13", "Petmodder-ANinjaDude", "Petmodder-Gaboswampert", "Petmodder-zxgzxg",
 			"Petmodder-Auctoria", "Petmodder-PileOfTrubbish", "Petmodder-KeeganSkymin4444", "Petmodder-desktop-ini", "Petmodder-Yvonneon",
@@ -1049,9 +1049,9 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		forme: "StarPiranhaPlant",
 		gen: 9,
 	},
-	petmodderreeonthestreet: {
+	petmodderappletunfan: {
 		num: 10071,
-		name: "Petmodder-Reeonthestreet",
+		name: "Petmodder-AppletunFan",
 		types: ["Grass", "Dragon"],
 		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
 		abilities: { 0: "Ripen" },
@@ -1059,7 +1059,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 50,
 		eggGroups: ["Undiscovered"],
 		baseSpecies: "Petmodder",
-		forme: "Reeonthestreet",
+		forme: "AppletunFan",
 		gen: 9,
 	},
 	petmodderanaconja: {

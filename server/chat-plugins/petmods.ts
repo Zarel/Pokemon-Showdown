@@ -7,6 +7,7 @@
  */
 
 import { FS } from '../../lib';
+import { RUBBA_DUB_SUB_MOVES } from '../../data/mods/gen9halloween/rulesets';
 
 function formatMove(move: Move | string, format: Format) {
 	const dex = Dex.forFormat(format);
@@ -87,7 +88,7 @@ export const commands: Chat.ChatCommands = {
 			inexactMsg = `No Pok\u00e9mon named '${target}' was found in ${format}. Searching for '${searchResults[0].name}' instead.`;
 		}
 		const species = dex.species.get(searchResults[0].name);
-		if (species.id === 'petmodder') throw new Chat.ErrorMessage(`Showing all these sets would nuke the chat, please search each forme individually.`);
+		if (species.id === 'petmodder') throw new Chat.ErrorMessage(`Showing all Petmodder sets would flood the chat, please search each forme individually.`);
 		const movesets = [];
 		const setsToCheck = [species];
 		if (species.otherFormes) setsToCheck.push(...species.otherFormes.map(pkmn => dex.species.get(pkmn)));
@@ -98,6 +99,9 @@ export const commands: Chat.ChatCommands = {
 			const level = data.level;
 			let buf = `<span class="gray">Moves for ${pokemon.name} in ${format.name}:</span><br/>`;
 			buf += `<b>Level</b>: ${level}<br/>`;
+			if (pokemon.id.includes('petmodder')) {
+				buf += `<b>Rubba Dub Sub move:</b> ${RUBBA_DUB_SUB_MOVES[Dex.toID(species.forme)]}`;
+			};
 			for (const set of sets) {
 				if (set.role) buf += `<details class="details"><summary>${set.role}</summary>`;
 				if (dex.gen === 9 && set.teraTypes) {

@@ -367,10 +367,10 @@
 		"level": 80,
 		"sets": [
 			{
-				"role": "Bulky Attacker",
-				"movepool": ["Rubba Dub Sub", "U-turn", "Surf", "Wave Crash", "Earthquake"],
+				"role": "AV Pivot",
+				"movepool": ["Rubba Dub Sub", "Draco Meteor", "U-Turn", "Supercell Slam"],
 				"abilities": ["Victory Star"],
-				"items": ["Leftovers"]
+				"items": ["Assault Vest"]
 			}
 		]
 	},
@@ -422,9 +422,9 @@
 		"level": 80,
 		"sets": [
 			{
-				"role": "Bulky Attacker",
-				"movepool": ["Rubba Dub Sub", "U-turn", "Surf", "Wave Crash", "Earthquake"],
-				"abilities": ["Supreme Overlord"],
+				"role": "Fast Attacker",
+				"movepool": ["Rubba Dub Sub", "Wish", "U-Turn", "Protect"],
+				"abilities": ["Color Change"],
 				"items": ["Leftovers"]
 			}
 		]
@@ -473,7 +473,7 @@
 			}
 		]
 	},
-	"petmodderTheevilmouse": {
+	"petmoddertheevilmouse": {
 		"level": 80,
 		"sets": [
 			{
@@ -572,7 +572,7 @@
 			}
 		]
 	},
-	"petmodderreeonthestreet": {
+	"petmodderappletunfan": {
 		"level": 80,
 		"sets": [
 			{
@@ -638,7 +638,7 @@
 		"sets": [
 			{
 				"role": "Bulky Support",
-				"movepool": ["Sappy Seed", "Storm Swing", "Strength Sap", "Defog"],
+				"movepool": ["Sappy Seed", "Storm Swing", "Synthesis", "Defog"],
 				"abilities": ["Delta Stream"],
 				"items": ["Heavy-Duty Boots"]
 			},
@@ -770,13 +770,13 @@
 		"sets": [
 			{
 				"role": "Choice Item user",
-				"movepool": ["Double-Edge/ Body Slam", "Crunch", "Switcheroo", "U-turn"],
+				"movepool": ["Double-Edge", "Body Slam", "Crunch", "Switcheroo", "U-turn"],
 				"abilities": ["Sticky Hold"],
 				"items": ["Choice Band"]
 			},
 			{
 				"role": "Setup Sweeper",
-				"movepool": ["Swords Dance / Bulk Up", "Disguise Slap", "Crunch", "Drain Punch", "Horn Leech", "Gunk Shot"],
+				"movepool": ["Swords Dance", "Bulk Up", "Disguise Slap", "Crunch", "Drain Punch", "Horn Leech", "Gunk Shot"],
 				"abilities": ["Sticky Hold"],
 				"items": ["Poison Barb"]
 			},
@@ -890,7 +890,7 @@
 		"sets": [
 			{
 				"role": "Bulky Support",
-				"movepool": ["Moonblast", "Lovely Kiss", "Slack Off", "Defog"],
+				"movepool": ["Moonblast", "Lovely Kiss", "Slack Off", "Stealth Rock"],
 				"abilities": ["Princess Power"],
 				"items": ["Eviolite"]
 			},
@@ -1599,6 +1599,395 @@
 				"movepool": ["papelpummel", "Leaf Blade", "U-turn", "Defog"],
 				"abilities": ["Flower Veil"],
 				"items": ["Heavy-Duty Boots"]
+			}
+		]
+	},
+	"stakatakahaunted": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Gyro Ball", "Spirit Shackle", "Trick Room", "Earthquake"],
+				"abilities": ["Doom Room"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"skeletap": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Double-Edge", "Hyper Voice", "Shadow Bone", "Alluring Voice", "Psychic Noise", "Stone Edge"],
+				"abilities": ["Spooky Scary"],
+				"teraTypes": ["Fairy"]
+			},
+			{
+				"role": "Fast Bulky Setup",
+				"movepool": ["Hyper Voice", "Shadow Bone", "Alluring Voice", "Stone Edge", "Fire Punch", "Swords Dance"],
+				"abilities": ["Spooky Scary"],
+				"teraTypes": ["Fairy"]
+			},
+			{
+				"role": "Fast Support",
+				"movepool": ["Body Slam", "Shadow Bone", "Explosion", "Stone Edge", "Stealth Rock", "Fire Punch"],
+				"abilities": ["Lightning Rod"],
+				"teraTypes": ["Fairy", "Normal"]
+			}
+		]
+	},
+	"populate": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Population Bomb", "Beat Up", "U-turn", "Bullet Seed"],
+				"abilities": ["Technician"],
+				"items": ["Loaded Dice"]
+			},
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Power-Up Punch", "Tidy Up", "Knock Off", "Drain Punch", "Body Slam"],
+				"abilities": ["Productive"],
+				"items": ["Life Orb"]
+			},
+			{
+				"role": "Fast Support",
+				"movepool": ["Fake Out", "Rapid Spin", "U-turn", "Toxic"],
+				"abilities": ["Technician"],
+				"items": ["Heavy-Duty Boots"]
+			},
+			{
+				"role": "AV Pivot",
+				"movepool": ["Body Slam", "Knock Off", "U-turn", "Fake Out"],
+				"abilities": ["Productive"],
+				"items": ["Assault Vest"]
+			}
+		]
+	},
+	"ogerponshape": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Ivy Cudgel", "Knock Off", "Superpower", "Play Rough", "Swords Dance"],
+				"abilities": ["Intimidate"],
+				"items": ["Shape Mask"]
+			},
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Ivy Cudgel", "Knock Off", "U-turn", "Synthesis"],
+				"abilities": ["Intimidate"],
+				"items": ["Shape Mask"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Ivy Cudgel", "Knock Off", "Superpower", "Play Rough", "U-turn"],
+				"abilities": ["Intimidate"],
+				"items": ["Shape Mask"]
+			}
+		]
+	},
+	"vessel": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Multi-Attack", "Ice Beam", "Flamethrower", "Work Up"],
+				"abilities": ["MOVE SURVEY"],
+				"items": ["Electric Memory"]
+			},
+			{
+				"role": "Fast Support",
+				"movepool": ["Judgment", "Hex", "Stealth Rock", "Will-O-Wisp"],
+				"abilities": ["MOVE SURVEY"],
+				"items": ["Leftovers"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Judgment", "Shadow Ball", "Knock Off", "Flamethrower"],
+				"abilities": ["MOVE SURVEY"],
+				"items": ["Pixie Plate"]
+			},
+			{
+				"role": "Choice Item user",
+				"movepool": ["Knock Off", "Focus Blast", "Trick", "Poison Jab"],
+				"abilities": ["MOVE SURVEY"],
+				"items": ["Choice Scarf"]
+			}
+		]
+	},
+	"oktobrew": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Cold Ones", "Play Rough", "Knock Off", "Slack Off", "Liquidation", "Taunt"],
+				"abilities": ["Misty Surge"],
+				"teraTypes": ["Steel", "Fire"]
+			},
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Cold Ones", "Play Rough", "Bulk Up", "Knock Off", "Slack Off", "Liquidation", "Ice Punch", "Drain Punch"],
+				"abilities": ["Misty Surge"],
+				"teraTypes": ["Steel", "Fire"]
+			}
+		]
+	},
+	"yvonneon": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Sparkly Swirl", "Flamethrower", "Will-O-Wisp", "Wish", "Protect"],
+				"abilities": ["Moral Support"],
+				"items": ["Heavy-Duty Boots"]
+			},
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Flamethrower", "Draining Kiss", "Will-O-Wisp", "Calm Mind"],
+				"abilities": ["Cute Charm"],
+				"items": ["Leftovers"]
+			},
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Sparkly Swirl", "Flamethrower", "Draining Kiss", "Calm Mind"],
+				"abilities": ["Moral Support"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"pritailor": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Pride Piercer", "Play Rough", "Sacred Sword", "Swords Dance"],
+				"abilities": ["Sharpness"],
+				"items": ["Heavy-Duty Boots"]
+			},
+			{
+				"role": "Fast Bulky Setup",
+				"movepool": ["Pride Piercer", "Sacred Sword", "Encore", "Swords Dance"],
+				"abilities": ["Sharpness"],
+				"items": ["Heavy-Duty Boots"]
+			},
+			{
+				"role": "Choice Item user",
+				"movepool": ["Pride Piercer", "Play Rough", "Sacred Sword", "Leaf Blade"],
+				"abilities": ["Sharpness"],
+				"items": ["Choice Band"]
+			}
+		]
+	},
+	"jackolamp": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Jack Flare", "Shadow Ball", "Volt Switch", "Knock Off", "Thunderbolt", "Hurricane", "Scorching Sands"],
+				"abilities": ["Flame Body"],
+				"teraTypes": ["Fairy"]
+			},
+			{
+				"role": "Fast Support",
+				"movepool": ["Jack Flare", "Shadow Ball", "Volt Switch", "Knock Off", "Will-O-Wisp", "Disable", "Taunt"],
+				"abilities": ["Flame Body"],
+				"teraTypes": ["Fairy"]
+			}
+		]
+	},
+	"grimm": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Choice Item user",
+				"movepool": ["Fiery Dance", "Earth Power", "Overheat", "Fiery Wrath", "Dazzling Gleam"],
+				"abilities": ["Flame Body"],
+				"items": ["Choice Specs"]
+			},
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Flare Blitz", "U-Turn", "Close Combat", "Knock Off", "Blazing Torque", "Drill Run"],
+				"abilities": ["Flame Body"],
+				"items": ["Choice Band"]
+			}
+		]
+	},
+	"grimmnightmareking": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Blazing Torque", "Lava Plume", "Knock Off", "Hex", "Will-O-Wisp", "Spiky Shield", "Spikes"],
+				"abilities": ["Flame Body"],
+				"items": ["Flame Plate"]
+			},
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Fiery Dance", "Earth Power", "Will-O-Wisp", "Substitute"],
+				"abilities": ["Flame Body"],
+				"items": ["Flame Plate"]
+			}
+		]
+	},
+	"melloweed": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Draining Kiss", "Heat Wave", "Taunt", "Calm Mind"],
+				"abilities": ["Misty Surge"],
+				"items": ["Warpweed"]
+			},
+			{
+				"role": "Bulky Support",
+				"movepool": ["Strange Steam", "Heat Wave", "Draining Kiss", "Defog"],
+				"abilities": ["Misty Surge"],
+				"items": ["Warpweed"]
+			},
+			{
+				"role": "Z-Move user",
+				"movepool": ["Body Slam", "Heat Wave", "Draining Kiss", "Happy Hour"],
+				"abilities": ["Pixilate"],
+				"items": ["Normalium Z"]
+			}
+		]
+	},
+	"partiweed": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Z-Move user",
+				"movepool": ["Celebrate", "Chill Out", "Thunderbolt", "Giga Drain"],
+				"abilities": ["Simple"],
+				"items": ["Normalium Z"]
+			},
+			{
+				"role": "Choice Item user",
+				"movepool": ["Volt Switch", "Rising Voltage", "Chill Out", "Leaf Storm"],
+				"abilities": ["Electric Surge"],
+				"items": ["Choice Specs"]
+			}
+		]
+	},
+	"spritzeeblossom": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Calm Mind", "Jaroma", "Moonblast", "Synthesis", "Psychic"],
+				"abilities": ["Flower Veil"],
+				"items": ["Golden Flower"]
+			},
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Weather Ball", "Jaroma", "Moonblast", "Sunny Day"],
+				"abilities": ["Protosynthesis"],
+				"items": ["Golden Flower"]
+			}
+		]
+	},
+	"deviper": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Reflect", "Light Screen", "Glare", "Scald"],
+				"abilities": ["Vash Avay"],
+				"teraTypes": ["Fairy"],
+				"items": ["Light Clay"]
+			},
+			{
+				"role": "Bulky Protect",
+				"movepool": ["Scald", "Flip Turn", "Vish", "Protect"],
+				"abilities": ["Vash Avay"],
+				"teraTypes": ["Fairy"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"bangoose": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Bunk Shot", "Double-Edge", "Close Combat", "U-turn"],
+				"abilities": ["Phlegm Plaster", "Toxic Debris"],
+				"items": ["Heavy-Duty Boots"]
+			}
+		]
+	},
+	"harvinvid": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Crow Feast", "Crunch", "Roost", "Spirit Break", "Taunt"],
+				"abilities": ["Parental Bond"],
+				"teraTypes": ["Fire", "Ground"]
+			},
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Crow Feast", "Crunch", "Roost", "Spirit Break", "Sucker Punch", "Shadow Claw"],
+				"abilities": ["Parental Bond"],
+				"teraTypes": ["Ground", "Poison"]
+			}
+		]
+	},
+	"scaredoe": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Nasty Plot", "Glare", "Hex", "Leaf Storm"],
+				"abilities": ["Decoy"],
+				"items": ["Leftovers"]
+			},
+			{
+				"role": "Choice Item user",
+				"movepool": ["Shadow Ball", "Psychic", "Leaf Storm", "Dark Pulse"],
+				"abilities": ["Decoy"],
+				"items": ["Choice Scarf", "Choice Specs"]
+			}
+		]
+	},
+	"roaringknight": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Night Slash", "Volt Switch", "Sacred Sword", "Psycho Cut", "X-Scissor", "Horn Leech", "Ice Punch", "Taunt"],
+				"abilities": ["Swoon"],
+				"teraTypes": ["Fairy"]
+			}
+		]
+	},
+	"anathemoth": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Quiver Dance", "Sludge Wave", "Bug Buzz", "Fiery Wrath", "Flamethrower"],
+				"abilities": ["Corrupting Powder"],
+				"items": ["Heavy-Duty Boots", "Leftovers", "Weakness Policy"]
+			},
+			{
+				"role": "Bulky Support",
+				"movepool": ["Toxic Spikes", "Sludge Wave", "Memento", "Knock Off"],
+				"abilities": ["Corrupting Powder"],
+				"items": ["Heavy-Duty Boots"]
+			}
+		]
+	},
+	"quiverqueen": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Shadow Fell", "Dragon Pulse", "Moonblast", "Mystical Fire", "Quiver Dance"],
+				"abilities": ["Protosynthesis"],
+				"items": ["Life Orb"]
 			}
 		]
 	}
