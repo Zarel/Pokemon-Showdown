@@ -315,7 +315,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		flags: { breakable: 1 }, // TODO check breakable
 		name: "Aura Guard",
 		rating: 3.5,
-		num: 319,
+		num: 317,
 	},
 	baddreams: {
 		onResidualOrder: 28,
@@ -1312,7 +1312,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		flags: {},
 		name: "Fire Mane",
 		rating: 3.5,
-		num: 316,
+		num: 315,
 	},
 	flamebody: {
 		onDamagingHit(damage, target, source, move) {
@@ -2567,7 +2567,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		flags: {},
 		name: "Mega Sol",
 		rating: 3,
-		num: 315,
+		num: 314,
 		// Partially implemented in Pokemon.effectiveWeather() in sim/pokemon.ts
 	},
 	merciless: {
@@ -4472,7 +4472,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		flags: {},
 		name: "Spicy Spray",
 		rating: 3,
-		num: 318,
+		num: 316,
 	},
 	stakeout: {
 		onModifyAtkPriority: 5,
