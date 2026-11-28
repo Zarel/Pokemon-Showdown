@@ -1480,6 +1480,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 			shortDesc: null, // NEEDS TRANSLATION
 		},
 	},
+	premiumgrade: {
+		name: null, // NEEDS TRANSLATION
+		shortDesc: null, // NEEDS TRANSLATION
+	},
 	pressure: {
 		name: "プレッシャー",
 		// Official flavor text: "プレッシャーを あたえて 相手の 使う 技の ＰＰを 多く 減らす。"

@@ -1461,6 +1461,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 			shortDesc: null, // NEEDS TRANSLATION
 		},
 	},
+	premiumgrade: {
+		name: null, // NEEDS TRANSLATION
+		shortDesc: null, // NEEDS TRANSLATION
+	},
 	pressure: {
 		name: "Erzwinger",
 		// Official flavor text: "Zwingt Gegner dazu, beim Einsatz von Attacken mehr AP zu verbrauchen."

@@ -1470,6 +1470,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 			shortDesc: null, // NEEDS TRANSLATION
 		},
 	},
+	premiumgrade: {
+		name: null, // NEEDS TRANSLATION
+		shortDesc: null, // NEEDS TRANSLATION
+	},
 	pressure: {
 		name: "Pression",
 		// Official flavor text: "Met la pression à l’adversaire pour le forcer à dépenser plus de PP."

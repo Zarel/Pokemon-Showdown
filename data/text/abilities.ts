@@ -1352,6 +1352,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 			shortDesc: "This Pokemon's non-damaging moves have their priority increased by 1.",
 		},
 	},
+	premiumgrade: {
+		name: "Premium Grade",
+		shortDesc: "On switch-in, this Pokemon's Special Attack is raised by 1 stage. Once per battle.",
+	},
 	pressure: {
 		name: "Pressure",
 		desc: "If this Pokemon is the target of an opposing Pokemon's move, that move loses one additional PP. Imprison, Snatch, and Tera Blast also lose one additional PP when used by an opposing Pokemon, but Sticky Web does not.",

@@ -3435,6 +3435,18 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		rating: 4,
 		num: 158,
 	},
+	premiumgrade: {
+		isNonstandard: "Future",
+		onStart(pokemon) {
+			if (pokemon.sushiBoost) return;
+			pokemon.sushiBoost = true;
+			this.boost({ spa: 1 }, pokemon);
+		},
+		flags: {},
+		name: "Premium Grade",
+		rating: 3.5,
+		num: 318,
+	},
 	pressure: {
 		onStart(pokemon) {
 			this.add('-ability', pokemon, 'Pressure');

@@ -1461,6 +1461,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 			shortDesc: null, // NEEDS TRANSLATION
 		},
 	},
+	premiumgrade: {
+		name: null, // NEEDS TRANSLATION
+		shortDesc: null, // NEEDS TRANSLATION
+	},
 	pressure: {
 		name: "프레셔",
 		// Official flavor text: "프레셔를 줘서 상대가 쓰는 기술의 PP를 많이 줄인다."

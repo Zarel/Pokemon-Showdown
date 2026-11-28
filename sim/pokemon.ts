@@ -283,6 +283,8 @@ export class Pokemon {
 	shieldBoost: boolean;
 	syrupTriggered: boolean;
 	stellarBoostedTypes: string[];
+	// Champions only
+	sushiBoost: boolean;
 
 	/** Have this pokemon's Start events run yet? (Start events run every switch-in) */
 	isStarted: boolean;
@@ -502,6 +504,7 @@ export class Pokemon {
 		this.shieldBoost = false;
 		this.syrupTriggered = false;
 		this.stellarBoostedTypes = [];
+		this.sushiBoost = false;
 		this.isStarted = false;
 		this.duringMove = false;
 
