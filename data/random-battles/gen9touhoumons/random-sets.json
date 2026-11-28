@@ -1,0 +1,1818 @@
+{
+	"reimuhakurei": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Dream Seal", "Aura Sphere", "Calm Mind", "Recover", "Stored Power"],
+				"abilities": ["Purifying Salt"],
+				"items": ["Kee Berry", "Leftovers"]
+			},
+			{
+				"role": "Bulky Support",
+				"movepool": ["Dream Seal", "Thunderous Kick", "Recover", "Defog", "Thunder Wave"],
+				"abilities": ["Purifying Salt"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"marisakirisame": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Double-Edge", "Flare Blitz", "Overheat", "Light of Ruin", "Knock Off", "U-turn", "Ice Beam", "Taunt", "Stealth Rock"],
+				"abilities": ["Reckless"],
+				"items": ["Heavy-Duty Boots"]
+			},
+			{
+				"role": "Fast Support",
+				"movepool": ["Overheat", "Stealth Rock", "Toxic", "Ice Beam", "Baton Pass"],
+				"abilities": ["Magician"],
+				"items": ["Eject Pack"]
+			}
+		]
+	},
+	"rumia": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Knock Off", "Pursuit", "Play Rough", "Superpower", "Iron Head"],
+				"abilities": ["Dark Aura"],
+				"items": ["Choice Scarf", "Choice Band"]
+			},
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Knock Off", "Play Rough", "Moonlight", "Bulk Up"],
+				"abilities": ["Dark Border"],
+				"items": ["Chople Berry", "Leftovers"]
+			}
+		]
+	},
+	"cirno": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Blizzard", "Freeze-Dry", "Moonblast", "Surf", "Ice Shard", "Snowscape"],
+				"abilities": ["Slush Rush"],
+				"items": ["Life Orb"]
+			}
+		]
+	},
+	"hongmeiling": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Dragon Dance", "Close Combat", "Dragon Claw", "Meteor Mash", "Knock Off", "Outrage"],
+				"abilities": ["Comatose"],
+				"items": ["Life Orb"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Close Combat", "Outrage", "U-turn", "Meteor Mash", "Knock Off"],
+				"abilities": ["Sand Rush"],
+				"items": ["Choice Scarf"]
+			}
+		]
+	},
+	"patchouliknowledge": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Mist Ball", "Moongeist Beam", "Blue Flare", "Energy Ball", "Flash Cannon", "Earth Power", "Extrasensory"],
+				"abilities": ["Anemic"],
+				"items": ["Life Orb"]
+			}
+		]
+	},
+	"sakuyaizayoi": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Bulky Setup",
+				"movepool": ["Silver Dagger", "Bitter Blade", "Tidy Up", "Knock Off", "Spikes"],
+				"abilities": ["Maid's Trick"],
+				"items": ["Heavy-Duty Boots", "Air Balloon"]
+			}
+		]
+	},
+	"remiliascarlet": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Brave Bird", "Sucker Punch", "Fire Blast", "Strength Sap"],
+				"abilities": ["Vampirism"],
+				"items": ["Heavy-Duty Boots", "Sky Plate", "Life Orb"]
+			},
+			{
+				"role": "Fast Support",
+				"movepool": ["Brave Bird", "Crunch", "Defog", "Strength Sap"],
+				"abilities": ["Vampirism"],
+				"items": ["Heavy-Duty Boots"]
+			},
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Hurricane", "Dark Pulse", "Nasty Plot", "Strength Sap", "Substitute"],
+				"abilities": ["Vampirism"],
+				"items": ["Heavy-Duty Boots"]
+			}
+		]
+	},
+	"flandrescarlet": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Forbidden Barrage", "Searing Shot", "Scorching Sands", "Flame Charge", "Power Gem", "Fire Lash"],
+				"abilities": ["Mold Breaker"],
+				"items": ["Choice Specs", "Heavy-Duty Boots", "Life Orb"]
+			}
+		]
+	},
+	"lettywhiterock": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Blizzard", "Freeze-Dry", "Aurora Veil", "Body Press", "Toxic"],
+				"abilities": ["Snow Warning"],
+				"items": ["Heavy-Duty Boots", "Light Clay"]
+			}
+		]
+	},
+	"chen": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Support",
+				"movepool": ["Fake Out", "Rapid Spin", "Tail Slap", "Bite", "Rock Blast"],
+				"abilities": ["Technician"],
+				"items": ["Heavy-Duty Boots", "Loaded Dice"]
+			}
+		]
+	},
+	"alicemargatroid": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Psychic Noise", "Flash Cannon", "Recover", "Spikes", "Ice Beam", "Aura Sphere"],
+				"abilities": ["Analytic"],
+				"items": ["Leftovers", "Colbur Berry"]
+			}
+		]
+	},
+	"lilywhite": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "AV Pivot",
+				"movepool": ["Leaf Storm", "Nature's Madness", "U-turn", "Hidden Power [Fire]", "Springtide Storm"],
+				"abilities": ["Regenerator", "Grassy Surge"],
+				"items": ["Assault Vest"]
+			},
+			{
+				"role": "Fast Support",
+				"movepool": ["Leaf Storm", "Nature's Madness", "Defog", "Wish", "Teleport", "U-turn"],
+				"abilities": ["Regenerator", "Grassy Surge"],
+				"items": ["Leftovers"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Leaf Storm", "U-turn", "Springtide Storm", "Nature's Madness", "Giga Drain"],
+				"abilities": ["Grassy Surge"],
+				"items": ["Choice Scarf"]
+			}
+		]
+	},
+	"lyricaprismriver": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Support",
+				"movepool": ["Torch Song", "Hex", "Will-O-Wisp", "Pain Split"],
+				"abilities": ["Soundproof"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"lunasaprismriver": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Hex", "Moonblast", "Parting Shot", "Memento", "Toxic"],
+				"abilities": ["Shadow Shield"],
+				"items": ["Heavy-Duty Boots"]
+			}
+		]
+	},
+	"merlinprismriver": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Shadow Ball", "Thunder Wave", "Substitute", "Boomburst", "Taunt"],
+				"abilities": ["Berserk"],
+				"items": ["Salac Berry", "Leftovers", "Throat Spray"]
+			}
+		]
+	},
+	"youmukonpaku": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Sacred Sword", "Shadow Claw", "Ice Spinner", "Swords Dance", "Phantom Force"],
+				"abilities": ["Bulletproof"],
+				"items": ["Life Orb", "Focus Sash"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Sacred Sword", "Shadow Claw", "Ice Spinner", "U-turn", "Chilly Reception"],
+				"abilities": ["Bulletproof"],
+				"items": ["Choice Band"]
+			}
+		]
+	},
+	"cirnotanned": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Ice Beam", "Triple Axel", "Solar Beam", "Solar Blade", "Trailblaze", "Weather Ball"],
+				"abilities": ["Drought"],
+				"items": ["Summer Backdoor"]
+			}
+		]
+	},
+	"yuyukosaigyouji": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Astral Barrage", "Moonblast", "Giga Drain", "Psychic Noise", "Stun Spore"],
+				"abilities": ["Netherworld's Spring", "Gluttony"],
+				"items": ["Sitrus Berry", "Custap Berry", "Choice Specs"]
+			}
+		]
+	},
+	"ranyakumo": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Psychic", "Psychic Fangs", "Fire Blast", "Ice Beam", "Thunderbolt", "Rapid Spin", "Extreme Speed", "Spin Out", "Crunch", "U-turn", "Healing Wish"],
+				"abilities": ["Download"],
+				"items": ["Choice Scarf", "Life Orb", "Heavy-Duty Boots"]
+			},
+			{
+				"role": "Fast Support",
+				"movepool": ["Stored Power", "Flamethrower", "Rapid Spin", "Stealth Rock", "Healing Wish", "Extreme Speed", "Ice Beam"],
+				"abilities": ["Fluffy"],
+				"items": ["Weakness Policy"]
+			},
+			{
+				"role": "Bulky Support",
+				"movepool": ["Light Screen", "Reflect", "Psychic Fangs", "Flamethrower", "Rapid Spin"],
+				"abilities": ["Fluffy"],
+				"items": ["Light Clay"]
+			}
+		]
+	},
+	"yukariyakumo": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Psychic Noise", "Dark Pulse", "Earth Power", "Glare"],
+				"abilities": ["Intimidate"],
+				"items": ["Leftovers"]
+			},
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Psychic Noise", "Dark Pulse", "Earth Power", "Switcheroo", "Steel Beam"],
+				"abilities": ["Intimidate"],
+				"items": ["Choice Specs", "Choice Scarf"]
+			}
+		]
+	},
+	"suikaibuki": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Circle Throw", "Earthquake", "Flare Blitz", "Megahorn", "Close Combat", "Will-O-Wisp", "Lava Plume", "Earth Power", "Infernal Parade", "Stealth Rock"],
+				"abilities": ["Demon Parade"],
+				"items": ["Sitrus Berry", "Leftovers"]
+			},
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Drain Punch", "Earthquake", "Play Rough", "Drink Up", "Flare Blitz"],
+				"abilities": ["Misty Surge"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"daiyousei": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Moonblast", "Surf", "Giga Drain", "Ice Beam", "Nasty Plot"],
+				"abilities": ["Misty Step"],
+				"items": ["Life Orb"]
+			}
+		]
+	},
+	"koakuma": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Support",
+				"movepool": ["Tailwind", "Destiny Bond", "Dark Pulse", "Ice Beam", "Will-O-Wisp"],
+				"abilities": ["Prankster"],
+				"items": ["Focus Sash", "Eject Button"]
+			}
+		]
+	},
+	"wrigglenightbug": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Bug Buzz", "Fire Blast", "Meteor Beam", "Quiver Dance"],
+				"abilities": ["Opportunist"],
+				"items": ["Power Herb"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["U-turn", "First Impression", "High Jump Kick", "Knock Off", "Attack Order"],
+				"abilities": ["Swarm"],
+				"items": ["Heavy-Duty Boots", "Choice Band"]
+			}
+		]
+	},
+	"mystialorelei": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Support",
+				"movepool": ["Psychic Noise", "Toxic", "Roost", "U-turn", "Defog"],
+				"abilities": ["Night Song"],
+				"items": ["Heavy-Duty Boots"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Brave Bird", "Knock Off", "Roost", "Poison Jab", "U-turn"],
+				"abilities": ["Tough Claws"],
+				"items": ["Heavy-Duty Boots"]
+			}
+		]
+	},
+	"keine": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Tachyon Cutter", "Draco Meteor", "Earth Power", "Volt Switch", "Moonlight", "Earthquake", "Thunderbolt", "Dragon Pulse"],
+				"abilities": ["Were-Hakutaku"],
+				"items": ["Expert Belt", "Leftovers"]
+			}
+		]
+	},
+	"tewiinaba": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Play Rough", "Double-Edge", "Hammer Arm", "Spikes", "Fake Out"],
+				"abilities": ["Huge Power"],
+				"items": ["Silk Scarf", "Fairy Feather"]
+			}
+		]
+	},
+	"reiseninaba": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Lunatic Bullet", "Freezing Glare", "Overdrive", "Volt Switch", "Signal Beam", "U-turn", "Psychic Noise"],
+				"abilities": ["Psychic Surge"],
+				"items": ["Twisted Spoon"]
+			}
+		]
+	},
+	"eirinyagokoro": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Knock Off", "Nerve Poison", "Recover", "Toxic", "Thousand Arrows"],
+				"abilities": ["Brain of the Moon"],
+				"items": ["Heavy-Duty Boots"]
+			},
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Thousand Arrows", "Swords Dance", "Cosmic Power", "Recover", "Knock Off", "Toxic"],
+				"abilities": ["Brain of the Moon"],
+				"items": ["Black Sludge"]
+			}
+		]
+	},
+	"kaguyahouraisan": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Moonblast", "Mystical Fire", "Stealth Rock", "Recover", "Power Gem", "Burning Bulwark"],
+				"abilities": ["Magic Guard"],
+				"items": ["Life Orb"]
+			}
+		]
+	},
+	"fujiwaranomokou": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "AV Pivot",
+				"movepool": ["Flare Blitz", "High Jump Kick", "Wild Charge", "Blaze Kick", "Mach Punch", "Brave Bird", "Explosion"],
+				"abilities": ["Regenerator"],
+				"items": ["Assault Vest"]
+			},
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Flare Blitz", "High Jump Kick", "Mach Punch", "Wild Charge", "Blaze Kick", "Defog"],
+				"abilities": ["Regenerator"],
+				"items": ["Choice Band", "Life Orb", "Heavy-Duty Boots"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Flare Blitz", "High Jump Kick", "Wild Charge", "Defog", "Explosion"],
+				"abilities": ["Regenerator"],
+				"items": ["Choice Scarf"]
+			}
+		]
+	},
+	"medicinemelancholy": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Nerve Poison", "Toxic Spikes", "Body Press", "Strength Sap"],
+				"abilities": ["Poison Point", "Liquid Ooze"],
+				"items": ["Black Sludge", "Rocky Helmet"]
+			},
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Nerve Poison", "Body Press", "Acid Armor", "Strength Sap", "Sludge Bomb"],
+				"abilities": ["Soul Heart", "Poison Point"],
+				"items": ["Black Sludge"]
+			}
+		]
+	},
+	"ayashameimaru": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Support",
+				"movepool": ["Taunt", "Brave Bird", "Leaf Storm", "Bleakwind Storm", "Knock Off", "Foul Play", "U-turn", "Defog", "Roost", "Thunder"],
+				"abilities": ["Infiltrator"],
+				"items": ["Heavy-Duty Boots"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Brave Bird", "Foul Play", "U-turn", "Brick Break", "Switcheroo", "Knock Off"],
+				"abilities": ["Infiltrator"],
+				"items": ["Choice Band"]
+			}
+		]
+	},
+	"yuukakazami": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "AV Pivot",
+				"movepool": ["Power Whip", "Headlong Rush", "Temper Flare", "Zap Cannon", "Fleur Cannon", "Seed Flare", "Earthquake"],
+				"abilities": ["Flower Veil"],
+				"items": ["Assault Vest"]
+			},
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Power Whip", "Headlong Rush", "Temper Flare", "Bulk Up", "Superpower"],
+				"abilities": ["Flower Veil"],
+				"items": ["Leftovers", "Occa Berry"]
+			}
+		]
+	},
+	"komachionozuka": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Spirit Shackle", "Liquidation", "Slack Off", "Yawn", "Court Change"],
+				"abilities": ["Unaware"],
+				"items": ["Heavy-Duty Boots"]
+			},
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Aqua Cutter", "Spirit Shackle", "Swords Dance", "Slack Off"],
+				"abilities": ["Sharpness"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"eikishiki": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Judgment", "Wood Hammer", "Fire Blast", "Shadow Ball", "Psychic", "Dazzling Gleam", "Focus Blast"],
+				"abilities": ["Black and White"],
+				"items": ["Icicle Plate", "Pixie Plate", "Zap Plate"]
+			},
+			{
+				"role": "AV Pivot",
+				"movepool": ["Judgment", "Focus Blast", "Leaf Blade", "Sacred Sword", "Shadow Ball", "Fire Blast", "Dazzling Gleam", "Thunder Punch"],
+				"abilities": ["Black and White"],
+				"items": ["Assault Vest"]
+			}
+		]
+	},
+	"ikunagae": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Support",
+				"movepool": ["Rapid Spin", "Discharge", "Revelation Dance", "Fiery Dance", "Recover"],
+				"abilities": ["Levitate", "Multiscale"],
+				"items": ["Heavy-Duty Boots", "Leftovers"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Thunderbolt", "Revelation Dance", "Draco Meteor", "Fiery Dance", "Recover", "Rapid Spin"],
+				"abilities": ["Levitate"],
+				"items": ["Life Orb"]
+			},
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Dragon Dance", "Supercell Slam", "Dragon Ascent", "Dragon Claw"],
+				"abilities": ["Levitate", "Multiscale"],
+				"items": ["Heavy-Duty Boots", "Life Orb"]
+			}
+		]
+	},
+	"tenshihinanawi": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Morning Sun", "Mighty Cleave", "Earthquake", "Stealth Rock", "Swords Dance"],
+				"abilities": ["Sword of Hisou"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"kisume": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Shell Smash", "Stone Edge", "Sucker Punch", "Flare Blitz"],
+				"abilities": ["Guts"],
+				"items": ["Flame Orb"]
+			}
+		]
+	},
+	"yamamekurodani": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Support",
+				"movepool": ["Sticky Web", "Stealth Rock", "Toxic Spikes", "Taunt", "U-turn", "Knock Off"],
+				"abilities": ["Dexterity"],
+				"items": ["Focus Sash"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["U-turn", "First Impression", "Gunk Shot", "Knock Off", "Stone Edge", "Sticky Web", "Stomping Tantrum"],
+				"abilities": ["Stakeout"],
+				"items": ["Heavy-Duty Boots", "Life Orb", "Choice Band"]
+			}
+		]
+	},
+	"parseemizuhashi": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Spectral Thief", "Foul Play", "Recover", "Parting Shot"],
+				"abilities": ["Jealous"],
+				"items": ["Rocky Helmet", "Leftovers"]
+			}
+		]
+	},
+	"yuugihoshiguma": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "AV Pivot",
+				"movepool": ["Mach Punch", "Close Combat", "Earthquake", "Stone Edge", "Steam Eruption"],
+				"abilities": ["Sand Stream"],
+				"items": ["Assault Vest"]
+			},
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Rock Slide", "Close Combat", "Steam Eruption", "Strange Steam", "Earth Power"],
+				"abilities": ["Sheer Force"],
+				"items": ["Life Orb"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Close Combat", "Stone Edge", "Surging Strikes", "Megahorn", "Stealth Rock"],
+				"abilities": ["Mold Breaker"],
+				"items": ["Choice Scarf"]
+			}
+		]
+	},
+	"satorikomeiji": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Substitute", "Psychic Noise", "Amnesia", "Barrier"],
+				"abilities": ["Recollection"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"rinkaenbyou": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Shadow Ball", "Overheat", "Taunt", "Flamethrower", "Stealth Rock", "Rapid Spin"],
+				"abilities": ["Infiltrator"],
+				"items": ["Heavy-Duty Boots", "Life Orb"]
+			},
+			{
+				"role": "Fast Support",
+				"movepool": ["Fire Blast", "Baton Pass", "Stealth Rock", "Rapid Spin", "Will-O-Wisp", "Substitute"],
+				"abilities": ["Infiltrator"],
+				"items": ["Heavy-Duty Boots"]
+			}
+		]
+	},
+	"utsuhoreiuji": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Roost", "Fusion Flare", "Brave Bird", "Fusion Bolt", "Jump Kick", "Sunsteel Strike", "Overheat", "Flare Blitz", "Taunt", "Thunder Wave"],
+				"abilities": ["Klutz"],
+				"teraTypes": ["???"]
+			}
+		]
+	},
+	"koishikomeiji": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Bulky Setup",
+				"movepool": ["Psychic Noise", "Stored Power", "Calm Mind", "Encore", "Draining Kiss", "U-turn", "Petal Dance"],
+				"abilities": ["Unaware", "Delusion"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"nazrin": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Support",
+				"movepool": ["Stealth Rock", "Earth Power", "Make It Rain", "Iron Head", "Parting Shot", "Spikes"],
+				"abilities": ["Lightning Rod"],
+				"items": ["Leftovers", "Heavy-Duty Boots"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Make It Rain", "Earth Power", "Volt Switch", "Spikes", "Stealth Rock"],
+				"abilities": ["Lightning Rod"],
+				"items": ["Choice Specs"]
+			}
+		]
+	},
+	"kogasatatara": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Wave Crash", "Aqua Jet", "Play Rough", "Swords Dance"],
+				"abilities": ["Surprise"],
+				"items": ["Mystic Water", "Heavy-Duty Boots", "Lum Berry"]
+			},
+			{
+				"role": "Fast Support",
+				"movepool": ["Wave Crash", "Play Rough", "Defog", "U-turn", "Light Screen", "Reflect"],
+				"abilities": ["Surprise"],
+				"items": ["Heavy-Duty Boots", "Light Clay"]
+			}
+		]
+	},
+	"ichirinkumoi": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Bulk Up", "Cloud Fist", "Hammer Arm", "Bullet Punch", "Defog"],
+				"abilities": ["Summon Nyuudou"],
+				"items": ["Punching Glove", "Leftovers"]
+			}
+		]
+	},
+	"minamitsumurasa": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Wave Crash", "Poltergeist", "Ice Spinner", "Anchor Shot"],
+				"abilities": ["Steelworker", "Watery Grave"],
+				"items": ["Choice Band", "Choice Scarf"]
+			}
+		]
+	},
+	"shoutoramaru": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Dazzling Gleam", "Thunderbolt", "Ice Fang", "Super Fang", "Spirit Break", "Zing Zap", "Swords Dance", "Psychic Fangs"],
+				"abilities": ["Pressure"],
+				"items": ["Jeweled Pagoda"]
+			}
+		]
+	},
+	"byakurenhijiri": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Close Combat", "Psycho Boost", "Night Slash", "Forbidden Barrage", "Victory Dance", "Aeroblast", "Zen Headbutt"],
+				"abilities": ["Devil's Recitation", "Inner Focus"],
+				"items": ["Life Orb"]
+			}
+		]
+	},
+	"nuehoujuu": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Spirit Shackle", "Glare", "Hex", "Foul Play", "Knock Off", "Discharge"],
+				"abilities": ["Undefined Defense"],
+				"teraTypes": ["Fire"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"kyoukokasodani": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Boomburst", "Focus Blast", "Shadow Ball", "Fake Out", "Stealth Rock"],
+				"abilities": ["Echo"],
+				"items": ["Throat Spray"]
+			}
+		]
+	},
+	"yoshikamiyako": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Bulk Up", "Poison Jab", "Shadow Claw", "Recover", "Shadow Sneak", "Knock Off"],
+				"abilities": ["Heal by Desire"],
+				"items": ["Black Sludge", "Rocky Helmet"]
+			}
+		]
+	},
+	"seigakaku": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Support",
+				"movepool": ["Revival Blessing", "Nasty Plot", "Dark Pulse", "Flamethrower", "Ice Beam"],
+				"abilities": ["Infiltrator"],
+				"items": ["Leppa Berry"]
+			}
+		]
+	},
+	"soganotojiko": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Thunderbolt", "Shadow Ball", "Volt Switch", "Psychic Noise"],
+				"abilities": ["Levitate"],
+				"items": ["Choice Specs"]
+			},
+			{
+				"role": "Fast Bulky Setup",
+				"movepool": ["Thunderbolt", "Shadow Ball", "Calm Mind", "Pain Split"],
+				"abilities": ["Levitate"],
+				"items": ["Life Orb"]
+			}
+		]
+	},
+	"mononobenofuto": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Stealth Rock", "Defog", "Will-O-Wisp", "Rest", "Surf", "Fire Blast"],
+				"abilities": ["Natural Cure"],
+				"items": ["Heavy-Duty Boots"]
+			},
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Water Plates", "Blaze Kick", "Aqua Jet", "Stealth Rock", "Will-O-Wisp"],
+				"abilities": ["Super Luck"],
+				"items": ["Scope Lens"]
+			}
+		]
+	},
+	"toyosatomiminomiko": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "AV Pivot",
+				"movepool": ["Close Combat", "Spirit Break", "Discharge", "Rapid Spin", "Psychic Noise"],
+				"abilities": ["Soundproof"],
+				"items": ["Assault Vest"]
+			},
+			{
+				"role": "Fast Bulky Setup",
+				"movepool": ["Swords Dance", "Close Combat", "Spirit Break", "Thunder Punch", "Rapid Spin"],
+				"abilities": ["Soundproof"],
+				"items": ["Lum Berry"]
+			}
+		]
+	},
+	"hatanokokoro": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Origin Pulse", "Triple Axel", "Heat Wave", "Poltergeist", "Wildbolt Storm", "Stone Edge"],
+				"abilities": ["Libero"],
+				"items": ["Choice Scarf"]
+			},
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Dragon Dance", "Poltergeist", "Triple Axel", "Close Combat"],
+				"abilities": ["Libero"],
+				"items": ["Mask of Hope"]
+			}
+		]
+	},
+	"mamizoufutatsuiwa": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Transform", "Stealth Rock", "Drum Beating", "Rest"],
+				"abilities": ["Solid Rock"],
+				"items": ["Chesto Berry"]
+			},
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Drum Beating", "Body Slam", "Stone Edge", "Belly Drum"],
+				"abilities": ["Solid Rock"],
+				"items": ["Sitrus Berry"]
+			}
+		]
+	},
+	"wakasagihime": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Water Spout", "Ice Beam", "Headlong Rush", "Rain Dance", "Flip Turn", "Hydro Pump"],
+				"abilities": ["Swift Swim"],
+				"items": ["Heavy-Duty Boots"]
+			}
+		]
+	},
+	"sekibanki": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Night Slash", "Shadow Ball", "Fire Blast", "Mind Blown", "Pain Split", "Will-O-Wisp"],
+				"abilities": ["Intimidate"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"kagerouimaizumi": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Crunch", "Hyper Fang", "Fire Fang", "Sucker Punch"],
+				"abilities": ["Strong Jaw"],
+				"items": ["Choice Band"]
+			},
+			{
+				"role": "Bulky Support",
+				"movepool": ["Knock Off", "Moonlight", "Super Fang", "Taunt"],
+				"abilities": ["Fluffy"],
+				"items": ["Heavy-Duty Boots"]
+			}
+		]
+	},
+	"yatsuhashitsukumo": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Bulky Setup",
+				"movepool": ["Calm Mind", "Thunder Cage", "Hyper Voice", "Hidden Power [Grass]"],
+				"abilities": ["Motor Drive"],
+				"items": ["Air Balloon"]
+			}
+		]
+	},
+	"benbentsukumo": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Thunder Cage", "Hyper Voice", "Wish", "Protect"],
+				"abilities": ["Volt Absorb"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"seijakijin": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Overheat", "Close Combat", "Knock Off", "Dark Pulse", "U-turn", "Taunt"],
+				"abilities": ["Contrary"],
+				"items": ["Bright Powder"]
+			}
+		]
+	},
+	"shinmyoumarusukuna": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Gigaton Hammer", "Spirit Break", "Sacred Sword", "Ice Hammer", "Spikes"],
+				"abilities": ["Grow Bigger"],
+				"items": ["Leftovers", "Life Orb"]
+			}
+		]
+	},
+	"raikohorikawa": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Thunderclap", "Boomburst", "Drum Beating", "Defog"],
+				"abilities": ["Lightning Rod", "Pristine Beat"],
+				"items": ["Magnet", "Heavy-Duty Boots", "Metronome"]
+			}
+		]
+	},
+	"shizuhaaki": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Grav Apple", "Leaf Storm", "High Jump Kick", "Knock Off", "Heat Wave", "Poison Jab", "U-turn", "Tailwind"],
+				"abilities": ["Wind Rider"],
+				"items": ["Life Orb"]
+			}
+		]
+	},
+	"minorikoaki": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Apple Acid", "Earth Power", "Stealth Rock", "Synthesis"],
+				"abilities": ["Sap Sipper", "Harvest"],
+				"items": ["Leftovers", "Occa Berry", "Sitrus Berry"]
+			}
+		]
+	},
+	"hinakagiyama": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Pain Split", "Mortal Spin", "U-turn", "Dark Pulse", "Sludge Bomb", "Fire Blast"],
+				"abilities": ["Flare Boost"],
+				"items": ["Flame Orb"]
+			}
+		]
+	},
+	"nitorikawashiro": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Hydro Pump", "Ice Beam", "Flash Cannon", "Rain Dance", "Volt Switch"],
+				"abilities": ["Swift Swim"],
+				"items": ["Life Orb"]
+			},
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Shift Gear", "Super Scope 3d", "Missile", "Ice Beam", "Supercell Slam"],
+				"abilities": ["Transistor"],
+				"items": ["Life Orb"]
+			}
+		]
+	},
+	"momijiinubashiri": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Swords Dance", "Close Combat", "Behemoth Blade", "Extreme Speed"],
+				"abilities": ["Guard Dog"],
+				"items": ["Life Orb", "Lum Berry"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Close Combat", "Behemoth Blade", "Extreme Speed", "Bite", "Thunder Fang"],
+				"abilities": ["Strong Jaw"],
+				"items": ["Choice Band"]
+			}
+		]
+	},
+	"sanaekochiya": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Wish", "Hurricane", "Weather Ball", "Protect"],
+				"abilities": ["Drizzle"],
+				"items": ["Heavy-Duty Boots"]
+			},
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Healing Wish", "Hurricane", "Weather Ball", "Thunder"],
+				"abilities": ["Drizzle"],
+				"items": ["Choice Specs"]
+			}
+		]
+	},
+	"kanakoyasaka": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Stealth Rock", "Earthquake", "Wood Hammer", "Glare", "Spikes", "Thunder Punch"],
+				"abilities": ["Storm Drain"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"suwakomoriya": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "AV Pivot",
+				"movepool": ["Earthquake", "Scald", "Lava Plume", "U-turn", "Earth Power", "Sludge Bomb", "Aqua Jet"],
+				"abilities": ["Earth Eater"],
+				"items": ["Assault Vest"]
+			},
+			{
+				"role": "Bulky Support",
+				"movepool": ["Stealth Rock", "Scald", "U-turn", "Yawn", "Toxic", "Lava Plume", "Sludge Bomb", "Earthquake"],
+				"abilities": ["Earth Eater"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"sumirekousami": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Psystrike", "Focus Blast", "Ice Beam", "Shadow Ball", "Calm Mind", "Taunt"],
+				"abilities": ["Levitate", "Comatose"],
+				"items": ["Life Orb"]
+			}
+		]
+	},
+	"hatatehimekaidou": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Support",
+				"movepool": ["Future Sight", "Hurricane", "Roost", "Taunt", "Defog"],
+				"abilities": ["Trace"],
+				"items": ["Heavy-Duty Boots"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Psychic", "Air Cutter", "Shock Wave", "U-turn", "Force Palm"],
+				"abilities": ["Technician"],
+				"items": ["Life Orb", "Heavy-Duty Boots"]
+			}
+		]
+	},
+	"sunnymilk": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Flare Blitz", "Play Rough", "Photon Geyser", "Flame Charge", "Energy Ball"],
+				"abilities": ["Dazzling"],
+				"items": ["Heavy-Duty Boots"]
+			}
+		]
+	},
+	"lunachild": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Bulky Setup",
+				"movepool": ["Moonblast", "Night Daze", "Calm Mind", "Moonlight"],
+				"abilities": ["Soundproof"],
+				"items": ["Heavy-Duty Boots"]
+			},
+			{
+				"role": "Fast Support",
+				"movepool": ["Dark Pulse", "Thunder Wave", "Foul Play", "Moonblast", "U-turn", "Moonlight", "Knock Off"],
+				"abilities": ["Soundproof"],
+				"items": ["Heavy-Duty Boots", "Leftovers"]
+			}
+		]
+	},
+	"starsapphire": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "AV Pivot",
+				"movepool": ["Tera Starstorm", "U-turn", "Psychic Noise", "Fake Out", "Aura Sphere"],
+				"abilities": ["Pixilate"],
+				"items": ["Assault Vest"]
+			},
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Tera Starstorm", "Aura Sphere", "Psyshock", "Psychic Noise", "U-turn"],
+				"abilities": ["Pixilate"],
+				"items": ["Choice Specs"]
+			}
+		]
+	},
+	"seiran": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Meteor Mash", "Hammer Arm", "Wood Hammer", "Psycho Cut", "Bullet Punch"],
+				"abilities": ["Guts"],
+				"items": ["Flame Orb"]
+			},
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Esper Wing", "Thunderbolt", "Flash Cannon", "Focus Energy", "Steel Beam", "Wood Hammer"],
+				"abilities": ["Sniper"],
+				"items": ["Scope Lens"]
+			}
+		]
+	},
+	"ringo": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Stuff Cheeks", "Rapid Spin", "Knock Off", "Wood Hammer", "Leaf Blade", "Supercell Slam"],
+				"abilities": ["Cheek Pouch", "Dango Influence"],
+				"items": ["Sitrus Berry", "Liechi Berry"]
+			}
+		]
+	},
+	"doremysweet": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Yawn", "Psyshock", "Future Sight", "Recover", "Teleport", "Body Press"],
+				"abilities": ["Psychic Surge"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"sagumekishin": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Oblivion Wing", "Toxic", "Stealth Rock", "Topsy-Turvy", "Toxic Spikes", "Roost", "Parting Shot"],
+				"abilities": ["Contrary"],
+				"items": ["Black Sludge", "Heavy-Duty Boots"]
+			}
+		]
+	},
+	"clownpiece": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Bulky Setup",
+				"movepool": ["Torch Song", "Moonblast", "Moonlight", "Encore"],
+				"abilities": ["Flame Body"],
+				"items": ["Heavy-Duty Boots"]
+			}
+		]
+	},
+	"junko": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Calm Mind", "Ice Beam", "Thunderbolt", "Recover", "Earth Power", "Tri Attack"],
+				"abilities": ["Mold Breaker"],
+				"items": ["Leftovers"]
+			},
+			{
+				"role": "Fast Bulky Setup",
+				"movepool": ["Swords Dance", "Frustration", "Earthquake", "Hyperspace Fury", "Bulk Up", "Recover"],
+				"abilities": ["Mold Breaker"],
+				"items": ["Chople Berry", "Lum Berry", "Heavy-Duty Boots"]
+			}
+		]
+	},
+	"hecatiaotherworld": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Night Shade", "Toxic", "Flamethrower", "Protect"],
+				"abilities": ["Pressure"],
+				"items": ["Leftovers"]
+			},
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Hydro Pump", "Giga Drain", "Core Enforcer", "Body Swap"],
+				"abilities": ["Pressure"],
+				"items": ["Water Stone"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Moonblast", "Draco Meteor", "Fire Blast", "Toxic", "Hydro Pump"],
+				"abilities": ["Pressure"],
+				"items": ["Moon Stone"]
+			}
+		]
+	},
+	"joonyorigami": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Nasty Plot", "Fire Blast", "Make It Rain", "Sludge Bomb"],
+				"abilities": ["Fool's Gold"],
+				"items": ["Ability Shield", "Black Sludge"]
+			}
+		]
+	},
+	"shionyorigami": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "AV Pivot",
+				"movepool": ["Malignant Chain", "Shadow Ball", "U-turn", "Fire Blast", "Psychic Noise", "Ruination"],
+				"abilities": ["Cursed Body", "Poison Touch"],
+				"items": ["Assault Vest", "Choice Specs", "Choice Scarf"]
+			},
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Malignant Chain", "Shadow Ball", "Calm Mind", "Recover"],
+				"abilities": ["Cursed Body"],
+				"items": ["Black Sludge", "Colbur Berry"]
+			}
+		]
+	},
+	"eternitylarva": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Bug Buzz", "Hurricane", "Heat Wave", "Clanging Scales", "Quiver Dance"],
+				"abilities": ["Flash Fire", "Regenerator"],
+				"items": ["Heavy-Duty Boots", "Life Orb"]
+			}
+		]
+	},
+	"nemunosakata": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Knock Off", "Leaf Blade", "Earthquake", "Mighty Cleave"],
+				"abilities": ["Cut Deep"],
+				"items": ["Choice Scarf"]
+			},
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Leech Seed", "Mighty Cleave", "Wood Hammer", "Knock Off", "Earthquake", "Protect"],
+				"abilities": ["Intimidate"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"aunnkomano": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Tidy Up", "Head Smash", "Play Rough", "Horn Leech", "Wild Charge", "Spirit Break"],
+				"abilities": ["Rock Head"],
+				"items": ["Heavy-Duty Boots"]
+			}
+		]
+	},
+	"narumiyatadera": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Ice Beam", "Magma Storm", "Power Gem", "Mirror Coat", "Calm Mind", "Flamethrower", "Stealth Rock"],
+				"abilities": ["Sturdy"],
+				"items": ["Heavy-Duty Boots"]
+			}
+		]
+	},
+	"maiteireida": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["High Jump Kick", "Throat Chop", "Encore", "U-turn"],
+				"abilities": ["Dancer"],
+				"items": ["Life Orb"]
+			}
+		]
+	},
+	"satononishida": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["High Jump Kick", "Spirit Break", "Fiery Dance", "First Impression"],
+				"abilities": ["Wandering Spirit"],
+				"items": ["Choice Scarf"]
+			}
+		]
+	},
+	"okinamatara": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Weather Ball", "Dark Pulse", "Double-Edge", "Earthquake", "Sunny Day", "Rain Dance", "Sandstorm", "Snowscape", "Springtide Storm", "Sandsear Storm", "Wildbolt Storm", "Knock Off"],
+				"abilities": ["Four Seasons"],
+				"items": ["Heavy-Duty Boots"]
+			}
+		]
+	},
+	"eikaebisu": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Stone Stacking", "Toxic", "Spikes", "Recover", "Stealth Rock", "Power Gem"],
+				"abilities": ["Water Absorb"],
+				"items": ["Leftovers", "Rocky Helmet"]
+			},
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Stone Stacking", "Power Gem", "Scorching Sands", "Stealth Rock", "Hydro Pump"],
+				"abilities": ["Water Absorb"],
+				"items": ["Choice Specs"]
+			}
+		]
+	},
+	"urumiushizaki": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Stealth Rock", "Stone Edge", "Earthquake", "Flip Turn"],
+				"abilities": ["Heavy Stone"],
+				"items": ["Shuca Berry", "Wacan Berry"]
+			}
+		]
+	},
+	"kutakaniwatari": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Agility", "Sparkling Aria", "Air Slash", "Stored Power"],
+				"abilities": ["Natural Cure"],
+				"items": ["Throat Spray"]
+			}
+		]
+	},
+	"yachiekicchou": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Knock Off", "Dragon Tail", "Body Press", "Rapid Spin"],
+				"abilities": ["Beast Boost"],
+				"items": ["Rocky Helmet"]
+			},
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Draco Meteor", "Heat Wave", "Dark Pulse", "Shell Smash"],
+				"abilities": ["Beast Boost"],
+				"items": ["Weakness Policy"]
+			}
+		]
+	},
+	"mayumijoutouguu": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Iron Head", "High Horsepower", "Thunder Punch", "Rock Polish", "Sacred Sword", "Earthquake", "Stealth Rock"],
+				"abilities": ["Defiant"],
+				"items": ["Air Balloon", "Life Orb"]
+			}
+		]
+	},
+	"keikihaniyasushin": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Earth Power", "V-create", "Thunderbolt", "Thunder Punch", "Draco Meteor", "Earthquake", "Discharge", "Shore Up", "Stealth Rock"],
+				"abilities": ["Analytic", "Electric Surge"],
+				"items": ["Air Balloon", "Leftovers", "Life Orb", "White Herb"]
+			}
+		]
+	},
+	"sakikurokuma": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Wallbreaker",
+				"movepool": ["High Jump Kick", "Hurricane", "High Horsepower", "Sucker Punch", "Thunderous Kick"],
+				"abilities": ["No Guard"],
+				"items": ["Life Orb"]
+			}
+		]
+	},
+	"yuumatoutetsu": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Power Trip", "Scald", "Stockpile", "Sludge Bomb"],
+				"abilities": ["Stamina"],
+				"items": ["Weakness Policy"]
+			}
+		]
+	},
+	"mikegotoukuji": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Make It Rain", "Focus Blast", "Dazzling Gleam", "Focus Energy"],
+				"abilities": ["Super Luck"],
+				"items": ["Scope Lens"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Make It Rain", "Focus Blast", "U-turn", "Trick", "Thunder Wave"],
+				"abilities": ["Competitive"],
+				"items": ["Choice Specs"]
+			}
+		]
+	},
+	"takaneyamashiro": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Leech Seed", "Knock Off", "Leaf Storm", "Surf", "U-turn", "Synthesis"],
+				"abilities": ["Pickpocket"],
+				"items": ["Leftovers", "Rocky Helmet", "Sitrus Berry"]
+			}
+		]
+	},
+	"sannyokomakusa": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Draco Meteor", "Flamethrower", "Will-O-Wisp", "Recover", "Scorching Sands", "Nerve Poison"],
+				"abilities": ["Black Smoke"],
+				"items": ["Heavy-Duty Boots"]
+			},
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Draco Meteor", "Overheat", "Nerve Poison", "Trick"],
+				"abilities": ["Black Smoke"],
+				"items": ["Choice Scarf", "Choice Specs"]
+			}
+		]
+	},
+	"misumarutamatsukuri": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Meteor Beam", "Psychic Noise", "Power Gem", "Signal Beam"],
+				"abilities": ["Beads of Ruin"],
+				"items": ["Power Herb"]
+			}
+		]
+	},
+	"tsukasakudamaki": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Swift", "Ominous Wind", "Baton Pass", "Icy Wind"],
+				"abilities": ["Technician"],
+				"items": ["Spell Tag", "Life Orb"]
+			}
+		]
+	},
+	"megumuiizunamaru": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Hurricane", "Wish", "Protect", "Teleport"],
+				"abilities": ["Pressure"],
+				"items": ["Leftovers", "Heavy-Duty Boots"]
+			},
+			{
+				"role": "Fast Bulky Setup",
+				"movepool": ["Calm Mind", "Hurricane", "Stored Power", "Aura Sphere"],
+				"abilities": ["Air Lock"],
+				"items": ["Heavy-Duty Boots"]
+			}
+		]
+	},
+	"chimatatenkyuu": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Support",
+				"movepool": ["Make It Rain", "Volt Switch", "Defog", "Moonlight", "Thunder Wave"],
+				"abilities": ["Property"],
+				"items": ["Leftovers", "Rocky Helmet"]
+			},
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Make It Rain", "Volt Switch", "Moonlight", "Trick"],
+				"abilities": ["Property"],
+				"items": ["Choice Scarf", "Choice Specs"]
+			}
+		]
+	},
+	"momoyohimemushi": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Hone Claws", "Leech Life", "Stone Edge", "Excavate"],
+				"abilities": ["Speed Boost"],
+				"items": ["Heavy-Duty Boots", "Life Orb"]
+			}
+		]
+	},
+	"sonbiten": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Focus Blast", "Bleakwind Storm", "Psychic Noise", "Aura Sphere", "Mach Punch", "Yawn"],
+				"abilities": ["Magic Guard"],
+				"items": ["Life Orb"]
+			}
+		]
+	},
+	"enokomitsugashira": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Pursuit", "Stealth Rock", "Iron Chomp", "Super Fang", "Spikes"],
+				"abilities": ["Iron Barbs"],
+				"items": ["Rocky Helmet"]
+			},
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Crunch", "Iron Chomp", "Pursuit", "Sucker Punch", "Swords Dance"],
+				"abilities": ["Strong Jaw"],
+				"items": ["Life Orb"]
+			}
+		]
+	},
+	"chiyaritenkajin": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Flare Blitz", "Poltergeist", "Leech Life", "Dragon Dance", "Drain Punch"],
+				"abilities": ["Flame Body", "Cursed Body"],
+				"items": ["Heavy-Duty Boots"]
+			},
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Flare Blitz", "Poltergeist", "Leech Life", "Dragon Dance"],
+				"abilities": ["Toxic Boost"],
+				"items": ["Toxic Orb"]
+			}
+		]
+	},
+	"hisamiyomotsu": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Strength Sap", "Calm Mind", "Shadow Ball", "Giga Drain"],
+				"abilities": ["stickyholdpoisonpoint"],
+				"items": ["Leftovers"]
+			}
+		]
+	},
+	"zanmunippaku": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Nasty Plot", "Forbidden Barrage", "Earth Power", "Hidden Power [Poison]"],
+				"abilities": ["Void"],
+				"items": ["Life Orb"]
+			},
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Swords Dance", "Earthquake", "Wicked Blow", "Flame Charge", "Pain Split"],
+				"abilities": ["Void"],
+				"items": ["Chople Berry", "Heavy-Duty Boots", "Lum Berry"]
+			}
+		]
+	},
+	"ubamechirizuka": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "AV Pivot",
+				"movepool": ["Dust Upheaval", "Headlong Rush", "Stone Edge", "U-turn"],
+				"abilities": ["Sand Force"],
+				"items": ["Assault Vest"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Headlong Rush", "Waterfall", "U-turn", "Stealth Rock"],
+				"abilities": ["Mold Breaker"],
+				"items": ["Life Orb", "Choice Band"]
+			}
+		]
+	},
+	"chimihoujuu": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Wood Hammer", "Dark Pulse", "Rapid Spin", "Earth Power", "Heat Wave", "Sludge Wave"],
+				"abilities": ["Magic Guard"],
+				"items": ["Life Orb"]
+			}
+		]
+	},
+	"narekomichigami": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Mystical Power", "Earth Power", "Power Gem", "Shore Up", "Scorching Sands"],
+				"abilities": ["Filter"],
+				"items": ["Weakness Policy", "Leftovers"]
+			}
+		]
+	},
+	"yuimanasama": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Spirit Shackle", "Toxic", "U-turn", "Glare", "Leech Life", "Wild Charge"],
+				"abilities": ["Corrupt Data"],
+				"items": ["Heavy-Duty Boots"]
+			},
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Spirit Shackle", "Leech Life", "Focus Energy", "Glare", "Wild Charge"],
+				"abilities": ["Sniper"],
+				"items": ["Scope Lens"]
+			}
+		]
+	},
+	"watatsukinoyorihime": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Drain Punch", "Leaf Blade", "Invoke Amaterasu", "Invoke Ishikori-Dome", "Invoke Honoikazuchi"],
+				"abilities": ["Inner Focus"],
+				"items": ["Life Orb"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Sacred Sword", "Photon Geyser", "Thunder Punch", "Leaf Blade", "Bullet Punch", "Fire Punch"],
+				"abilities": ["Inner Focus"],
+				"items": ["Choice Band", "Choice Scarf", "Heavy-Duty Boots"]
+			}
+		]
+	},
+	"watatsukinotoyohime": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Hydro Pump", "Lunar Blessing", "Meteor Beam", "Teleport"],
+				"abilities": ["Water Veil"],
+				"items": ["Power Herb", "Leftovers", "Heavy-Duty Boots"]
+			}
+		]
+	},
+	"ariyaiwanaga": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Rock Blast", "Bone Rush", "Freeze-Dry", "Recover", "Will-O-Wisp", "Stealth Rock"],
+				"abilities": ["Wonder Skin", "Sturdy"],
+				"items": ["Loaded Dice"]
+			},
+			{
+				"role": "Bulky Support",
+				"movepool": ["Will-O-Wisp", "Stealth Rock", "Recover", "Freeze-Dry", "Power Gem", "Heat Wave"],
+				"abilities": ["Wonder Skin", "Sturdy"],
+				"items": ["Air Balloon", "Leftovers"]
+			}
+		]
+	},
+	"ninawatari": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Electro Drift", "Volt Switch", "Hydro Cannon", "Body Press", "Bug Buzz", "Icy Wind", "Surf"],
+				"abilities": ["Trace"],
+				"items": ["Choice Scarf", "Heavy-Duty Boots"]
+			},
+			{
+				"role": "Bulky Support",
+				"movepool": ["Toxic", "Rapid Spin", "Volt Switch", "Surf", "Body Press", "Electro Drift"],
+				"abilities": ["Trace"],
+				"items": ["Leftovers", "Heavy-Duty Boots"]
+			}
+		]
+	},
+	"vivit": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Missile", "Double Shock", "Power Whip", "Defog", "Overheat", "Volt Switch", "U-Turn", "Thunderbolt", "Dazzling Gleam"],
+				"abilities": ["Cactus Drive"],
+				"items": ["Life Orb", "Booster Energy", "Choice Scarf"]
+			}
+		]
+	},
+	"kasenibaraki": {
+		"level": 80,
+		"sets": [
+			{
+				"role": "AV Pivot",
+				"movepool": ["Wicked Blow", "High Jump Kick", "Horn Leech", "Zen Headbutt", "Drain Punch", "Earthquake", "Mach Punch"],
+				"abilities": ["Wicked Power"],
+				"teraTypes": ["???"],
+				"items": ["Assault Vest"]
+			}
+		]
+	}
+}
