@@ -6460,7 +6460,7 @@
                 "role": "Offensive Protect",
                 "movepool": ["Brave Bird", "Close Combat", "Protect", "Tailwind"],
                 "abilities": ["Scrappy"],
-                "teraTypes": ["Fighting", "Fire", "Flying"]
+                "teraTypes": ["Fire", "Steel"]
             }
         ]
     },
