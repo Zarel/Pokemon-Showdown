@@ -416,7 +416,7 @@
     "dodrio": {
         "sets": [
             {
-                "role": "Fast Attacker",
+                "role": "Bulky Attacker",
                 "movepool": ["doubleedge", "drillpeck", "hiddenpowerground", "rest", "sleeptalk"]
             },
             {
