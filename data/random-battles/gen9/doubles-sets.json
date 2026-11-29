@@ -215,12 +215,6 @@
                 "movepool": ["Energy Ball", "Sludge Bomb", "Strength Sap", "Stun Spore"],
                 "abilities": ["Effect Spore"],
                 "teraTypes": ["Steel", "Water"]
-            },
-            {
-                "role": "Bulky Protect",
-                "movepool": ["Leech Seed", "Pollen Puff", "Protect", "Sludge Bomb"],
-                "abilities": ["Effect Spore"],
-                "teraTypes": ["Steel", "Water"]
             }
         ]
     },
@@ -396,7 +390,7 @@
         "sets": [
             {
                 "role": "Bulky Protect",
-                "movepool": ["Double-Edge", "High Horsepower", "Protect", "Rock Slide", "Thunder Wave"],
+                "movepool": ["Double-Edge", "High Horsepower", "Protect", "Rock Slide"],
                 "abilities": ["Galvanize"],
                 "teraTypes": ["Grass", "Ground"]
             },
@@ -413,13 +407,13 @@
         "sets": [
             {
                 "role": "Doubles Support",
-                "movepool": ["Fire Blast", "Heal Pulse", "Helping Hand", "Psychic", "Scald", "Trick Room"],
+                "movepool": ["Fire Blast", "Heal Pulse", "Helping Hand", "Muddy Water", "Psychic", "Scald", "Trick Room"],
                 "abilities": ["Regenerator"],
                 "teraTypes": ["Dark", "Grass"]
             },
             {
                 "role": "Doubles Wallbreaker",
-                "movepool": ["Fire Blast", "Hydro Pump", "Ice Beam", "Psychic", "Scald", "Trick Room"],
+                "movepool": ["Fire Blast", "Hydro Pump", "Ice Beam", "Muddy Water", "Psychic", "Scald", "Trick Room"],
                 "abilities": ["Regenerator"],
                 "teraTypes": ["Dark", "Fire", "Water"]
             }
@@ -519,9 +513,15 @@
         "sets": [
             {
                 "role": "Doubles Support",
-                "movepool": ["Encore", "Helping Hand", "Knock Off", "Low Sweep", "Poison Gas", "Psychic"],
+                "movepool": ["Encore", "Knock Off", "Psychic", "Thunder Wave"],
                 "abilities": ["Inner Focus"],
                 "teraTypes": ["Dark"]
+            },
+            {
+                "role": "Doubles Support",
+                "movepool": ["Encore", "Knock Off", "Low Sweep", "Poison Gas", "Psychic"],
+                "abilities": ["Inner Focus"],
+                "teraTypes": ["Dark", "Fighting"]
             }
         ]
     },
@@ -816,7 +816,7 @@
         "sets": [
             {
                 "role": "Offensive Protect",
-                "movepool": ["Alluring Voice", "Helping Hand", "Protect", "Thunder Wave", "Thunderbolt"],
+                "movepool": ["Alluring Voice", "Helping Hand", "Protect", "Thunderbolt", "Volt Switch"],
                 "abilities": ["Volt Absorb"],
                 "teraTypes": ["Fairy"]
             },
@@ -905,10 +905,16 @@
         "level": 77,
         "sets": [
             {
-                "role": "Doubles Fast Attacker",
-                "movepool": ["Brave Bird", "Close Combat", "Knock Off", "Protect", "Tailwind", "Thunderous Kick", "U-turn"],
+                "role": "Offensive Protect",
+                "movepool": ["Brave Bird", "Close Combat", "Protect", "Tailwind", "Thunderous Kick"],
                 "abilities": ["Defiant"],
-                "teraTypes": ["Fighting"]
+                "teraTypes": ["Steel"]
+            },
+            {
+                "role": "Choice Item user",
+                "movepool": ["Brave Bird", "Close Combat", "Knock Off", "Thunderous Kick", "U-turn"],
+                "abilities": ["Defiant"],
+                "teraTypes": ["Fighting", "Flying"]
             }
         ]
     },
@@ -985,7 +991,7 @@
         "sets": [
             {
                 "role": "Doubles Support",
-                "movepool": ["Encore", "Pollen Puff", "Psychic", "Tailwind", "Thunder Wave", "Will-O-Wisp"],
+                "movepool": ["Encore", "Pollen Puff", "Psychic", "Tailwind", "Will-O-Wisp"],
                 "abilities": ["Synchronize"],
                 "teraTypes": ["Fairy", "Steel"]
             },
@@ -1125,7 +1131,7 @@
         "sets": [
             {
                 "role": "Doubles Bulky Setup",
-                "movepool": ["Baton Pass", "Giga Drain", "Protect", "Quiver Dance", "Strength Sap"],
+                "movepool": ["Giga Drain", "Protect", "Quiver Dance", "Strength Sap"],
                 "abilities": ["Healer"],
                 "teraTypes": ["Poison", "Water"]
             }
@@ -1264,13 +1270,13 @@
         "sets": [
             {
                 "role": "Doubles Support",
-                "movepool": ["Fire Blast", "Heal Pulse", "Helping Hand", "Psychic", "Scald", "Trick Room"],
+                "movepool": ["Fire Blast", "Heal Pulse", "Helping Hand", "Muddy Water", "Psychic", "Scald", "Trick Room"],
                 "abilities": ["Regenerator"],
                 "teraTypes": ["Dark", "Grass", "Steel"]
             },
             {
                 "role": "Doubles Wallbreaker",
-                "movepool": ["Fire Blast", "Hydro Pump", "Ice Beam", "Psychic", "Scald", "Trick Room"],
+                "movepool": ["Fire Blast", "Hydro Pump", "Ice Beam", "Muddy Water", "Psychic", "Scald", "Trick Room"],
                 "abilities": ["Regenerator"],
                 "teraTypes": ["Fire", "Water"]
             }
@@ -1298,7 +1304,7 @@
             },
             {
                 "role": "Doubles Bulky Setup",
-                "movepool": ["Body Press", "Iron Defense", "Iron Head", "Rest", "Thunder Wave"],
+                "movepool": ["Body Press", "Iron Defense", "Iron Head", "Protect", "Rest", "Thunder Wave"],
                 "abilities": ["Sturdy"],
                 "teraTypes": ["Fighting", "Fire"]
             }
@@ -1320,7 +1326,7 @@
         "sets": [
             {
                 "role": "Doubles Support",
-                "movepool": ["Flip Turn", "Gunk Shot", "Icy Wind", "Taunt", "Thunder Wave", "Toxic Spikes"],
+                "movepool": ["Flip Turn", "Gunk Shot", "Icy Wind", "Taunt", "Toxic Spikes"],
                 "abilities": ["Intimidate"],
                 "teraTypes": ["Grass"]
             }
@@ -1545,7 +1551,7 @@
             },
             {
                 "role": "Bulky Protect",
-                "movepool": ["Calm Mind", "Electroweb", "Protect", "Scald", "Snarl", "Thunder Wave", "Thunderbolt", "Volt Switch"],
+                "movepool": ["Calm Mind", "Electroweb", "Protect", "Scald", "Snarl", "Thunderbolt", "Volt Switch"],
                 "abilities": ["Inner Focus"],
                 "teraTypes": ["Water"]
             }
@@ -1685,7 +1691,7 @@
             },
             {
                 "role": "Doubles Support",
-                "movepool": ["Fake Out", "Hydro Pump", "Icy Wind", "Leaf Storm"],
+                "movepool": ["Fake Out", "Icy Wind", "Leaf Storm", "Muddy Water"],
                 "abilities": ["Swift Swim"],
                 "teraTypes": ["Poison", "Steel"]
             }
@@ -2155,7 +2161,7 @@
             },
             {
                 "role": "Doubles Bulky Attacker",
-                "movepool": ["Body Press", "Iron Defense", "Rock Slide", "Stone Edge", "Thunder Wave"],
+                "movepool": ["Body Press", "Iron Defense", "Protect", "Rock Slide", "Stone Edge", "Thunder Wave"],
                 "abilities": ["Clear Body"],
                 "teraTypes": ["Fighting"]
             }
@@ -2183,7 +2189,7 @@
         "sets": [
             {
                 "role": "Doubles Bulky Setup",
-                "movepool": ["Body Press", "Iron Defense", "Iron Head", "Thunder Wave"],
+                "movepool": ["Body Press", "Iron Defense", "Iron Head", "Protect", "Thunder Wave"],
                 "abilities": ["Clear Body"],
                 "teraTypes": ["Fighting"]
             }
@@ -2239,7 +2245,7 @@
         "sets": [
             {
                 "role": "Doubles Bulky Attacker",
-                "movepool": ["Heat Crash", "Precipice Blades", "Protect", "Stone Edge", "Thunder Wave"],
+                "movepool": ["Heat Crash", "Precipice Blades", "Protect", "Stone Edge", "Thunder Wave", "Will-O-Wisp"],
                 "abilities": ["Drought"],
                 "teraTypes": ["Fire"]
             },
@@ -2433,6 +2439,12 @@
                 "movepool": ["Fire Punch", "Head Smash", "Rock Slide", "Stomping Tantrum"],
                 "abilities": ["Sheer Force"],
                 "teraTypes": ["Rock"]
+            },
+            {
+                "role": "Choice Item user",
+                "movepool": ["Head Smash", "Rock Slide", "Stomping Tantrum", "Zen Headbutt"],
+                "abilities": ["Sheer Force"],
+                "teraTypes": ["Rock"] 
             }
         ]
     },
@@ -2890,7 +2902,7 @@
         "sets": [
             {
                 "role": "Doubles Bulky Setup",
-                "movepool": ["Body Press", "Flash Cannon", "Iron Defense", "Rest", "Thunder Wave"],
+                "movepool": ["Body Press", "Flash Cannon", "Iron Defense", "Protect", "Rest", "Thunder Wave"],
                 "abilities": ["Magnet Pull"],
                 "teraTypes": ["Fighting"]
             },
@@ -3136,7 +3148,7 @@
             },
             {
                 "role": "Doubles Support",
-                "movepool": ["Breaking Swipe", "Icy Wind", "Rest", "Shadow Ball", "Thunder Wave", "Will-O-Wisp"],
+                "movepool": ["Breaking Swipe", "Icy Wind", "Rest", "Shadow Ball", "Will-O-Wisp"],
                 "abilities": ["Pressure"],
                 "teraTypes": ["Fairy"]
             }
@@ -4238,6 +4250,12 @@
                 "movepool": ["Dragon Dance", "Fusion Bolt", "Icicle Spear", "Protect"],
                 "abilities": ["Teravolt"],
                 "teraTypes": ["Electric"]
+            },
+            {
+                "role": "Doubles Setup Sweeper",
+                "movepool": ["Dragon Dance", "Fusion Bolt", "Icicle Spear", "Scale Shot"],
+                "abilities": ["Teravolt"],
+                "teraTypes": ["Electric"]
             }
         ]
     },
@@ -4547,7 +4565,7 @@
         "sets": [
             {
                 "role": "Bulky Protect",
-                "movepool": ["Avalanche", "Body Press", "Protect", "Recover"],
+                "movepool": ["Body Press", "Ice Spinner", "Protect", "Recover"],
                 "abilities": ["Sturdy"],
                 "teraTypes": ["Fighting", "Poison", "Water"]
             }
@@ -5283,7 +5301,7 @@
         "sets": [
             {
                 "role": "Doubles Bulky Attacker",
-                "movepool": ["Fire Blast", "Heat Wave", "Incinerate", "Protect", "Stealth Rock", "Stone Edge", "Will-O-Wisp"],
+                "movepool": ["Fire Blast", "Heat Wave", "Protect", "Stealth Rock", "Stone Edge", "Will-O-Wisp"],
                 "abilities": ["Flame Body"],
                 "teraTypes": ["Water"]
             }
@@ -5507,7 +5525,7 @@
         "sets": [
             {
                 "role": "Doubles Fast Attacker",
-                "movepool": ["Heat Crash", "High Horsepower", "Protect", "Rock Polish", "Stone Edge"],
+                "movepool": ["Heat Crash", "High Horsepower", "Protect", "Rock Slide"],
                 "abilities": ["Power Spot"],
                 "teraTypes": ["Fire", "Rock"]
             },
@@ -6147,7 +6165,7 @@
         "sets": [
             {
                 "role": "Doubles Bulky Attacker",
-                "movepool": ["Electroweb", "Muddy Water", "Slack Off", "Thunder Wave", "Thunderbolt"],
+                "movepool": ["Electroweb", "Muddy Water", "Slack Off", "Thunderbolt"],
                 "abilities": ["Electromorphosis"],
                 "teraTypes": ["Water"]
             }
@@ -6437,6 +6455,12 @@
                 "movepool": ["Brave Bird", "Close Combat", "Throat Chop", "U-turn"],
                 "abilities": ["Scrappy"],
                 "teraTypes": ["Fighting", "Fire", "Flying"]
+            },
+            {
+                "role": "Offensive Protect",
+                "movepool": ["Brave Bird", "Close Combat", "Protect", "Tailwind"],
+                "abilities": ["Scrappy"],
+                "teraTypes": ["Fighting", "Fire", "Flying"]
             }
         ]
     },
@@ -6710,7 +6734,7 @@
         "sets": [
             {
                 "role": "Doubles Fast Attacker",
-                "movepool": ["Dark Pulse", "Earth Power", "Hurricane", "Protect", "Tailwind", "Taunt"],
+                "movepool": ["Dark Pulse", "Earth Power", "Hurricane", "Protect", "Tailwind"],
                 "abilities": ["Quark Drive"],
                 "teraTypes": ["Flying", "Ground", "Steel"]
             }

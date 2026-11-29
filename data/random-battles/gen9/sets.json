@@ -538,6 +538,12 @@
                 "movepool": ["Drain Punch", "Gunk Shot", "Ice Punch", "Knock Off", "Poison Jab", "Shadow Sneak"],
                 "abilities": ["Poison Touch"],
                 "teraTypes": ["Fighting"]
+            },
+            {
+                "role": "Bulky Support",
+                "movepool": ["Knock Off", "Poison Jab", "Rest", "Sleep Talk"],
+                "abilities": ["Poison Touch"],
+                "teraTypes": ["Flying"]
             }
         ]
     },
@@ -912,12 +918,6 @@
                 "movepool": ["Alluring Voice", "Calm Mind", "Shadow Ball", "Thunderbolt", "Volt Switch"],
                 "abilities": ["Volt Absorb"],
                 "teraTypes": ["Electric", "Fairy"]
-            },
-            {
-                "role": "Fast Support",
-                "movepool": ["Alluring Voice", "Calm Mind", "Thunderbolt", "Volt Switch"],
-                "abilities": ["Volt Absorb"],
-                "teraTypes": ["Electric", "Fairy", "Flying"]
             },
             {
                 "role": "Tera Blast user",
@@ -1785,12 +1785,6 @@
                 "movepool": ["Calm Mind", "Scald", "Shadow Ball", "Thunderbolt", "Volt Switch"],
                 "abilities": ["Pressure"],
                 "teraTypes": ["Electric", "Water"]
-            },
-            {
-                "role": "Fast Support",
-                "movepool": ["Calm Mind", "Scald", "Thunderbolt", "Volt Switch"],
-                "abilities": ["Pressure"],
-                "teraTypes": ["Electric", "Flying", "Water"]
             }
         ]
     },
@@ -2104,7 +2098,7 @@
         "sets": [
             {
                 "role": "Fast Attacker",
-                "movepool": ["Bullet Punch", "Close Combat", "Ice Punch", "Poison Jab", "Trick", "Zen Headbutt"],
+                "movepool": ["Bullet Punch", "Close Combat", "Ice Punch", "Poison Jab", "Recover", "Trick", "Zen Headbutt"],
                 "abilities": ["Pure Power"],
                 "teraTypes": ["Fighting"]
             }
@@ -3181,9 +3175,15 @@
         "sets": [
             {
                 "role": "Setup Sweeper",
-                "movepool": ["Double-Edge", "Knock Off", "Leaf Blade", "Substitute", "Swords Dance", "Synthesis"],
+                "movepool": ["Double-Edge", "Knock Off", "Leaf Blade", "Swords Dance"],
                 "abilities": ["Chlorophyll"],
-                "teraTypes": ["Dark", "Normal"]
+                "teraTypes": ["Normal"]
+            },
+            {
+                "role": "Setup Sweeper",
+                "movepool": ["Knock Off", "Leaf Blade", "Substitute", "Swords Dance", "Synthesis"],
+                "abilities": ["Chlorophyll"],
+                "teraTypes": ["Dark"]
             }
         ]
     },
@@ -5137,9 +5137,21 @@
         "sets": [
             {
                 "role": "Fast Attacker",
+                "movepool": ["Focus Blast", "Psychic", "Psyshock", "Shadow Ball", "Trick"],
+                "abilities": ["Magician"],
+                "teraTypes": ["Fighting", "Ghost", "Psychic"]
+            },
+            {
+                "role": "Wallbreaker",
                 "movepool": ["Focus Blast", "Nasty Plot", "Psychic", "Psyshock", "Shadow Ball", "Trick"],
                 "abilities": ["Magician"],
                 "teraTypes": ["Fighting", "Ghost", "Psychic"]
+            },
+            {
+                "role": "AV Pivot",
+                "movepool": ["Energy Ball", "Focus Blast", "Gunk Shot", "Knock Off", "Psychic", "Psychic Noise", "Shadow Ball"],
+                "abilities": ["Magician"],
+                "teraTypes": ["Fighting"]
             }
         ]
     },
@@ -5193,7 +5205,13 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["Defog", "Knock Off", "Leaf Blade", "Roost", "Sucker Punch", "Swords Dance", "Triple Arrows", "U-turn"],
+                "movepool": ["Defog", "Knock Off", "Leaf Blade", "Roost", "Sucker Punch", "Triple Arrows", "U-turn"],
+                "abilities": ["Scrappy"],
+                "teraTypes": ["Steel", "Water"]
+            },
+            {
+                "role": "Bulky Setup",
+                "movepool": ["Roost", "Swords Dance", "Trailblaze", "Triple Arrows"],
                 "abilities": ["Scrappy"],
                 "teraTypes": ["Steel", "Water"]
             }
@@ -5408,7 +5426,7 @@
                 "role": "Bulky Support",
                 "movepool": ["Haze", "Liquidation", "Recover", "Toxic", "Toxic Spikes"],
                 "abilities": ["Regenerator"],
-                "teraTypes": ["Fairy", "Flying", "Grass", "Steel"]
+                "teraTypes": ["Flying", "Grass", "Steel"]
             }
         ]
     },
@@ -5997,7 +6015,7 @@
         "sets": [
             {
                 "role": "Setup Sweeper",
-                "movepool": ["Close Combat", "Iron Head", "Knock Off", "No Retreat"],
+                "movepool": ["Close Combat", "Iron Head", "Knock Off", "No Retreat", "Rock Slide"],
                 "abilities": ["Defiant"],
                 "teraTypes": ["Dark", "Steel"]
             }

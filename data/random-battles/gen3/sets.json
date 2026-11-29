@@ -12,6 +12,11 @@
                 "movepool": ["earthquake", "hiddenpowerghost", "sleeppowder", "sludgebomb", "swordsdance", "synthesis"],
                 "abilities": ["Overgrow"],
                 "preferredTypes": ["Ground"]
+            },
+            {
+                "role": "Bulky Attacker",
+                "movepool": ["earthquake", "hiddenpowergrass", "sleeppowder", "sludgebomb", "synthesis"],
+                "abilities": ["Overgrow"]
             }
         ]
     },
@@ -1013,11 +1018,6 @@
                 "role": "Fast Attacker",
                 "movepool": ["doubleedge", "earthquake", "hiddenpowerflying", "rockslide"],
                 "abilities": ["Rock Head"]
-            },
-            {
-                "role": "Berry Sweeper",
-                "movepool": ["earthquake", "hiddenpowerflying", "rockslide", "substitute"],
-                "abilities": ["Pressure"]
             }
         ]
     },
@@ -1987,6 +1987,11 @@
                 "role": "Bulky Attacker",
                 "movepool": ["calmmind", "icebeam", "rest", "substitute", "surf"],
                 "abilities": ["Pressure"]
+            },
+            {
+                "role": "Bulky Setup",
+                "movepool": ["calmmind", "protect", "substitute", "surf"],
+                "abilities": ["Pressure"]
             }
         ]
     },
@@ -2297,6 +2302,11 @@
             {
                 "role": "Wallbreaker",
                 "movepool": ["batonpass", "hiddenpowerfighting", "shadowball", "silverwind"],
+                "abilities": ["Wonder Guard"]
+            },
+            {
+                "role": "Wallbreaker",
+                "movepool": ["hiddenpowerfighting", "return", "shadowball", "silverwind"],
                 "abilities": ["Wonder Guard"]
             }
         ]

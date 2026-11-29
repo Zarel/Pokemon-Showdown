@@ -194,7 +194,7 @@ export class RandomGen5Teams extends RandomGen6Teams {
 			[PHYSICAL_SETUP, PHYSICAL_SETUP],
 			[['fakeout', 'uturn'], ['switcheroo', 'trick']],
 			['substitute', PIVOT_MOVES],
-			['rest', 'substitute'],
+			[['rest', 'taunt'], 'substitute'],
 			['toxic', 'toxicspikes'],
 
 			// These attacks are redundant with each other
