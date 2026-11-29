@@ -133,8 +133,6 @@ export class RandomGen2Teams extends RandomGen3Teams {
 		];
 
 		for (const pair of incompatiblePairs) this.incompatibleMoves(moves, movePool, pair[0], pair[1]);
-
-		if (!role.includes('Bulky')) this.incompatibleMoves(moves, movePool, ['rest', 'sleeptalk'], 'roar');
 	}
 
 	// Generate random moveset for a given species, role, preferred type.
