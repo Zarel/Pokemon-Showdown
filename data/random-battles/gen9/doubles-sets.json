@@ -195,7 +195,13 @@
         "sets": [
             {
                 "role": "Doubles Support",
-                "movepool": ["Dazzling Gleam", "Encore", "Fire Blast", "Helping Hand", "Icy Wind", "Thunder Wave"],
+                "movepool": ["Dazzling Gleam", "Encore", "Fire Blast", "Icy Wind", "Thunder Wave"],
+                "abilities": ["Competitive"],
+                "teraTypes": ["Fire", "Steel"]
+            },
+            {
+                "role": "Doubles Support",
+                "movepool": ["Dazzling Gleam", "Fire Blast", "Helping Hand", "Icy Wind", "Thunder Wave"],
                 "abilities": ["Competitive"],
                 "teraTypes": ["Fire", "Steel"]
             }
@@ -413,7 +419,7 @@
             },
             {
                 "role": "Doubles Wallbreaker",
-                "movepool": ["Fire Blast", "Hydro Pump", "Ice Beam", "Muddy Water", "Psychic", "Scald", "Trick Room"],
+                "movepool": ["Fire Blast", "Ice Beam", "Muddy Water", "Psychic", "Trick Room"],
                 "abilities": ["Regenerator"],
                 "teraTypes": ["Dark", "Fire", "Water"]
             }
@@ -1276,7 +1282,7 @@
             },
             {
                 "role": "Doubles Wallbreaker",
-                "movepool": ["Fire Blast", "Hydro Pump", "Ice Beam", "Muddy Water", "Psychic", "Scald", "Trick Room"],
+                "movepool": ["Fire Blast", "Ice Beam", "Muddy Water", "Psychic", "Trick Room"],
                 "abilities": ["Regenerator"],
                 "teraTypes": ["Fire", "Water"]
             }
@@ -2442,7 +2448,7 @@
             },
             {
                 "role": "Choice Item user",
-                "movepool": ["Head Smash", "Rock Slide", "Stomping Tantrum", "Zen Headbutt"],
+                "movepool": ["Fire Punch", "Head Smash", "Rock Slide", "Zen Headbutt"],
                 "abilities": ["Sheer Force"],
                 "teraTypes": ["Rock"] 
             }
@@ -2728,7 +2734,7 @@
             {
                 "role": "Doubles Support",
                 "movepool": ["Electroweb", "Flash Cannon", "Protect", "Thunderbolt", "Volt Switch"],
-                "abilities": ["Magnet Pull"],
+                "abilities": ["Sturdy"],
                 "teraTypes": ["Flying"]
             }
         ]
@@ -3059,7 +3065,7 @@
             {
                 "role": "Doubles Bulky Attacker",
                 "movepool": ["Draco Meteor", "Fire Blast", "Heavy Slam", "Protect", "Thunder Wave"],
-                "abilities": ["Telepathy"],
+                "abilities": ["Pressure"],
                 "teraTypes": ["Dragon", "Fire", "Flying", "Steel"]
             }
         ]
@@ -3070,7 +3076,7 @@
             {
                 "role": "Doubles Bulky Attacker",
                 "movepool": ["Draco Meteor", "Fire Blast", "Flash Cannon", "Protect", "Thunder Wave"],
-                "abilities": ["Telepathy"],
+                "abilities": ["Pressure"],
                 "teraTypes": ["Dragon", "Fire", "Flying"]
             }
         ]
@@ -3421,9 +3427,9 @@
         "sets": [
             {
                 "role": "Doubles Setup Sweeper",
-                "movepool": ["Extreme Speed", "Flare Blitz", "Gunk Shot", "Liquidation", "Swords Dance"],
+                "movepool": ["Extreme Speed", "Gunk Shot", "Stomping Tantrum", "Swords Dance"],
                 "abilities": ["Multitype"],
-                "teraTypes": ["Fire", "Normal", "Poison"]
+                "teraTypes": ["Normal"]
             }
         ]
     },
@@ -4593,9 +4599,9 @@
             },
             {
                 "role": "Doubles Bulky Attacker",
-                "movepool": ["Draco Meteor", "Flamethrower", "Hurricane", "Protect", "Tailwind"],
+                "movepool": ["Draco Meteor", "Hurricane", "Protect", "Tailwind"],
                 "abilities": ["Frisk"],
-                "teraTypes": ["Dragon", "Fire", "Steel"]
+                "teraTypes": ["Steel"]
             }
         ]
     },
@@ -7207,12 +7213,6 @@
                 "movepool": ["Focus Blast", "Psychic", "Tachyon Cutter", "Volt Switch"],
                 "abilities": ["Quark Drive"],
                 "teraTypes": ["Fighting", "Water"]
-            },
-            {
-                "role": "Doubles Bulky Setup",
-                "movepool": ["Agility", "Focus Blast", "Protect", "Psychic", "Tachyon Cutter"],
-                "abilities": ["Quark Drive"],
-                "teraTypes": ["Fighting", "Psychic", "Steel"]
             }
         ]
     },
