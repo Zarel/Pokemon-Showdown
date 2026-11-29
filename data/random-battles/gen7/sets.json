@@ -4810,7 +4810,7 @@
         "level": 80,
         "sets": [
             {
-                "role": "Fast Support",
+                "role": "Fast Attacker",
                 "movepool": ["defog", "glare", "hiddenpowerfire", "hiddenpowerice", "leafstorm", "leechseed", "substitute", "synthesis"],
                 "abilities": ["Contrary"]
             }
