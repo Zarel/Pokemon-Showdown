@@ -492,7 +492,7 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["closecombat", "extremespeed", "flareblitz", "morningsun", "roar", "toxic", "wildcharge", "willowisp"],
+                "movepool": ["closecombat", "extremespeed", "flareblitz", "morningsun", "roar", "toxic", "willowisp"],
                 "abilities": ["Intimidate"]
             },
             {
@@ -1665,12 +1665,6 @@
     "steelix": {
         "level": 82,
         "sets": [
-            {
-                "role": "Wallbreaker",
-                "movepool": ["earthquake", "ironhead", "roar", "rockslide", "stealthrock", "toxic"],
-                "abilities": ["Sheer Force"],
-                "preferredTypes": ["Steel"]
-            },
             {
                 "role": "Staller",
                 "movepool": ["earthquake", "heavyslam", "protect", "toxic"],
@@ -4816,8 +4810,8 @@
         "level": 80,
         "sets": [
             {
-                "role": "Fast Support",
-                "movepool": ["defog", "dragonpulse", "glare", "hiddenpowerfire", "leafstorm", "leechseed", "substitute"],
+                "role": "Fast Attacker",
+                "movepool": ["defog", "glare", "hiddenpowerfire", "hiddenpowerice", "leafstorm", "leechseed", "substitute", "synthesis"],
                 "abilities": ["Contrary"]
             }
         ]
@@ -6303,7 +6297,7 @@
         "sets": [
             {
                 "role": "Setup Sweeper",
-                "movepool": ["earthquake", "liquidation", "lowkick", "shellsmash", "stoneedge"],
+                "movepool": ["earthquake", "liquidation", "lowkick", "poisonjab", "shellsmash", "stoneedge"],
                 "abilities": ["Tough Claws"]
             }
         ]

@@ -317,9 +317,8 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["extremespeed", "flareblitz", "hiddenpowergrass", "morningsun", "thunderfang", "toxic", "willowisp"],
-                "abilities": ["Intimidate"],
-                "preferredTypes": ["Normal"]
+                "movepool": ["extremespeed", "flareblitz", "morningsun", "toxic", "willowisp"],
+                "abilities": ["Intimidate"]
             },
             {
                 "role": "Fast Attacker",
@@ -986,7 +985,7 @@
         "sets": [
             {
                 "role": "Wallbreaker",
-                "movepool": ["aquatail", "doubleedge", "firepunch", "shadowclaw", "trick", "uturn"],
+                "movepool": ["brickbreak", "doubleedge", "shadowclaw", "uturn"],
                 "abilities": ["Keen Eye"]
             }
         ]
@@ -1576,6 +1575,11 @@
             {
                 "role": "Bulky Setup",
                 "movepool": ["calmmind", "hydropump", "icebeam", "rest", "substitute", "surf"],
+                "abilities": ["Pressure"]
+            },
+            {
+                "role": "Bulky Attacker",
+                "movepool": ["calmmind", "protect", "substitute", "surf"],
                 "abilities": ["Pressure"]
             }
         ]
@@ -2964,7 +2968,7 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["destinybond", "hiddenpowerfighting", "painsplit", "shadowball", "substitute", "taunt", "willowisp"],
+                "movepool": ["destinybond", "hiddenpowerfighting", "shadowball", "substitute", "taunt", "willowisp"],
                 "abilities": ["Levitate"]
             },
             {
