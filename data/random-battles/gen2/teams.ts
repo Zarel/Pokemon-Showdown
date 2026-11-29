@@ -42,7 +42,9 @@ export class RandomGen2Teams extends RandomGen3Teams {
 			Normal: (movePool, moves, abilities, types, counter) => !counter.get('Normal'),
 			Poison: (movePool, moves, abilities, types, counter) => !counter.get('Poison'),
 			Psychic: (movePool, moves, abilities, types, counter, species) => !counter.get('Psychic') && species.id !== 'starmie',
-			Rock: (movePool, moves, abilities, types, counter, species) => !counter.get('Rock') && species.id !== 'magcargo',
+			Rock: (movePool, moves, abilities, types, counter, species) => (
+				!counter.get('Rock') && !['aerodactyl', 'magcargo'].includes(species.id)
+			),
 			Water: (movePool, moves, abilities, types, counter) => !counter.get('Water'),
 		};
 	}
