@@ -39,7 +39,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		onBasePower(basePower, attacker, defender, move) {
 			if (move.category === 'Special') {
 				for (const moveSlot of attacker.moveSlots) {
-					if (moveSlot.id == move.id) moveSlot.pp--;
+					if (moveSlot.id === move.id) moveSlot.pp--;
 				}
 				return this.chainModify(1.2);
 			}
@@ -80,7 +80,6 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	netherworldsspring: {
 		onResidual(pokemon) {
-			console.log(this.field.weather + " " + pokemon.hp + " " + pokemon.baseMaxhp);
 			if (pokemon.hp && pokemon.hp < pokemon.baseMaxhp && this.field.isWeather('snow')) {
 				if (this.field.clearWeather()) this.heal(pokemon.baseMaxhp / 3);
 			}

@@ -848,7 +848,8 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 			'Calyrex-Shadow', 'Gengar-Mega', 'Groudon-Primal', 'Koraidon', 'Miraidon', 'Marshadow', 'Necrozma-Ultra', 'Rayquaza-Mega', 'Xerneas', 'Zacian-Crowned', 'Zygarde-Complete',
 			'Moody', 'Power Construct', 'Focus Band', 'King\'s Rock', 'Quick Claw', 'Ultranecrozium Z', 'Assist', 'Baton Pass',
 		],
-	},{
+	},
+	{
 		name: "[Gen 9] Touhoumons Random Battle",
 		desc: `Play with Pokemon inspired by the Touhou series!`,
 		threads: [

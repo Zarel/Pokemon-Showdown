@@ -537,7 +537,7 @@ export const Scripts: ModdedBattleScriptsData = {
 	actions: {
 		runMove(
 			moveOrMoveName: Move | string, pokemon: Pokemon, targetLoc: number, options?: { sourceEffect?: Effect | null,
-			zMove?: string, externalMove?: boolean, maxMove?: string, originalTarget?: Pokemon }
+			zMove?: string, externalMove?: boolean, maxMove?: string, originalTarget?: Pokemon, }
 		) {
 			pokemon.activeMoveActions++;
 			let target = this.battle.getTarget(pokemon, maxMove || zMove || moveOrMoveName, targetLoc, { originalTarget: originalTarget });

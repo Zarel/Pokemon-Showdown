@@ -4,10 +4,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		spritenum: 751,
 		shortDesc: "If held by a Cirno, this item changes its forme to Tanned.",
 		onTakeItem(item, pokemon, source) {
-			if (source.baseSpecies.baseSpecies === 'Cirno') {
-				return false;
-			}
-			return true;
+			return source.baseSpecies.baseSpecies !== 'Cirno';
 		},
 		itemUser: ["Cirno-Tanned"],
 	},
@@ -25,7 +22,6 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		},
 		itemUser: ["Nazrin", "Shou Toramaru"],
 	},
-
 
 	// vanilla
 	boosterenergy: {
