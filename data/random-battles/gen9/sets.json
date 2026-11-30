@@ -3379,7 +3379,7 @@
         ]
     },
     "rotommow": {
-        "level": 87,
+        "level": 86,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -5083,7 +5083,7 @@
         ]
     },
     "avalugg": {
-        "level": 88,
+        "level": 89,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -5419,7 +5419,7 @@
         ]
     },
     "mudsdale": {
-        "level": 83,
+        "level": 82,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -7350,7 +7350,7 @@
         ]
     },
     "ironthorns": {
-        "level": 81,
+        "level": 80,
         "sets": [
             {
                 "role": "Fast Bulky Setup",

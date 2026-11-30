@@ -45,7 +45,7 @@
         ]
     },
     "blastoise": {
-        "level": 82,
+        "level": 81,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -55,7 +55,7 @@
         ]
     },
     "blastoisegmax": {
-        "level": 82,
+        "level": 81,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -272,7 +272,7 @@
         ]
     },
     "golduck": {
-        "level": 85,
+        "level": 84,
         "sets": [
             {
                 "role": "Bulky Setup",
@@ -313,7 +313,7 @@
         ]
     },
     "alakazam": {
-        "level": 79,
+        "level": 80,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -348,7 +348,7 @@
         ]
     },
     "tentacruel": {
-        "level": 81,
+        "level": 82,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -696,7 +696,7 @@
         ]
     },
     "pinsir": {
-        "level": 84,
+        "level": 85,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -823,7 +823,7 @@
         ]
     },
     "aerodactyl": {
-        "level": 81,
+        "level": 80,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -949,7 +949,7 @@
         ]
     },
     "mewtwo": {
-        "level": 72,
+        "level": 71,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -1107,7 +1107,7 @@
         ]
     },
     "umbreon": {
-        "level": 81,
+        "level": 82,
         "sets": [
             {
                 "role": "Staller",
@@ -1157,7 +1157,7 @@
         ]
     },
     "dunsparce": {
-        "level": 91,
+        "level": 92,
         "sets": [
             {
                 "role": "Bulky Setup",
@@ -1519,7 +1519,7 @@
         ]
     },
     "blaziken": {
-        "level": 75,
+        "level": 74,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -1569,7 +1569,7 @@
         ]
     },
     "shiftry": {
-        "level": 87,
+        "level": 86,
         "sets": [
             {
                 "role": "Dynamax User",
@@ -1619,7 +1619,7 @@
         ]
     },
     "ninjask": {
-        "level": 89,
+        "level": 88,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -2030,7 +2030,7 @@
         ]
     },
     "kyogre": {
-        "level": 70,
+        "level": 71,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -2744,7 +2744,7 @@
         ]
     },
     "gigalith": {
-        "level": 83,
+        "level": 82,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -2755,7 +2755,7 @@
         ]
     },
     "swoobat": {
-        "level": 88,
+        "level": 87,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -3235,7 +3235,7 @@
         ]
     },
     "cryogonal": {
-        "level": 87,
+        "level": 88,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -3372,7 +3372,7 @@
         ]
     },
     "heatmor": {
-        "level": 91,
+        "level": 90,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -3588,7 +3588,7 @@
         ]
     },
     "kyuremblack": {
-        "level": 70,
+        "level": 71,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -3957,7 +3957,7 @@
         ]
     },
     "gourgeistsmall": {
-        "level": 84,
+        "level": 83,
         "sets": [
             {
                 "role": "Fast Support",
@@ -4378,7 +4378,7 @@
         ]
     },
     "typenull": {
-        "level": 87,
+        "level": 86,
         "sets": [
             {
                 "role": "Bulky Setup",
@@ -5124,7 +5124,7 @@
         ]
     },
     "corviknight": {
-        "level": 78,
+        "level": 77,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -5185,7 +5185,7 @@
         ]
     },
     "drednaw": {
-        "level": 83,
+        "level": 84,
         "sets": [
             {
                 "role": "Dynamax User",
@@ -5296,7 +5296,7 @@
         ]
     },
     "grapploct": {
-        "level": 88,
+        "level": 89,
         "sets": [
             {
                 "role": "Bulky Setup",
@@ -5510,7 +5510,7 @@
         ]
     },
     "indeedeef": {
-        "level": 85,
+        "level": 84,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -5846,7 +5846,7 @@
         ]
     },
     "calyrexshadow": {
-        "level": 63,
+        "level": 64,
         "sets": [
             {
                 "role": "Wallbreaker",

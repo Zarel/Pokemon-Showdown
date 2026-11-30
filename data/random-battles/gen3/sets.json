@@ -179,7 +179,7 @@
         ]
     },
     "sandslash": {
-        "level": 85,
+        "level": 86,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -1374,7 +1374,7 @@
         ]
     },
     "jumpluff": {
-        "level": 89,
+        "level": 90,
         "sets": [
             {
                 "role": "Generalist",
@@ -1643,7 +1643,7 @@
         ]
     },
     "qwilfish": {
-        "level": 82,
+        "level": 81,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -1673,7 +1673,7 @@
         ]
     },
     "heracross": {
-        "level": 77,
+        "level": 76,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -2276,7 +2276,7 @@
         ]
     },
     "ninjask": {
-        "level": 84,
+        "level": 85,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -3122,7 +3122,7 @@
         ]
     },
     "deoxysattack": {
-        "level": 70,
+        "level": 69,
         "sets": [
             {
                 "role": "Fast Attacker",
