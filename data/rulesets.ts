@@ -1421,7 +1421,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 		// Hardcoded in gen1/moves.ts
 		// Can't be disabled (no precedent for how else to handle desyncs)
 	},
-	camouflageversionclausemod: {
+	versioncamouflageclausemod: {
 		effectType: 'Rule',
 		name: 'Version Camouflage Clause Mod',
 		desc: "Reveals the Deoxys forme when it is sent in battle and the e-Reader berry when consumed",
