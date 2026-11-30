@@ -210,6 +210,24 @@ function getLevel(species: string | Species, format: string | Format): number {
 			Uber: 61,
 		};
 		return levelScale[species.tier] || 80;
+	case 'gen8bdsprandombattle':
+		const tierScale: Partial<Record<Species['tier'], number>> = {
+			Uber: 76, Unreleased: 76,
+			OU: 80,
+			UUBL: 81,
+			UU: 82,
+			RUBL: 83,
+			RU: 84,
+			NUBL: 85,
+			NU: 86,
+			PUBL: 87,
+			PU: 88, ZU: 88, NFE: 88,
+		};
+		const customScale: { [k: string]: number } = {
+			delibird: 100, dugtrio: 76, glalie: 76, luvdisc: 100, spinda: 100, unown: 100,
+		};
+
+		return customScale[species.id] || tierScale[species.tier] || 80;
 	}
 	return 0;
 }
@@ -473,6 +491,29 @@ function CAP1v1Sets(species: string | Species) {
 	return buf;
 }
 
+function rrrSets(species: Species) {
+	const rrrData: { [k: string]: { flagshipMove?: string, secondaryMove?: string, otherMoves?: string[] } } =
+		JSON.parse(FS(`data/random-battles/champions/rrr-sets.json`).readIfExistsSync() || '{}');
+	const formatName = Dex.formats.get('gen9championsrosterranchrumble').name;
+	const setsToCheck = [species];
+	if (species.otherFormes) setsToCheck.push(...species.otherFormes.map(pkmn => Dex.species.get(pkmn)));
+
+	const movesets = [];
+	for (const pokemon of setsToCheck) {
+		const data = rrrData[pokemon.id];
+		if (!data) continue;
+		// The flagship and secondary moves are always in the set, and the rest are picked from otherMoves
+		const fixedMoves = [data.flagshipMove, data.secondaryMove].filter(Boolean) as string[];
+		const otherMoves = (data.otherMoves || []).slice().sort();
+		const picks = Math.min(4 - fixedMoves.length, otherMoves.length);
+		let buf = `<span class="gray">Moves for ${pokemon.name} in ${formatName}:</span><br/>`;
+		if (fixedMoves.length) buf += `<b>Always has</b>: ${fixedMoves.map(formatMove).join(', ')}<br/>`;
+		if (picks) buf += `<b>${picks} random from</b>: ${otherMoves.map(formatMove).join(', ')}`;
+		movesets.push(buf);
+	}
+	return movesets.length ? movesets.join('<hr/>') : null;
+}
+
 export const commands: Chat.ChatCommands = {
 	randbats: 'randombattles',
 	randomdoublesbattle: 'randombattles',
@@ -503,7 +544,9 @@ export const commands: Chat.ChatCommands = {
 		if (!args[0]) return this.parse(`/help randombattles`);
 
 		const { dex } = this.splitFormat(target, true);
-		const isLetsGo = (dex.currentMod === 'gen7letsgo');
+		const mod = (dex.currentMod === 'base') ? 'gen9' : dex.currentMod;
+		const isLetsGo = (mod === 'gen7letsgo');
+		const isBDSP = (mod === 'gen8bdsp');
 
 		const searchResults = dex.dataSearch(args[0], ['Pokedex']);
 
@@ -516,12 +559,12 @@ export const commands: Chat.ChatCommands = {
 			inexactMsg = `No Pok\u00e9mon named '${args[0]}' was found${Dex.gen > dex.gen ? ` in Gen ${dex.gen}` : ""}. Searching for '${searchResults[0].name}' instead.`;
 		}
 		const species = dex.species.get(searchResults[0].name);
-		const extraFormatModifier = isLetsGo ? 'letsgo' : (dex.currentMod === 'gen8bdsp' ? 'bdsp' : '');
 		const babyModifier = isBaby ? 'baby' : '';
-		const doublesModifier = isDoubles ? 'doubles' : '';
-		const freeForAllModifier = isFFA ? (dex.gen !== 9 ? 'doubles' : 'freeforall') : '';
+		// Gen 8 Random Doubles is temporarily using singles sets
+		const doublesModifier = (isDoubles && dex.gen === 9) ? 'doubles' : '';
+		const freeForAllModifier = (isFFA && mod === 'gen9') ? 'freeforall' : '';
 		const noDMaxModifier = isNoDMax ? 'nodmax' : '';
-		const formatName = `gen${dex.gen}${extraFormatModifier}${freeForAllModifier}${babyModifier}random${doublesModifier}battle${noDMaxModifier}`;
+		const formatName = `${mod}${freeForAllModifier}${babyModifier}random${doublesModifier}battle${noDMaxModifier}`;
 		const format = dex.formats.get(formatName);
 
 		const movesets = [];
@@ -542,56 +585,50 @@ export const commands: Chat.ChatCommands = {
 			}
 			movesets.push(`<span class="gray">Moves for ${species.name} in ${format.name}:</span><br />${lgpeMoves}`);
 			setCount = 1;
+		} else if (isBDSP) {
+			const setsToCheck = [species];
+			if (species.otherFormes) setsToCheck.push(...species.otherFormes.map(pkmn => dex.species.get(pkmn)));
+			for (const pokemon of setsToCheck) {
+				const data = getData(pokemon, format.name);
+				if (!data) continue;
+				if (!data.moves || pokemon.isNonstandard === 'Future') continue;
+				const randomMoves = data.moves;
+				const level = data.level || getLevel(pokemon, format);
+				const m = randomMoves.slice().sort().map(formatMove);
+				movesets.push(
+					`<details class="details">` +
+					`<summary><span class="gray">Moves for ${pokemon.name} in ${format.name}:</span></summary>` +
+					(level ? `<b>Level</b>: ${level}<br>` : '') +
+					`${m.join(`, `)}</details>`
+				);
+				setCount++;
+			}
 		} else {
 			const setsToCheck = [species];
-			if (dex.gen >= 8 && !isNoDMax) setsToCheck.push(dex.species.get(`${args[0]}gmax`));
+			if (mod === 'gen8' && !isNoDMax) setsToCheck.push(dex.species.get(`${args[0]}gmax`));
 			if (species.otherFormes) setsToCheck.push(...species.otherFormes.map(pkmn => dex.species.get(pkmn)));
-			if ([2, 3, 4, 5, 6, 7, 9].includes(dex.gen)) {
-				for (const pokemon of setsToCheck) {
-					const data = getSets(pokemon, format.id);
-					if (!data) continue;
-					const sets = data.sets;
-					const level = data.level || getLevel(pokemon, format);
-					let buf = `<span class="gray">Moves for ${pokemon.name} in ${format.name}:</span><br/>`;
-					buf += `<b>Level</b>: ${level}`;
-					for (const set of sets) {
-						buf += `<details class="details"><summary>${set.role}</summary>`;
-						if (dex.gen === 9) {
-							buf += `<b>Tera Type${Chat.plural(set.teraTypes)}</b>: ${set.teraTypes.join(', ')}<br/>`;
-						} else if (([2, 3, 4, 5, 6, 7].includes(dex.gen)) && set.preferredTypes) {
-							buf += `<b>Preferred Type${Chat.plural(set.preferredTypes)}</b>: ${set.preferredTypes.join(', ')}<br/>`;
-						}
-						buf += `<b>Moves</b>: ${set.movepool.sort().map(formatMove).join(', ')}<br/>`;
-						if (set.abilities) {
-							buf += `<b>Abilit${Chat.plural(set.abilities, 'ies', 'y')}</b>: ${set.abilities.sort().join(', ')}`;
-						}
-						buf += '</details>';
-						setCount++;
+			for (const pokemon of setsToCheck) {
+				const data = getSets(pokemon, format.id);
+				if (!data) continue;
+				const sets = data.sets;
+				const level = data.level || getLevel(pokemon, format);
+				let buf = `<span class="gray">Moves for ${pokemon.name} in ${format.name}:</span><br/>`;
+				buf += `<b>Level</b>: ${level}`;
+				for (const set of sets) {
+					buf += `<details class="details"><summary>${set.role}</summary>`;
+					if (mod === 'gen9') {
+						buf += `<b>Tera Type${Chat.plural(set.teraTypes)}</b>: ${set.teraTypes.join(', ')}<br/>`;
+					} else if (set.preferredTypes) {
+						buf += `<b>Preferred Type${Chat.plural(set.preferredTypes)}</b>: ${set.preferredTypes.join(', ')}<br/>`;
 					}
-					movesets.push(buf);
-				}
-			} else {
-				for (let pokemon of setsToCheck) {
-					let data = getData(pokemon, format.name);
-					if (!data && isNoDMax) {
-						pokemon = dex.species.get(pokemon.id + 'gmax');
-						data = getData(pokemon, format.name);
+					buf += `<b>Moves</b>: ${set.movepool.sort().map(formatMove).join(', ')}<br/>`;
+					if (set.abilities) {
+						buf += `<b>Abilit${Chat.plural(set.abilities, 'ies', 'y')}</b>: ${set.abilities.sort().join(', ')}`;
 					}
-					if (!data) continue;
-					if (!data.moves || pokemon.isNonstandard === 'Future') continue;
-					let randomMoves = data.moves;
-					const level = data.level || getLevel(pokemon, format);
-					if (isDoubles && data.doublesMoves) randomMoves = data.doublesMoves;
-					if (isNoDMax && data.noDynamaxMoves) randomMoves = data.noDynamaxMoves;
-					const m = randomMoves.slice().sort().map(formatMove);
-					movesets.push(
-						`<details class="details">` +
-						`<summary><span class="gray">Moves for ${pokemon.name} in ${format.name}:</span></summary>` +
-						(level ? `<b>Level</b>: ${level}<br>` : '') +
-						`${m.join(`, `)}</details>`
-					);
+					buf += '</details>';
 					setCount++;
 				}
+				movesets.push(buf);
 			}
 		}
 
@@ -695,6 +732,22 @@ export const commands: Chat.ChatCommands = {
 		`/cap1v1 [pokemon] - Displays a Pok\u00e9mon's CAP 1v1 sets.`,
 	],
 
+	rosterranch: 'rosterranchrumble',
+	rrr: 'rosterranchrumble',
+	rosterranchrumble(target) {
+		if (!this.runBroadcast()) return;
+		if (!target) return this.parse(`/help rosterranchrumble`);
+		const species = Dex.species.get(target);
+		if (!species.exists) throw new Chat.ErrorMessage(`Error: Pok\u00e9mon '${target.trim()}' not found.`);
+		const sets = rrrSets(species);
+		if (!sets) throw new Chat.ErrorMessage(`Error: ${species.name} has no sets in Roster Ranch Rumble.`);
+		return this.sendReplyBox(sets);
+	},
+	rosterranchrumblehelp: [
+		`/rosterranchrumble OR /rrr [pokemon] - Displays a Pok\u00e9mon's possible moves in [Gen 9 Champions] Roster Ranch Rumble.`,
+		`Also available as /rosterranch.`,
+	],
+
 	setodds: 'randombattlesetprobabilities',
 	randbatsodds: 'randombattlesetprobabilities',
 	randbatsprobabilities: 'randombattlesetprobabilities',
@@ -723,6 +776,7 @@ export const commands: Chat.ChatCommands = {
 			formatOrSpecies = args.shift();
 		}
 		const dex = Dex.forFormat(format);
+		const mod = (dex.currentMod === 'base') ? 'gen9' : dex.currentMod;
 
 		// Species
 		const species = dex.species.get(formatOrSpecies);
@@ -731,14 +785,12 @@ export const commands: Chat.ChatCommands = {
 		}
 
 		let setExists: boolean;
-		if ([2, 3, 4, 5, 6, 7, 9].includes(dex.gen)) {
+		if (!['gen1', 'gen7letsgo', 'gen8bdsp'].includes(mod)) {
 			setExists = !!getSets(species, format);
 		} else {
 			const data = getData(species, format);
 			if (!data) {
 				setExists = false;
-			} else if (format.gameType === 'doubles' || format.gameType === 'freeforall') {
-				setExists = !!data.doublesMoves;
 			} else {
 				setExists = !!data.moves;
 			}
@@ -834,7 +886,7 @@ export const commands: Chat.ChatCommands = {
 				}
 				break;
 			case 'tera': case 'teratype':
-				if (dex.gen < 9) throw new Chat.ErrorMessage("Tera Types do not exist in the specified format.");
+				if (mod !== 'gen9') throw new Chat.ErrorMessage("Tera Types do not exist in the specified format.");
 				const type = dex.types.get(value);
 				if (!type.exists) {
 					throw new Chat.ErrorMessage(`"${value}" is not a type in the specified format.`);
