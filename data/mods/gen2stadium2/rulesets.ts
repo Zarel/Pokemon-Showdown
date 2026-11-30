@@ -2,7 +2,7 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 	standardag: {
 		inherit: true,
 		ruleset: [
-			'Obtainable', 'Team Preview', 'Exact HP Mod', 'Cancel Mod', 'Switch Priority Clause Mod', 'Beat Up Nicknames Mod',
+			'Obtainable', 'Team Preview', 'Exact HP Mod', 'Cancel Mod', 'Speed Priority Clause Mod', 'Beat Up Nicknames Mod',
 		],
 	},
 	standard: {

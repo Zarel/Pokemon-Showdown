@@ -1403,13 +1403,13 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			}
 		},
 	},
-	switchpriorityclausemod: {
+	speedpriorityclausemod: {
 		effectType: 'Rule',
-		name: 'Switch Priority Clause Mod',
-		desc: "Makes a faster Pokémon switch first when double-switching, unlike in link battles, where player 1's Pokémon would switch first",
-		// Implemented in battle-queue.ts
+		name: 'Speed Priority Clause Mod',
+		desc: "Sorts Pokemon by Speed during events that would normally be sorted by port priority, such as switching",
+		// Implemented in Battle#getActionSpeed
 		onBegin() {
-			this.add('rule', 'Switch Priority Clause Mod: Faster Pokemon switch first');
+			this.add('rule', 'Speed Priority Clause Mod: Replace port priority with speed priority');
 		},
 	},
 	freezeclausemod: {
