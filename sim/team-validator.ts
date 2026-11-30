@@ -462,7 +462,7 @@ export class TeamValidator {
 				} else if (enigmaBerryType !== item && ruleTable.isBanned('nonexistent')) {
 					return [
 						`You cannot have more than one type of e-Reader Berry.`,
-						`(Each game in Gen 3 supports only one type of e-Reader Berry.)`,
+						`(Each game in Gen 3 supports only one type of e-Reader Berry at a time.)`,
 					];
 				}
 			}

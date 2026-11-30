@@ -1423,11 +1423,11 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	},
 	camouflageversionclausemod: {
 		effectType: 'Rule',
-		name: 'Camouflage Version Clause Mod',
+		name: 'Version Camouflage Clause Mod',
 		desc: "Reveals the Deoxys forme when it is sent in battle and the e-Reader berry when consumed",
 		// Hardcoded into effect, cannot be disabled.
 		onBegin() {
-			this.add('rule', 'Camouflage Version Clause Mod: Reveals the Deoxys forme and the e-Reader berry when used in battle.');
+			this.add('rule', 'Version Camouflage Clause Mod: Reveals the Deoxys forme and the e-Reader berry when used in battle.');
 		},
 	},
 	freezeclausemod: {
