@@ -481,6 +481,10 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 		name: "Drampanite",
 		shortDesc: "If held by a Drampa, this item allows it to Mega Evolve in battle.",
 	},
+	drashberry: {
+		name: "Drash Berry",
+		shortDesc: "Holder is cured if it is poisoned. Only removable by Knock Off. Single use.",
+	},
 	dreadplate: {
 		name: "Dread Plate",
 		shortDesc: "Holder's Dark-type attacks have 1.2× power. Judgment is Dark type.",
@@ -520,6 +524,10 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	eeviumz: {
 		name: "Eevium Z",
 		shortDesc: "If held by an Eevee with Last Resort, it can use Extreme Evoboost.",
+	},
+	eggantberry: {
+		name: "Eggant Berry",
+		shortDesc: "Holder is cured of infatuation. Only removable by Knock Off. Single use.",
 	},
 	ejectbutton: {
 		name: "Eject Button",
@@ -783,6 +791,10 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	ghostmemory: {
 		name: "Ghost Memory",
 		shortDesc: "Holder's Multi-Attack is Ghost type.",
+	},
+	ginemaberry: {
+		name: "Ginema Berry",
+		shortDesc: "Restores holder's lowered stat stages to 0. Only removable by Knock Off. Single use.",
 	},
 	glalitite: {
 		name: "Glalitite",
@@ -1574,6 +1586,10 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 		name: "Psychium Z",
 		shortDesc: "If holder has a Psychic move, this item allows it to use a Psychic Z-Move.",
 	},
+	pumkinberry: {
+		name: "Pumkin Berry",
+		shortDesc: "Holder is cured if it is frozen. Only removable by Knock Off. Single use.",
+	},
 	punchingglove: {
 		name: "Punching Glove",
 		shortDesc: "Holder's punch-based attacks have 1.1× power and do not make contact.",
@@ -2026,6 +2042,10 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	timerball: {
 		name: "Timer Ball",
 		shortDesc: "A Poke Ball that becomes better the more turns there are in a battle.",
+	},
+	tougaberry: {
+		name: "Touga Berry",
+		shortDesc: "Holder is cured of confusion. Only removable by Knock Off. Single use.",
 	},
 	toxicorb: {
 		name: "Toxic Orb",
@@ -2556,6 +2576,10 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	yacheberry: {
 		name: "Yache Berry",
 		shortDesc: "Halves damage taken from a supereffective Ice-type attack. Single use.",
+	},
+	yagoberry: {
+		name: "Yago Berry",
+		shortDesc: "Holder is cured if it is burned. Only removable by Knock Off. Single use.",
 	},
 	zapplate: {
 		name: "Zap Plate",

@@ -35,6 +35,14 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		inherit: true,
 		isNonstandard: "Unobtainable",
 	},
+	drashberry: {
+		inherit: true,
+		isNonstandard: "Unobtainable",
+	},
+	eggantberry: {
+		inherit: true,
+		isNonstandard: "Unobtainable",
+	},
 	enigmaberry: {
 		inherit: true,
 		isNonstandard: "Unobtainable",
@@ -44,6 +52,10 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		isNonstandard: "Unobtainable",
 	},
 	ganlonberry: {
+		inherit: true,
+		isNonstandard: "Unobtainable",
+	},
+	ginemaberry: {
 		inherit: true,
 		isNonstandard: "Unobtainable",
 	},
@@ -99,6 +111,10 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		inherit: true,
 		isNonstandard: "Unobtainable",
 	},
+	pumkinberry: {
+		inherit: true,
+		isNonstandard: "Unobtainable",
+	},
 	qualotberry: {
 		inherit: true,
 		isNonstandard: "Unobtainable",
@@ -135,11 +151,19 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		inherit: true,
 		isNonstandard: "Unobtainable",
 	},
+	tougaberry: {
+		inherit: true,
+		isNonstandard: "Unobtainable",
+	},
 	whiteherb: {
 		inherit: true,
 		isNonstandard: "Unobtainable",
 	},
 	wikiberry: {
+		inherit: true,
+		isNonstandard: "Unobtainable",
+	},
+	yagoberry: {
 		inherit: true,
 		isNonstandard: "Unobtainable",
 	},

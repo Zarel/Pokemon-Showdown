@@ -425,6 +425,8 @@ export class TeamValidator {
 		const teamHas: { [k: string]: number } = {};
 		let lgpeStarterCount = 0;
 		let deoxysType;
+		const eReaderBerries = ['drashberry', 'eggantberry', 'ginemaberry', 'pumkinberry', 'tougaberry', 'yagoberry'];
+		let enigmaBerryType;
 		for (const set of team) {
 			if (!set) return [`You sent invalid team data. If you're not using a custom client, please report this as a bug.`];
 
@@ -453,6 +455,17 @@ export class TeamValidator {
 					];
 				}
 			}
+			if (dex.gen === 3 && eReaderBerries.includes(toID(set.item))) {
+				const item = toID(set.item);
+				if (!enigmaBerryType) {
+					enigmaBerryType = item;
+				} else if (enigmaBerryType !== item && ruleTable.isBanned('nonexistent')) {
+					return [
+						`You cannot have more than one type of e-Reader Berry.`,
+						`(Each game in Gen 3 supports only one type of e-Reader Berry.)`,
+					];
+				}
+			}
 			if (setProblems) {
 				problems = problems.concat(setProblems);
 			}
@@ -467,6 +480,12 @@ export class TeamValidator {
 					if (species.baseSpecies === 'Unown') set.species = 'Unown';
 				}
 			}
+		}
+		if (enigmaBerryType && deoxysType && deoxysType !== 'Deoxys' && ruleTable.has('obtainablemisc')) {
+			return [
+				`You cannot have a non-Normal Deoxys forme and an e-Reader Berry on the same team.`,
+				`(e-Reader Berries are only available in Ruby and Sapphire.)`,
+			];
 		}
 
 		for (const [rule, source, limit, bans] of ruleTable.complexTeamBans.values()) {
