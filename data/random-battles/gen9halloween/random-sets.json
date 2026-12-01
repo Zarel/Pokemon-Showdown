@@ -719,19 +719,19 @@
 			{
 				"role": "Fast Support",
 				"movepool": ["Hypnosis", "Will-O-Wisp", "Glare", "Ceaseless Edge", "Spirit Break"],
-				"abilities": ["As One (Horseman)"],
+				"abilities": ["As One (Headless)"],
 				"items": ["Leftovers"]
 			},
 			{
 				"role": "Choice Item user",
 				"movepool": ["Switcheroo", "Astral Barrage", "Blood Moon", "Night Daze", "Fiery Wrath"],
-				"abilities": ["As One (Horseman)"],
+				"abilities": ["As One (Headless)"],
 				"items": ["Choice Specs"]
 			},
 			{
 				"role": "Fast Attacker",
 				"movepool": ["Bitter Blade", "High Horsepower", "Poltergeist", "Throat Chop"],
-				"abilities": ["As One (Horseman)"],
+				"abilities": ["As One (Headless)"],
 				"items": ["Life Orb"]
 			}
 		]
@@ -833,7 +833,7 @@
 		"sets": [
 			{
 				"role": "Bulky Support",
-				"movepool": ["Psychic Noise", "Future Sight", "Night Shade", "Recover", "Teleport"],
+				"movepool": ["Psychic Noise", "Future Sight", "Recover", "Teleport"],
 				"abilities": ["Abduction"],
 				"items": ["Heavy-Duty-Boots"]
 			},
@@ -1300,12 +1300,6 @@
 			{
 				"role": "AV Pivot",
 				"movepool": ["Wrapper Slice", "U-Turn", "Sacred Sword", "Aqua Cutter", "Leaf Blade", "Night Slash"],
-				"abilities": ["Sharpness"],
-				"items": ["Assault Vest"]
-			},
-			{
-				"role": "Fast Attacker",
-				"movepool": ["Wrapper Slice", "Sacred Sword", "U-Turn", "Aqua Cutter", "Leaf Blade", "Night Slash", "Encore"],
 				"abilities": ["Sharpness"],
 				"items": ["Assault Vest"]
 			}

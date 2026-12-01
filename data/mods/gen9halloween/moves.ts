@@ -903,5 +903,31 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		onPrepareHit(target, source) {
 			this.add('-anim', source, 'Splash', target);
 		},
-	}
+	},
+	shadowfell: {
+		name: "Shadow Fell",
+		shortDesc: "1.5x power if opponent has a higher BST.",
+		category: 'Special',
+		type: 'Ghost',
+		basePower: 90,
+		basePowerCallback(pokemon, target, move) {
+			if (target.species.bst > pokemon.species.bst) {
+				pokemon.m.boostedShadowFell = true;
+				return 135;
+			}
+			return 90;
+		},
+		accuracy: 100,
+		pp: 10,
+		priority: 0,
+		target: 'normal',
+		flags: {},
+		onPrepareHit(target, source, move) {
+			if (source.m.boostedShadowFell) {
+				source.m.boostedShadowFell = false;
+				this.add('-anim', source, 'Torment', source);
+			}
+			this.add('-anim', source, 'Shadow Ball', target);
+		},
+	},
 };

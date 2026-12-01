@@ -88,7 +88,9 @@ export const commands: Chat.ChatCommands = {
 			inexactMsg = `No Pok\u00e9mon named '${target}' was found in ${format}. Searching for '${searchResults[0].name}' instead.`;
 		}
 		const species = dex.species.get(searchResults[0].name);
+
 		if (species.id === 'petmodder') throw new Chat.ErrorMessage(`Showing all Petmodder sets would flood the chat, please search each forme individually.`);
+
 		const movesets = [];
 		const setsToCheck = [species];
 		if (species.otherFormes) setsToCheck.push(...species.otherFormes.map(pkmn => dex.species.get(pkmn)));

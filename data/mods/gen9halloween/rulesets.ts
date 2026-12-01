@@ -1,3 +1,4 @@
+// exported for server/chat-plugins/petmods
 export const RUBBA_DUB_SUB_MOVES: { [f: string]: string } = {
 	'starpiranhaplant': 'Hyper Fang',
 	'cyaneedle': 'Rapid Spin',
@@ -57,9 +58,9 @@ export const RUBBA_DUB_SUB_MOVES: { [f: string]: string } = {
 };
 
 export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable = {
-	halloweenadvent: {
+	rubbadubsubrule: {
 		effectType: "Rule",
-		name: "Halloween Advent",
+		name: "Rubba Dub Sub Rule",
 		onBegin() {
 			for (const side of this.sides) {
 				for (const pokemon of side.pokemon) {

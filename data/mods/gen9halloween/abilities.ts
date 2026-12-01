@@ -2,7 +2,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	// Prompt 1
 	fallingfighter: {
 		onStart(source) {
-			this.add('-ability', source, 'Gravity Field');
+			this.add('-ability', source, 'Falling Fighter');
 			this.field.addPseudoWeather('gravity', source);
 		},
 		flags: {},
@@ -381,6 +381,9 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		rating: 4,
 		flags: {},
 		shortDesc: "While active, inverts type weaknesses, resistances and natural immunities for everyone.",
+		onStart(pokemon) {
+			this.add('-ability', pokemon, 'Table-Turn');
+		},
 		onAnyNegateImmunity: false,
 		onAnyEffectiveness(typeMod, target, type, move) {
 			// One field inversion, even when more than one active Pokemon has Table-Turn.
@@ -418,7 +421,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		gen: 9,
 		rating: 3,
 		flags: { breakable: 1 },
-		shortDesc: "Immune to major status; contact attackers have a 30% chance to be burned.",
+		shortDesc: "Immune to volatile statuses, contact attackers have a 30% chance to be burned.",
 		onSetStatus(status, target, source, effect) {
 			if ((effect as Move)?.status) this.add('-immune', target, '[from] ability: Pumpkin Disguise');
 			return false;

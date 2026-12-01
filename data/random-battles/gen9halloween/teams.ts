@@ -158,15 +158,8 @@ export class RandomHallo extends RandomTeams {
 		const typeWeaknesses: { [k: string]: number } = {};
 		const typeDoubleWeaknesses: { [k: string]: number } = {};
 		const teamDetails: RandomTeamsTypes.TeamDetails = {};
-		let magicBouncers = 0;
 
-		let pokemonList = Object.keys(this.randomSets);
-		if (pokemonList.filter(mon => this.dex.species.get(mon).tier === "CAP").length >= 6) {
-			if (ruleTable.has("+tag:cap"))
-				pokemonList = pokemonList.filter(mon => this.dex.species.get(mon).tier === "CAP");
-			else
-				pokemonList = pokemonList.filter(mon => this.dex.species.get(mon).tier !== "CAP");
-		}
+		const pokemonList = Object.keys(this.randomSets);
 		const [pokemonPool, baseSpeciesPool] = this.getPokemonPool(type, pokemon, isMonotype, pokemonList);
 
 		// const leadsRemaining = this.format.gameType === 'doubles' ? 2 : 1;
@@ -240,12 +233,6 @@ export class RandomHallo extends RandomTeams {
 					if (typeWeaknesses['Freeze-Dry'] >= 4 * limitFactor) continue;
 				}
 
-				// Check Magic Bounce
-				if ((species.id === 'fezandipiti' || species.id === 'jirachi' ||
-					species.id === 'ursalunabloodmoon') && magicBouncers >= 1) {
-					continue;
-				}
-
 				// Check compatibility with team
 				if (!this.getPokemonCompatibility(species, pokemon, isDoubles)) continue;
 			}
@@ -291,9 +278,6 @@ export class RandomHallo extends RandomTeams {
 				typeWeaknesses['Fire']++;
 			}
 			if (weakToFreezeDry) typeWeaknesses['Freeze-Dry']++;
-
-			// Increment Magic Bounce counter
-			if (species.id === 'fezandipiti' || species.id === 'jirachi' || species.id === 'ursalunabloodmoon') magicBouncers++;
 
 			// Track what the team has
 			if (set.ability === 'Drizzle' || set.moves.includes('raindance')) teamDetails.rain = 1;
