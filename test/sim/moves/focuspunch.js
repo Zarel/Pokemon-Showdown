@@ -136,10 +136,10 @@ describe('Focus Punch', () => {
 		]]);
 
 		battle.makeChoices('move focuspunch', 'switch 2');
-		const log = battle.getDebugLog();
-		const focusPunchChargeIndex = log.indexOf('|-singleturn|');
-		const switchIndex = log.indexOf('|switch|p2a: Wynaut');
-		assert(focusPunchChargeIndex > switchIndex, `Focus Punch's charge message should occur after switches in Gen 5+`);
+		assert.logOrder(battle, [
+			'|switch|p2a: Wynaut',
+			'|-singleturn|',
+		]);
 	});
 
 	it(`should tighten focus before switches in Gens 3-4`, () => {
@@ -151,9 +151,9 @@ describe('Focus Punch', () => {
 		]]);
 
 		battle.makeChoices('move focuspunch', 'switch 2');
-		const log = battle.getDebugLog();
-		const focusPunchChargeIndex = log.indexOf('|-singleturn|');
-		const switchIndex = log.indexOf('|switch|p2a: Wynaut');
-		assert(focusPunchChargeIndex < switchIndex, `Focus Punch's charge message should occur before switches in Gens 3-4`);
+		assert.logOrder(battle, [
+			'|-singleturn|',
+			'|switch|p2a: Wynaut',
+		]);
 	});
 });

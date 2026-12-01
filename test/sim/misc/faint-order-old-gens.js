@@ -515,8 +515,8 @@ describe('Fainting', () => {
 				'|-activate|p2a: Jynx|move: Destiny Bond',
 				'|faint|p2a: Jynx',
 				'|faint|p1a: Snorlax',
+				'|\n|tie',
 			]);
-			assert(battle.log.indexOf('|tie') > battle.log.indexOf('|faint|p1a: Snorlax'));
 		});
 
 		it(`should activate Destiny Bond after lethal move recoil and display the target's faint first`, () => {
@@ -537,10 +537,10 @@ describe('Fainting', () => {
 				'|-activate|p2a: Jynx|move: Destiny Bond',
 				'|faint|p2a: Jynx',
 				'|faint|p1a: Snorlax',
+				'|\n|tie',
 			]);
 			assert.equal(battle.log.filter(line => line === '|-activate|p2a: Jynx|move: Destiny Bond').length, 1);
 			assert.equal(battle.log.filter(line => line === '|faint|p1a: Snorlax').length, 1);
-			assert(battle.log.indexOf('|tie') > battle.log.indexOf('|faint|p1a: Snorlax'));
 		});
 
 		it(`should defer hazard faints between voluntary switches`, () => {
@@ -634,10 +634,10 @@ describe('Fainting', () => {
 				'|-damage|p2a: Shedinja|0 fnt|[from] Spikes',
 				'|faint|p1a: Alakazam',
 				'|faint|p2a: Shedinja',
+				'|\n|tie',
 			]);
 			assert(battle.ended);
 			assert.equal(battle.winner, '');
-			assert(battle.log.indexOf('|tie') > battle.log.indexOf('|faint|p2a: Shedinja'));
 		});
 	});
 });

@@ -42,12 +42,10 @@ describe('Seeds', () => {
 		]]);
 		battle.makeChoices();
 		battle.makeChoices();
-		const log = battle.getDebugLog();
-		const redOrbIndex = log.indexOf('Groudon-Primal');
-		const electricSeedIndex = log.indexOf('Electric Seed');
-		assert(redOrbIndex > 0, 'Groudon should undergo Primal Reversion');
-		assert(electricSeedIndex > 0, 'Electric Seed should activate');
-		assert(redOrbIndex < electricSeedIndex, 'Groudon should undergo Primal Reversion before Electric Seed activates, because Groudon is faster.');
+		assert.logOrder(battle, [
+			'Groudon-Primal',
+			'Electric Seed',
+		]);
 	});
 
 	it(`should not cause items passed by Symbiosis to be consumed arbitrarily`, () => {

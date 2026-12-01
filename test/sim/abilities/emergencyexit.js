@@ -147,10 +147,10 @@ describe(`Emergency Exit`, () => {
 			{ species: "Stufful", moves: ['sleeptalk'] },
 		]]);
 		battle.makeChoices();
-		const log = battle.getDebugLog();
-		const dragIndex = log.lastIndexOf('|drag|p2a: Stufful|Stufful, M|281/281');
-		const abilityIndex = log.lastIndexOf('|-activate|p1a: Golisopod|ability: Emergency Exit');
-		assert(dragIndex < abilityIndex, 'Stufful should be dragged in before Emergency Exit activates');
+		assert.logOrder(battle, [
+			'|drag|p2a: Stufful|Stufful, M|281/281',
+			'|-activate|p1a: Golisopod|ability: Emergency Exit',
+		]);
 		assert.equal(battle.requestState, 'switch');
 	});
 
