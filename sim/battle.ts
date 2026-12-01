@@ -470,11 +470,15 @@ export class Battle {
 
 	/**
 	 * Runs an event with no source on each Pokémon on the field, in Speed order.
+	 * Includes fractional priority in Gen 4.
 	 */
 	eachEvent(eventid: string, effect?: Effect | null, relayVar?: boolean) {
 		const actives = this.getAllActive();
 		if (!effect && this.effect) effect = this.effect;
-		this.speedSort(actives, (a, b) => b.speed - a.speed);
+		if (this.gen === 4) {
+			for (const pokemon of actives) pokemon.getFractionalPriority();
+		}
+		this.speedSort(actives);
 		for (const pokemon of actives) {
 			this.runEvent(eventid, pokemon, null, effect, relayVar);
 		}
@@ -1821,7 +1825,10 @@ export class Battle {
 				}
 			}
 		}
-		// Gen 2 and 4 rolls happen at 'BeforeTurn'
+		// Gen 4 rolls happen at 'BeforeTurn'
+		// technically, Gen 2 rolls also happen at 'BeforeTurn'
+		// but they still this turn's move order
+		if (this.gen === 2) this.quickClawRoll = this.randomChance(60, 256);
 		if (this.gen === 3) this.quickClawRoll = this.randomChance(1, 5);
 
 		this.makeRequest('move');
@@ -2716,14 +2723,18 @@ export class Battle {
 		if (!action.pokemon) {
 			action.speed = 1;
 		} else {
-			action.speed = action.pokemon.getActionSpeed();
-			if (this.gen === 4) action.fractionalPriority = action.pokemon.getFractionalPriority();
+			const pokemon = action.pokemon as Pokemon;
+			action.speed = pokemon.getActionSpeed();
+			if ((this.gen === 2 && action.choice === 'move') || this.gen === 4) {
+				action.fractionalPriority = pokemon.getFractionalPriority();
+			}
 		}
 	}
 
 	runAction(action: Action) {
 		const pokemonOriginalHP = action.pokemon?.hp;
 		let residualPokemon: (readonly [Pokemon, number])[] = [];
+		this.updateSpeed();
 		// returns whether or not we ended in a callback
 		switch (action.choice) {
 		case 'start': {
@@ -2856,8 +2867,6 @@ export class Battle {
 
 		case 'beforeTurn':
 			this.eachEvent('BeforeTurn');
-			// Gen 3 roll happens at 'BeforeSelection'
-			if (this.gen === 2) this.quickClawRoll = this.randomChance(60, 256);
 			if (this.gen === 4) {
 				// at this point, switch and move order for this turn has been determined
 				// this Quick Claw roll determines priority for other events during this turn and switch/move order of the next turn
@@ -2867,7 +2876,6 @@ export class Battle {
 		case 'residual':
 			this.add('');
 			this.clearActiveMove(true);
-			this.updateSpeed();
 			residualPokemon = this.getAllActive().map(pokemon => [pokemon, pokemon.hp] as const);
 			this.fieldEvent('Residual');
 			if (!this.ended) this.add('upkeep');

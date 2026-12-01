@@ -589,19 +589,21 @@ export class Pokemon {
 
 	updateSpeed() {
 		this.speed = this.getActionSpeed();
+		if (this.battle.gen === 4) this.getFractionalPriority();
 	}
 
 	getFractionalPriority() {
-		if (this.battle.gen !== 4) throw new Error("Fractional priority is only relevant in Gen 4");
+		if (this.battle.gen !== 2 && this.battle.gen !== 4) throw new Error("Fractional priority is only relevant in Gens 2 and 4");
 		// Running the full event would be the correct behavior, but for performance reasons,
 		// we only run the singleEvent version of the FractionalPriority event.
 		// Stall has lower priority than the items.
 		// this.fractionalPriority = this.battle.priorityEvent('FractionalPriority', this, null, undefined, 0);
-		this.fractionalPriority =
+		const fractionalPriority =
 			this.battle.singleEvent('FractionalPriority', this.getItem(), this.itemState, this, null, undefined, 0) ||
 			this.battle.singleEvent('FractionalPriority', this.getAbility(), this.abilityState, this, null, undefined, 0) ||
 			0;
-		return this.fractionalPriority;
+		if (this.battle.gen === 4) this.fractionalPriority = fractionalPriority;
+		return fractionalPriority;
 	}
 
 	calculateStat(statName: StatIDExceptHP, boost: number, modifier?: number, statUser?: Pokemon) {
