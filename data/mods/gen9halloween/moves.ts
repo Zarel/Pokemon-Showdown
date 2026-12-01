@@ -159,6 +159,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		target: "allAdjacent",
 		type: "Flying",
 		shortDesc: 'Damage doubles if the target is using Fly, Bounce, or Sky Drop.',
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Brutal Swing', target);
+		},
 	},
 	hideaway: {
 		name: "Hide Away",
@@ -175,6 +178,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		terrain: 'grassyterrain',
 		selfSwitch: true,
 		shortDesc: 'Sets Grassy Terrain, then switches the user out.',
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Thousand Waves', source);
+		},
 	},
 	// Prompt 2
 	disguiseslap: {
@@ -192,6 +198,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: '50 + half Fling power; applies the item effect without consuming it.',
 		onPrepareHit(target, source) {
 			if (source.ignoringItem(true) || !source.item || source.hasItem(['kingsrock', 'razorfang'])) return false;
+			this.add('-anim', source, 'Wake-Up Slap', target);
 		},
 		onModifyMove(move, source) {
 			const item = source.getItem();
@@ -240,6 +247,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		onHit(pokemon) {
 			pokemon.addVolatile('stall');
+			this.add('-anim', pokemon, 'Protect', pokemon);
 		},
 		condition: {
 			duration: 1,
@@ -303,6 +311,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			}
 			this.field.clearTerrain();
 		},
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Low Sweep', target);
+		},
 	},
 	// Prompt 5
 	plasmadrainer: {
@@ -325,6 +336,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			if (move.isMax && move.baseMove) move = this.dex.getActiveMove(move.baseMove);
 			const deducted = target.deductPP(move.id, 3);
 			if (deducted) this.add('-activate', target, 'move: Spite', move.name, deducted);
+		},
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Thunder Cage', target);
+			this.add('-anim', source, 'Parabolic Charge', target);
 		},
 	},
 	psychotrap: {
@@ -376,6 +391,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				}
 			},
 		},
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Miracle Eye', target);
+			this.add('-anim', source, 'Pursuit', target);
+		},
 	},
 	stargaze: {
 		name: 'Stargaze',
@@ -392,6 +411,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: '+1 Sp. Atk/Sp. Def and Focus Energy; crit boosts do not stack.',
 		boosts: { spa: 1, spd: 1 },
 		volatileStatus: 'focusenergy',
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Moonlight', target);
+		},
 	},
 	// Prompt 6
 	patchworkpress: {
@@ -412,6 +434,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			onHit(target, source, move) {
 				if (this.queue.willMove(target)) target.addVolatile('torment', source, move);
 			},
+		},
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Hard Press', target);
 		},
 	},
 	doubledip: {
@@ -454,6 +479,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			onBasePower(basePower, source, target, move) {
 				if (move.sourceEffect === 'doubledip') return this.chainModify(0.75);
 			},
+		},
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Recycle', target);
 		},
 	},
 	// Prompt 7
@@ -504,6 +532,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				ally.lastItem = '';
 			}
 		},
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Flower Trick', target);
+			this.add('-anim', source, 'Recycle', target);
+		},
 	},
 	// Prompt 8
 	greenthumb: {
@@ -523,6 +555,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			return source.hasItem(['hearthflamemask', 'wellspringmask', 'cornerstonemask']);
 		},
 		sideCondition: 'seedling',
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Floral Healing', source);
+		},
 	},
 	// Prompt 9
 	coldones: {
@@ -539,6 +574,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		type: 'Fairy',
 		shortDesc: 'Hits twice. Priority +1.',
 		multihit: 2,
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Bubble', target);
+			this.add('-anim', source, 'Mind Blown', target);
+		},
 	},
 	pridepiercer: {
 		name: 'Pride Piercer',
@@ -554,6 +593,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		type: 'Ice',
 		shortDesc: 'Sets a rainbow on the user\'s side for four turns.',
 		self: { sideCondition: 'waterpledge' },
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Aqua Cutter', target);
+			this.add('-anim', target, 'Moonlight', source);
+		},
 	},
 	// Prompt 10
 	wrapperslice: {
@@ -570,6 +613,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		type: 'Fairy',
 		shortDesc: 'Drains 1/2 the damage dealt. Slicing move.',
 		drain: [1, 2],
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Dazzling Gleam', target);
+			this.add('-anim', source, 'Slash', target);
+		},
 	},
 	hiddenrazor: {
 		name: 'Hidden Razor',
@@ -585,6 +632,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		type: 'Steel',
 		shortDesc: 'High critical-hit ratio. Slicing move.',
 		critRatio: 2,
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Slash', target);
+		},
 	},
 	// Prompt 11
 	ironcage: {
@@ -601,6 +651,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		type: 'Steel',
 		shortDesc: 'Traps the target for 4-5 turns, dealing 1/8 max HP each turn.',
 		volatileStatus: 'partiallytrapped',
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Lock-On', target);
+			this.add('-anim', source, 'Hard Press', target);
+		},
 	},
 	// Prompt 12
 	silentwind: {
@@ -622,6 +676,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				if (target.hasType('Ghost')) this.boost({ spd: -1 }, target, source, move);
 				else if (target.addType('Ghost')) this.add('-start', target, 'typeadd', 'Ghost', '[from] move: Silent Wind');
 			},
+		},
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Ominous Wind', target);
+			this.add('-anim', source, 'Hex', target);
 		},
 	},
 	papelpummel: {
@@ -688,6 +746,13 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				move.secondaries = [{ chance: 100, volatileStatus: 'smackdown' }];
 			}
 		},
+		onPrepareHit(target, source) {
+			const type = 
+				source.hasType('Ghost') ? 'Water' :
+				source.hasType('Fire') ? 'Fire' :
+				'Grass';
+			this.add('-anim', source, `Ivy Cudgel ${type}`, target);
+		},
 	},
 	// Prompt 13
 	jackflare: {
@@ -704,6 +769,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		type: 'Fire',
 		shortDesc: 'Lowers the target\'s Attack by 1.',
 		secondary: { chance: 100, boosts: { atk: -1 } },
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Heat Wave', target);
+		},
 	},
 	// Prompt 14
 	chillout: {
@@ -724,6 +792,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		self: { boosts: { def: -1, spd: -1 } },
 		zMove: { basePower: 190 },
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Mist', target);
+			this.add('-anim', source, 'Powder Snow', target);
+		},
 	},
 	bunkshot: {
 		num: -22,
@@ -743,6 +815,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		contestType: "Tough",
 		gen: 9,
 		shortDesc: "30% chance to poison the target.",
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Baneful Bunker', target);
+			this.add('-anim', source, 'Gunk Shot', target);
+		},
 	},
 	vish: {
 		name: 'Vish',
@@ -760,6 +836,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		type: "Normal",
 		zMove: { boost: { spd: 1 } },
 		contestType: "Cute",
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Wish', target);
+		},
 	},
 	crowfeast: {
 		name: 'Crow Feast',
@@ -773,11 +852,15 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		flags: { protect: 1, mirror: 1, metronome: 1 },
 		target: 'normal',
 		type: 'Flying',
-		shortDesc: '+20 BP per target stat-drop stage; lowers its Attack by 1.',
+		shortDesc: '+20 BP per target stat stage drops, Atk -1.',
 		basePowerCallback(source, target) {
 			return 60 + 20 * Object.values(target.boosts).reduce((sum, stage) => sum + Math.max(0, -stage), 0);
 		},
 		secondary: { chance: 100, boosts: { atk: -1 } },
+		onPrepareHit(target, source) {
+			this.add('-anim', target, 'Feather Dance', target);
+			this.add('-anim', source, 'Hex', target);
+		},
 	},
 	jaroma: {
 		name: 'Jaroma',
@@ -796,13 +879,18 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		secondary: {
 			chance: 20,
 			onHit(target, source, move) {
+				this.add('-anim', source, 'Grassy Terrain', target);
 				this.field.setTerrain('grassyterrain', source, move);
 			},
+		},
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Seed Flare', target);
+			this.add('-anim', source, 'Prismatic Laser', target);
 		},
 	},
 	rubbadubsub: {
 		name: "Rubba Dub Sub",
-		shortDesc: "Transforms into another move based forme.",
+		shortDesc: "Transforms into another move, based on forme.",
 		category: "Status",
 		basePower: 0,
 		accuracy: true,
@@ -812,5 +900,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		priority: 0,
 		target: 'self',
 		flags: { nosketch: 1, noassist: 1, noparentalbond: 1, nosleeptalk: 1 },
+		onPrepareHit(target, source) {
+			this.add('-anim', source, 'Splash', target);
+		},
 	}
 };
