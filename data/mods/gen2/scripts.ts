@@ -632,8 +632,7 @@ export const Scripts: ModdedBattleScriptsData = {
 
 			if (move.id === 'present') {
 				const getIndex = (p: Pokemon) => {
-					const types = p.getTypes();
-					const t = types[types.length > 1 ? 1 : 0];
+					const t = p.getTypes().slice(0, 2).slice(-1)[0];
 					return this.dex.types.get(t).num;
 				};
 				attack = 10;
