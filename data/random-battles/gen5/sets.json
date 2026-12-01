@@ -19,7 +19,7 @@
         "sets": [
             {
                 "role": "Fast Attacker",
-                "movepool": ["airslash", "dragonpulse", "fireblast", "focusblast", "hiddenpowergrass", "roost"],
+                "movepool": ["airslash", "fireblast", "focusblast", "hiddenpowergrass", "roost"],
                 "abilities": ["Blaze", "Solar Power"]
             },
             {
@@ -95,7 +95,7 @@
         ]
     },
     "raticate": {
-        "level": 89,
+        "level": 88,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -189,7 +189,7 @@
         ]
     },
     "nidoking": {
-        "level": 82,
+        "level": 81,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -238,7 +238,7 @@
         ]
     },
     "wigglytuff": {
-        "level": 98,
+        "level": 99,
         "sets": [
             {
                 "role": "Fast Support",
@@ -258,7 +258,7 @@
         ]
     },
     "vileplume": {
-        "level": 88,
+        "level": 87,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -304,10 +304,10 @@
         ]
     },
     "dugtrio": {
-        "level": 83,
+        "level": 84,
         "sets": [
             {
-                "role": "Fast Support",
+                "role": "Fast Attacker",
                 "movepool": ["earthquake", "honeclaws", "stoneedge", "suckerpunch"],
                 "abilities": ["Arena Trap"]
             },
@@ -330,7 +330,7 @@
         ]
     },
     "golduck": {
-        "level": 88,
+        "level": 87,
         "sets": [
             {
                 "role": "Bulky Setup",
@@ -361,7 +361,7 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["closecombat", "extremespeed", "flareblitz", "morningsun", "toxic", "wildcharge", "willowisp"],
+                "movepool": ["closecombat", "extremespeed", "flareblitz", "morningsun", "toxic", "willowisp"],
                 "abilities": ["Intimidate"]
             },
             {
@@ -415,7 +415,7 @@
         ]
     },
     "victreebel": {
-        "level": 90,
+        "level": 89,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -502,7 +502,7 @@
         ]
     },
     "dewgong": {
-        "level": 89,
+        "level": 90,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -538,7 +538,7 @@
         ]
     },
     "gengar": {
-        "level": 78,
+        "level": 77,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -606,7 +606,7 @@
         ]
     },
     "marowak": {
-        "level": 87,
+        "level": 88,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -719,7 +719,7 @@
         ]
     },
     "mrmime": {
-        "level": 89,
+        "level": 90,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -730,7 +730,7 @@
         ]
     },
     "scyther": {
-        "level": 78,
+        "level": 80,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -771,7 +771,7 @@
         ]
     },
     "tauros": {
-        "level": 81,
+        "level": 79,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -867,7 +867,7 @@
         ]
     },
     "omastar": {
-        "level": 80,
+        "level": 81,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -973,7 +973,7 @@
         ]
     },
     "dragonite": {
-        "level": 71,
+        "level": 70,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -1060,7 +1060,7 @@
         "sets": [
             {
                 "role": "Wallbreaker",
-                "movepool": ["aquatail", "doubleedge", "firepunch", "shadowclaw", "trick", "uturn"],
+                "movepool": ["brickbreak", "doubleedge", "shadowclaw", "uturn"],
                 "abilities": ["Frisk"]
             }
         ]
@@ -1087,7 +1087,7 @@
         ]
     },
     "ariados": {
-        "level": 97,
+        "level": 98,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -1107,7 +1107,7 @@
         ]
     },
     "lanturn": {
-        "level": 85,
+        "level": 84,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -1200,7 +1200,7 @@
         ]
     },
     "jumpluff": {
-        "level": 79,
+        "level": 81,
         "sets": [
             {
                 "role": "Fast Support",
@@ -1230,7 +1230,7 @@
         ]
     },
     "quagsire": {
-        "level": 87,
+        "level": 86,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -1286,7 +1286,7 @@
         ]
     },
     "wobbuffet": {
-        "level": 91,
+        "level": 93,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -1344,12 +1344,6 @@
         "level": 83,
         "sets": [
             {
-                "role": "Wallbreaker",
-                "movepool": ["earthquake", "ironhead", "roar", "rockslide", "toxic"],
-                "abilities": ["Sheer Force"],
-                "preferredTypes": ["Steel"]
-            },
-            {
                 "role": "Staller",
                 "movepool": ["earthquake", "heavyslam", "protect", "toxic"],
                 "abilities": ["Sturdy"]
@@ -1377,7 +1371,7 @@
         ]
     },
     "qwilfish": {
-        "level": 84,
+        "level": 82,
         "sets": [
             {
                 "role": "Fast Support",
@@ -1387,7 +1381,7 @@
         ]
     },
     "scizor": {
-        "level": 79,
+        "level": 78,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -1402,7 +1396,7 @@
         ]
     },
     "shuckle": {
-        "level": 98,
+        "level": 99,
         "sets": [
             {
                 "role": "Staller",
@@ -1523,7 +1517,7 @@
         ]
     },
     "houndoom": {
-        "level": 81,
+        "level": 82,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -1533,7 +1527,7 @@
         ]
     },
     "kingdra": {
-        "level": 81,
+        "level": 80,
         "sets": [
             {
                 "role": "Bulky Setup",
@@ -1548,16 +1542,11 @@
         ]
     },
     "donphan": {
-        "level": 82,
+        "level": 84,
         "sets": [
             {
                 "role": "Bulky Attacker",
                 "movepool": ["earthquake", "iceshard", "rapidspin", "stoneedge", "toxic"],
-                "abilities": ["Sturdy"]
-            },
-            {
-                "role": "Staller",
-                "movepool": ["earthquake", "protect", "stoneedge", "toxic"],
                 "abilities": ["Sturdy"]
             }
         ]
@@ -1573,7 +1562,7 @@
         ]
     },
     "stantler": {
-        "level": 90,
+        "level": 91,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -1584,7 +1573,7 @@
         ]
     },
     "smeargle": {
-        "level": 90,
+        "level": 91,
         "sets": [
             {
                 "role": "Fast Support",
@@ -1666,7 +1655,7 @@
         ]
     },
     "suicune": {
-        "level": 79,
+        "level": 80,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -1675,7 +1664,7 @@
             },
             {
                 "role": "Bulky Setup",
-                "movepool": ["calmmind", "hydropump", "icebeam", "rest", "scald", "substitute"],
+                "movepool": ["calmmind", "icebeam", "rest", "scald", "substitute"],
                 "abilities": ["Pressure"]
             },
             {
@@ -1715,7 +1704,7 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["bravebird", "earthquake", "roost", "sacredfire", "substitute", "toxic"],
+                "movepool": ["bravebird", "earthquake", "recover", "sacredfire", "substitute", "toxic"],
                 "abilities": ["Regenerator"]
             }
         ]
@@ -1772,7 +1761,7 @@
         ]
     },
     "swampert": {
-        "level": 80,
+        "level": 81,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -1790,10 +1779,9 @@
         "level": 96,
         "sets": [
             {
-                "role": "Fast Attacker",
-                "movepool": ["crunch", "doubleedge", "firefang", "suckerpunch", "taunt"],
-                "abilities": ["Intimidate"],
-                "preferredTypes": ["Fire"]
+                "role": "Bulky Support",
+                "movepool": ["crunch", "healbell", "suckerpunch", "superfang", "taunt", "toxic"],
+                "abilities": ["Intimidate"]
             }
         ]
     },
@@ -1808,7 +1796,7 @@
         ]
     },
     "beautifly": {
-        "level": 100,
+        "level": 99,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -1858,7 +1846,7 @@
         ]
     },
     "swellow": {
-        "level": 79,
+        "level": 80,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -1900,7 +1888,7 @@
         ]
     },
     "masquerain": {
-        "level": 88,
+        "level": 89,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -1960,7 +1948,7 @@
         ]
     },
     "shedinja": {
-        "level": 94,
+        "level": 93,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -1990,7 +1978,7 @@
         ]
     },
     "hariyama": {
-        "level": 86,
+        "level": 85,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -2130,7 +2118,7 @@
         ]
     },
     "swalot": {
-        "level": 93,
+        "level": 92,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -2146,7 +2134,7 @@
         ]
     },
     "sharpedo": {
-        "level": 82,
+        "level": 81,
         "sets": [
             {
                 "role": "Staller",
@@ -2201,7 +2189,7 @@
         ]
     },
     "grumpig": {
-        "level": 91,
+        "level": 90,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -2216,7 +2204,7 @@
         ]
     },
     "spinda": {
-        "level": 98,
+        "level": 97,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -2235,7 +2223,7 @@
             },
             {
                 "role": "Bulky Attacker",
-                "movepool": ["dracometeor", "earthquake", "fireblast", "roost", "uturn"],
+                "movepool": ["dracometeor", "earthquake", "fireblast", "roost", "toxic", "uturn"],
                 "abilities": ["Levitate"]
             }
         ]
@@ -2282,7 +2270,7 @@
         ]
     },
     "seviper": {
-        "level": 93,
+        "level": 92,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -2293,7 +2281,7 @@
         ]
     },
     "lunatone": {
-        "level": 93,
+        "level": 94,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -2370,7 +2358,7 @@
         ]
     },
     "armaldo": {
-        "level": 84,
+        "level": 86,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -2397,7 +2385,7 @@
         ]
     },
     "castform": {
-        "level": 98,
+        "level": 97,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -2407,7 +2395,7 @@
         ]
     },
     "kecleon": {
-        "level": 97,
+        "level": 98,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -2437,7 +2425,7 @@
         ]
     },
     "tropius": {
-        "level": 92,
+        "level": 91,
         "sets": [
             {
                 "role": "Staller",
@@ -2462,18 +2450,18 @@
         ]
     },
     "absol": {
-        "level": 87,
+        "level": 88,
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["nightslash", "pursuit", "suckerpunch", "superpower", "zenheadbutt"],
-                "abilities": ["Justified"],
+                "movepool": ["nightslash", "psychocut", "pursuit", "suckerpunch", "superpower"],
+                "abilities": ["Super Luck"],
                 "preferredTypes": ["Fighting"]
             },
             {
                 "role": "Setup Sweeper",
                 "movepool": ["nightslash", "suckerpunch", "superpower", "swordsdance"],
-                "abilities": ["Justified"]
+                "abilities": ["Super Luck"]
             }
         ]
     },
@@ -2508,7 +2496,7 @@
         "sets": [
             {
                 "role": "Setup Sweeper",
-                "movepool": ["icebeam", "return", "shellsmash", "suckerpunch", "waterfall"],
+                "movepool": ["icebeam", "return", "shellsmash", "waterfall"],
                 "abilities": ["Swift Swim", "Water Veil"],
                 "preferredTypes": ["Ice"]
             }
@@ -2620,7 +2608,7 @@
         ]
     },
     "registeel": {
-        "level": 83,
+        "level": 84,
         "sets": [
             {
                 "role": "Bulky Setup",
@@ -2645,7 +2633,7 @@
         ]
     },
     "latios": {
-        "level": 72,
+        "level": 71,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -2706,7 +2694,7 @@
         ]
     },
     "jirachi": {
-        "level": 74,
+        "level": 75,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -2816,7 +2804,7 @@
         ]
     },
     "staraptor": {
-        "level": 77,
+        "level": 76,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -2868,7 +2856,7 @@
         ]
     },
     "roserade": {
-        "level": 83,
+        "level": 82,
         "sets": [
             {
                 "role": "Fast Support",
@@ -2953,7 +2941,7 @@
         ]
     },
     "mothim": {
-        "level": 91,
+        "level": 92,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -2988,7 +2976,7 @@
         ]
     },
     "floatzel": {
-        "level": 85,
+        "level": 84,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -3060,11 +3048,11 @@
         ]
     },
     "mismagius": {
-        "level": 82,
+        "level": 81,
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["destinybond", "hiddenpowerfighting", "painsplit", "shadowball", "substitute", "taunt", "willowisp"],
+                "movepool": ["destinybond", "hiddenpowerfighting", "shadowball", "substitute", "taunt", "willowisp"],
                 "abilities": ["Levitate"]
             },
             {
@@ -3237,7 +3225,7 @@
         ]
     },
     "lumineon": {
-        "level": 89,
+        "level": 90,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -3246,7 +3234,7 @@
             },
             {
                 "role": "Staller",
-                "movepool": ["icebeam", "protect", "scald", "toxic", "uturn"],
+                "movepool": ["icebeam", "protect", "scald", "toxic"],
                 "abilities": ["Storm Drain"]
             },
             {
@@ -3344,7 +3332,7 @@
         ]
     },
     "magmortar": {
-        "level": 83,
+        "level": 84,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -3390,7 +3378,7 @@
         ]
     },
     "leafeon": {
-        "level": 88,
+        "level": 87,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -3401,7 +3389,7 @@
         ]
     },
     "glaceon": {
-        "level": 88,
+        "level": 89,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -3456,7 +3444,7 @@
         ]
     },
     "gallade": {
-        "level": 85,
+        "level": 84,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -3466,7 +3454,7 @@
         ]
     },
     "probopass": {
-        "level": 90,
+        "level": 91,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -3497,7 +3485,7 @@
         ]
     },
     "froslass": {
-        "level": 78,
+        "level": 79,
         "sets": [
             {
                 "role": "Fast Support",
@@ -3541,17 +3529,17 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["blizzard", "painsplit", "substitute", "thunderbolt", "trick", "voltswitch", "willowisp"],
+                "movepool": ["blizzard", "painsplit", "thunderbolt", "trick", "voltswitch", "willowisp"],
                 "abilities": ["Levitate"]
             }
         ]
     },
     "rotomfan": {
-        "level": 82,
+        "level": 83,
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["airslash", "painsplit", "substitute", "thunderbolt", "trick", "voltswitch", "willowisp"],
+                "movepool": ["airslash", "painsplit", "thunderbolt", "trick", "voltswitch", "willowisp"],
                 "abilities": ["Levitate"]
             }
         ]
@@ -3592,7 +3580,7 @@
         ]
     },
     "azelf": {
-        "level": 79,
+        "level": 78,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -3650,7 +3638,7 @@
         ]
     },
     "giratina": {
-        "level": 70,
+        "level": 69,
         "sets": [
             {
                 "role": "Fast Support",
@@ -3665,7 +3653,7 @@
         ]
     },
     "giratinaorigin": {
-        "level": 72,
+        "level": 71,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -3705,7 +3693,7 @@
         ]
     },
     "manaphy": {
-        "level": 74,
+        "level": 75,
         "sets": [
             {
                 "role": "Bulky Setup",
@@ -3741,7 +3729,7 @@
         ]
     },
     "shayminsky": {
-        "level": 70,
+        "level": 69,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -3957,7 +3945,7 @@
         ]
     },
     "victini": {
-        "level": 75,
+        "level": 76,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -4028,7 +4016,7 @@
         ]
     },
     "watchog": {
-        "level": 95,
+        "level": 94,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -4125,7 +4113,7 @@
         ]
     },
     "unfezant": {
-        "level": 86,
+        "level": 87,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -4166,7 +4154,7 @@
         ]
     },
     "swoobat": {
-        "level": 84,
+        "level": 85,
         "sets": [
             {
                 "role": "Bulky Setup",
@@ -4181,7 +4169,7 @@
         ]
     },
     "excadrill": {
-        "level": 80,
+        "level": 79,
         "sets": [
             {
                 "role": "Bulky Setup",
@@ -4191,7 +4179,7 @@
         ]
     },
     "audino": {
-        "level": 95,
+        "level": 94,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -4211,7 +4199,7 @@
         ]
     },
     "seismitoad": {
-        "level": 84,
+        "level": 85,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -4256,7 +4244,7 @@
         ]
     },
     "scolipede": {
-        "level": 81,
+        "level": 80,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -4312,7 +4300,7 @@
         ]
     },
     "krookodile": {
-        "level": 79,
+        "level": 80,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -4429,7 +4417,7 @@
         ]
     },
     "garbodor": {
-        "level": 90,
+        "level": 88,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -4449,7 +4437,7 @@
         ]
     },
     "cinccino": {
-        "level": 80,
+        "level": 81,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -4510,7 +4498,7 @@
         ]
     },
     "sawsbuck": {
-        "level": 84,
+        "level": 85,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -4565,7 +4553,7 @@
         ]
     },
     "alomomola": {
-        "level": 85,
+        "level": 84,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -4575,7 +4563,7 @@
         ]
     },
     "galvantula": {
-        "level": 79,
+        "level": 80,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -4605,7 +4593,7 @@
         ]
     },
     "klinklang": {
-        "level": 84,
+        "level": 85,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -4657,7 +4645,7 @@
         ]
     },
     "haxorus": {
-        "level": 75,
+        "level": 74,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -4678,7 +4666,7 @@
         ]
     },
     "cryogonal": {
-        "level": 85,
+        "level": 86,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -4734,7 +4722,7 @@
         ]
     },
     "druddigon": {
-        "level": 83,
+        "level": 84,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -4771,7 +4759,7 @@
         ]
     },
     "bouffalant": {
-        "level": 85,
+        "level": 84,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -4781,7 +4769,7 @@
         ]
     },
     "braviary": {
-        "level": 81,
+        "level": 80,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -4894,7 +4882,7 @@
         ]
     },
     "tornadustherian": {
-        "level": 72,
+        "level": 73,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -4904,7 +4892,7 @@
         ]
     },
     "thundurus": {
-        "level": 75,
+        "level": 76,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -4929,7 +4917,7 @@
         ]
     },
     "reshiram": {
-        "level": 70,
+        "level": 71,
         "sets": [
             {
                 "role": "Bulky Attacker",

@@ -12,6 +12,7 @@
 
 import * as path from 'path';
 import * as child_process from 'child_process';
+import { createRequire } from 'module';
 import { FS, Utils, ProcessManager, SQL } from '../../lib';
 
 interface ProcessData {
@@ -32,11 +33,34 @@ function bash(command: string, context: Chat.CommandContext, cwd?: string): Prom
 	return new Promise(resolve => {
 		child_process.exec(command, { cwd }, (error, stdout, stderr) => {
 			let log = `[o] ${stdout}[e] ${stderr}`;
-			if (error) log = `[c] ${error.code}\n${log}`;
+			if (error) log = `[c] ${error.code!}\n${log}`;
 			context.stafflog(log);
 			resolve([error?.code || 0, stdout, stderr]);
 		});
 	});
+}
+
+function clearRequireCache(options: { exclude?: string[] } = {}) {
+	const excludes = [...(options?.exclude || []), '/node_modules/'];
+
+	for (const filepath in require.cache) {
+		if (excludes.some(p => filepath.includes(p))) continue;
+		const mod = require.cache[filepath]; // have to ref to appease ts
+		if (!mod) continue;
+		uncacheModuleTree(mod, excludes);
+		delete require.cache[filepath];
+	}
+}
+
+function uncacheModuleTree(mod: NodeJS.Module, excludes: string[]) {
+	const children = mod.children;
+	if (!children?.length || excludes.some(p => mod.filename.includes(p))) return;
+	// delete before recursing in case of circular requires
+	delete (mod as any).children;
+	for (const child of children) {
+		if (excludes.some(p => child.filename.includes(p))) continue;
+		uncacheModuleTree(child, excludes);
+	}
 }
 
 function keysIncludingNonEnumerable(obj: object) {
@@ -608,13 +632,25 @@ export const commands: Chat.ChatCommands = {
 		await this.parse(`/rebuild`);
 		const lock = Monitor.hotpatchLock;
 		const hotpatches = [
-			'chat', 'formats', 'loginserver', 'punishments', 'dnsbl', 'modlog',
+			'formats', 'chat', 'loginserver', 'punishments', 'dnsbl', 'modlog',
 			'processmanager', 'roomsp', 'usersp',
 		];
 
 		target = toID(target);
 		try {
-			Utils.clearRequireCache({ exclude: ['/lib/process-manager'] });
+			const exclude = ['/lib/process-manager'];
+			if (!['all', 'formats', 'battles', 'validator', 'learnsets'].includes(target)) {
+				exclude.push('/sim/');
+			}
+			clearRequireCache({ exclude });
+			// Node retains `module.parent`, which means each hotpatch refers to the `admin.ts`
+			// from the hotpatch before it in an unbroken chain through every hotpatch,
+			// preventing any of them from being GC'd. There's no way to break this reference,
+			// either.
+			//
+			// But createRequire makes a new module to be a parent, breaking this chain and
+			// allowing hotpatched modules to be GC'd.
+			const reRequire = createRequire(__filename);
 			if (target === 'all') {
 				if (lock['all']) {
 					throw new Chat.ErrorMessage(`Hot-patching all has been disabled by ${lock['all'].by} (${lock['all'].reason})`);
@@ -648,9 +684,9 @@ export const commands: Chat.ChatCommands = {
 				const oldPlugins = Chat.plugins;
 				Chat.destroy();
 
-				global.Chat = require('../chat').Chat;
+				global.Chat = reRequire('../chat').Chat;
 				Chat.start(Config.subprocessescache);
-				global.Tournaments = require('../tournaments').Tournaments;
+				global.Tournaments = reRequire('../tournaments').Tournaments;
 
 				this.sendReply("Reloading chat plugins...");
 				Chat.loadPlugins(oldPlugins);
@@ -664,11 +700,18 @@ export const commands: Chat.ChatCommands = {
 				}
 				this.sendReply('Hotpatching processmanager prototypes...');
 
-				// keep references
-				const cache = { ...require.cache };
-				Utils.clearRequireCache();
-				const newPM = require('../../lib/process-manager');
-				require.cache = cache;
+				// grab new prototypes and graft them onto old PM instances.
+				// restore the old require.cache afterwards because it has all
+				// the references to the modules actually being used
+				const pmPath = require.resolve('../../lib/process-manager');
+				const oldPMModule = require.cache[pmPath];
+				delete require.cache[pmPath];
+				const newPM = reRequire('../../lib/process-manager');
+				if (oldPMModule) {
+					require.cache[pmPath] = oldPMModule;
+				} else {
+					delete require.cache[pmPath];
+				}
 
 				const protos = [
 					[ProcessManager.QueryProcessManager, newPM.QueryProcessManager],
@@ -677,7 +720,7 @@ export const commands: Chat.ChatCommands = {
 					[ProcessManager.RawProcessManager, newPM.RawProcessManager],
 					[ProcessManager.QueryProcessWrapper, newPM.QueryProcessWrapper],
 					[ProcessManager.StreamProcessWrapper, newPM.StreamProcessWrapper],
-					[ProcessManager.RawProcessManager, newPM.RawProcessWrapper],
+					[ProcessManager.RawProcessWrapper, newPM.RawProcessWrapper],
 				].map(part => part.map(constructor => constructor.prototype));
 
 				for (const [oldProto, newProto] of protos) {
@@ -700,12 +743,12 @@ export const commands: Chat.ChatCommands = {
 				let newProto: any, oldProto: any, message: string;
 				switch (target) {
 				case 'usersp':
-					newProto = require('../users').User.prototype;
+					newProto = reRequire('../users').User.prototype;
 					oldProto = Users.User.prototype;
 					message = 'user prototypes';
 					break;
 				case 'roomsp':
-					newProto = require('../rooms').BasicRoom.prototype;
+					newProto = reRequire('../rooms').BasicRoom.prototype;
 					oldProto = Rooms.BasicRoom.prototype;
 					message = 'rooms prototypes';
 					break;
@@ -751,7 +794,7 @@ export const commands: Chat.ChatCommands = {
 				}
 				this.sendReply("Hotpatching tournaments...");
 
-				global.Tournaments = require('../tournaments').Tournaments;
+				global.Tournaments = reRequire('../tournaments').Tournaments;
 				Chat.loadPlugin(Tournaments, 'tournaments');
 				this.sendReply("DONE");
 			} else if (target === 'formats' || target === 'battles') {
@@ -767,7 +810,8 @@ export const commands: Chat.ChatCommands = {
 				this.sendReply("Hotpatching formats...");
 
 				// reload .sim-dist/dex.js
-				global.Dex = require('../../sim/dex').Dex;
+				global.Dex = reRequire('../../sim/dex').Dex;
+				global.TeamValidator = reRequire('../../sim/team-validator').TeamValidator;
 				// rebuild the formats list
 				Rooms.global.formatList = '';
 				// respawn validator processes
@@ -777,14 +821,14 @@ export const commands: Chat.ChatCommands = {
 				// respawn datasearch processes (crashes otherwise, since the Dex data in the PM can be out of date)
 				void Chat.plugins.datasearch?.PM?.respawn();
 				// update teams global
-				global.Teams = require('../../sim/teams').Teams;
+				global.Teams = reRequire('../../sim/teams').Teams;
 				// broadcast the new formats list to clients
 				Rooms.global.sendAll(Rooms.global.formatListText);
 				this.sendReply("DONE");
 			} else if (target === 'loginserver') {
 				this.sendReply("Hotpatching loginserver...");
 				FS('config/custom.css').unwatch();
-				global.LoginServer = require('../loginserver').LoginServer;
+				global.LoginServer = reRequire('../loginserver').LoginServer;
 				this.sendReply("DONE. New login server requests will use the new code.");
 			} else if (target === 'learnsets' || target === 'validator') {
 				if (lock['validator']) {
@@ -796,8 +840,9 @@ export const commands: Chat.ChatCommands = {
 
 				this.sendReply("Hotpatching validator...");
 				void TeamValidatorAsync.PM.respawn();
+				// don't update the same-process TeamValidator; that one gets hotpatched with Dex
 				// update teams global too while we're at it
-				global.Teams = require('../../sim/teams').Teams;
+				global.Teams = reRequire('../../sim/teams').Teams;
 				this.sendReply("DONE. Any battles started after now will have teams be validated according to the new code.");
 			} else if (target === 'punishments') {
 				if (lock['punishments']) {
@@ -805,12 +850,12 @@ export const commands: Chat.ChatCommands = {
 				}
 
 				this.sendReply("Hotpatching punishments...");
-				global.Punishments = require('../punishments').Punishments;
+				global.Punishments = reRequire('../punishments').Punishments;
 				this.sendReply("DONE");
 			} else if (target === 'dnsbl' || target === 'datacenters' || target === 'iptools') {
 				this.sendReply("Hotpatching ip-tools...");
 
-				global.IPTools = require('../ip-tools').IPTools;
+				global.IPTools = reRequire('../ip-tools').IPTools;
 				void IPTools.loadHostsAndRanges();
 				this.sendReply("DONE");
 			} else if (target === 'modlog') {
@@ -829,7 +874,7 @@ export const commands: Chat.ChatCommands = {
 				this.sendReply("Hotpatching modlog...");
 
 				void Rooms.Modlog.restart();
-				// eslint-disable-next-line @typescript-eslint/await-thenable
+				// oxlint-disable-next-line typescript/await-thenable
 				await Rooms.Modlog.readyPromise;
 				this.sendReply("DONE");
 			} else if (target.startsWith('disable')) {
@@ -929,7 +974,7 @@ export const commands: Chat.ChatCommands = {
 				for (const row of rows) {
 					if (!row.trim()) continue;
 					const [pid, cpu, time, ram, ...rest] = row.split(' ').filter(Boolean);
-					if (pid === `${child.pid}`) continue; // ignore this process
+					if (pid === `${child.pid!}`) continue; // ignore this process
 					const entry: ProcessData = { cmd: rest.join(' ') };
 					// at the point of 0:00.[num], it's in so few seconds we don't care, so
 					// we don't need to clutter the display
@@ -962,23 +1007,23 @@ export const commands: Chat.ChatCommands = {
 
 		for (const manager of ProcessManager.processManagers) {
 			for (const [i, process] of manager.processes.entries()) {
-				const pid = process.getProcess().pid;
+				const pid = process.getProcess().pid ?? 'ERROR';
 				let managerName = manager.basename;
 				if (managerName.startsWith('index.')) { // doesn't actually tell us anything abt the process
 					managerName = manager.filename.split(path.sep).slice(-2).join(path.sep);
 				}
 				buf += `<strong>${pid}</strong> - ${managerName} ${i} (load ${process.getLoad()}`;
-				const info = processes.get(`${pid}`)!;
+				const info = processes.get(`${pid}`);
 				const display = [];
-				if (info.cpu) display.push(`CPU: ${info.cpu}`);
-				if (info.time) display.push(`time: ${info.time}`);
-				if (info.ram) display.push(`RAM: ${info.ram}`);
-				if (display.length) buf += `, ${display.join(', ')})`;
-				buf += `<br />`;
+				if (info?.cpu) display.push(`CPU: ${info.cpu}`);
+				if (info?.time) display.push(`time: ${info.time}`);
+				if (info?.ram) display.push(`RAM: ${info.ram}`);
+				if (display.length) buf += `, ${display.join(', ')}`;
+				buf += `)<br />`;
 				processes.delete(`${pid}`);
 			}
 			for (const [i, process] of manager.releasingProcesses.entries()) {
-				const pid = process.getProcess().pid;
+				const pid = process.getProcess().pid ?? 'ERROR';
 				buf += `<strong>${pid}</strong> - PENDING RELEASE ${manager.basename} ${i} (load ${process.getLoad()}`;
 				const info = processes.get(`${pid}`);
 				if (info) {
@@ -986,9 +1031,9 @@ export const commands: Chat.ChatCommands = {
 					if (info.cpu) display.push(`CPU: ${info.cpu}`);
 					if (info.time) display.push(`time: ${info.time}`);
 					if (info.ram) display.push(`RAM: ${info.ram}`);
-					if (display.length) buf += `, ${display.join(', ')})`;
+					if (display.length) buf += `, ${display.join(', ')}`;
 				}
-				buf += `<br />`;
+				buf += `)<br />`;
 				processes.delete(`${pid}`);
 			}
 		}
@@ -1097,7 +1142,7 @@ export const commands: Chat.ChatCommands = {
 	enableladder(target, room, user) {
 		this.checkCan('disableladder');
 		if (!Ladders.disabled) {
-			throw new Chat.ErrorMessage(`/enable - Ladder is already enabled.`);
+			throw new Chat.ErrorMessage(`/enableladder - Ladder is already enabled.`);
 		}
 		Ladders.disabled = false;
 
@@ -1116,7 +1161,7 @@ export const commands: Chat.ChatCommands = {
 			if (u.connected) u.send(`|pm|~|${u.tempGroup}${u.name}|/raw <div class="broadcast-green">${innerHTML}</div>`);
 		}
 	},
-	enableladderhelp: [`/enable - Allows all rated games to update the ladder. Requires: ~`],
+	enableladderhelp: [`/enableladder - Allows all rated games to update the ladder. Requires: ~`],
 
 	lockdown(target, room, user) {
 		this.checkCan('lockdown');
@@ -1246,6 +1291,48 @@ export const commands: Chat.ChatCommands = {
 	endemergencyhelp: [
 		`/endemergency - Turns off emergency mode. Requires: ~`,
 	],
+
+	async setbot(target, room, user) {
+		this.checkCan('rangeban');
+		const [owner, bot] = target.split(',').map(toID);
+		if (!owner || !bot) return this.popupReply(`Invalid owner/bot usernames specified.`);
+		const [res, error] = await LoginServer.request('setbot', {
+			bot, owner,
+		});
+		if (error || res.actionerror) {
+			this.popupReply(error?.message || res?.actionerror);
+			return null;
+		}
+		if (res.success) {
+			// sometimes they don't log out after getting registered, so this needs to be set
+			const botUser = Users.get(bot);
+			if (botUser) botUser.isUserBot = true;
+			return this.popupReply(`User ${bot} successfully registered as ${owner}'s bot.`);
+		}
+		return this.popupReply(`Registration for ${bot} and ${owner} failed without an error message. Try again later.`);
+	},
+	setbothelp: [`/setbot [owner], [bot] - Registers the [bot] account as a bot belonging to [owner]. Requires: ~`],
+
+	popupnotbot: 'notbot',
+	async notbot(target, room, user, connection, cmd) {
+		this.checkCan('lock');
+		const { targetUser, targetUsername, rest } = this.splitUser(target);
+		const error = (msg: string) => this.cmd === 'popupnotbot' ? this.popupReply(msg) : this.errorReply(msg);
+		if (!targetUser) return error(`User '${targetUsername}' not found.`);
+		if (!targetUser.isUserBot) {
+			return error(`That user is not marked as a bot.`);
+		}
+		const [res, err] = await LoginServer.request('setbot', { bot: targetUser.id, remove: true });
+		if (err) {
+			return error(`Error in updating status: ${err.message} (please report to an admin)`);
+		}
+		if (res.actionerror) return error(res.actionerror);
+		targetUser.isUserBot = false;
+		Config.exemptuserbot?.(targetUser);
+		this.globalModlog(`NOTBOT`, targetUser, rest);
+		this.privateGlobalModAction(`${user.name} removed the bot user flag from ${targetUser.name}.`);
+	},
+	notbothelp: [`/notbot [username], [note] - Removes temporary bot status from [username] with a [note]. Requires: % @ ~`],
 
 	remainingbattles() {
 		this.checkCan('lockdown');
@@ -1455,7 +1542,12 @@ export const commands: Chat.ChatCommands = {
 
 	async rebuild() {
 		this.canUseConsole();
+		if (Monitor.rebuildLock) {
+			throw new Chat.ErrorMessage(`Wait for the current rebuild to finish before rebuilding.`);
+		}
+		Monitor.rebuildLock = true;
 		const [, , stderr] = await bash('node ./build', this);
+		Monitor.rebuildLock = false;
 		if (stderr) {
 			throw new Chat.ErrorMessage(`Crash while rebuilding: ${stderr}`);
 		}
@@ -1494,11 +1586,11 @@ export const commands: Chat.ChatCommands = {
 		logRoom?.roomlog(`>> ${target}`);
 		let uhtmlId = null;
 		try {
-			/* eslint-disable no-eval, @typescript-eslint/no-unused-vars */
+			/* oxlint-disable no-eval, no-unused-vars */
 			const battle = room?.battle;
 			const me = user;
 			let result = eval(target);
-			/* eslint-enable no-eval, @typescript-eslint/no-unused-vars */
+			/* oxlint-enable no-eval, no-unused-vars */
 
 			if (result?.then) {
 				uhtmlId = `eval-${Date.now().toString().slice(-6)}-${Math.random().toFixed(6).slice(-6)}`;
@@ -1654,7 +1746,7 @@ export const pages: Chat.PageTable = {
 		}
 		const bot = Users.get(botid);
 		if (!bot) {
-			return `<div class="pad"><h2>The bot "${bot}" is not available.</h2></div>`;
+			return Utils.html`<div class="pad"><h2>The bot "${botid}" is not available.</h2></div>`;
 		}
 		let canSend = Users.globalAuth.get(bot) === '*';
 		let room;

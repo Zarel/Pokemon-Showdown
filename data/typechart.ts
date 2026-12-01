@@ -210,7 +210,6 @@ export const TypeChart: import('../sim/dex-data').TypeDataTable = {
 	ghost: {
 		num: 7,
 		damageTaken: {
-			trapped: 3,
 			Bug: 2,
 			Dark: 1,
 			Dragon: 0,

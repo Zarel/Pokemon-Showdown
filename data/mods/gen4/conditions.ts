@@ -23,7 +23,7 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 		name: 'slp',
 		effectType: 'Status',
 		onStart(target, source, sourceEffect) {
-			if (sourceEffect && sourceEffect.effectType === 'Move') {
+			if (sourceEffect?.effectType === 'Move') {
 				this.add('-status', target, 'slp', `[from] move: ${sourceEffect.name}`);
 			} else {
 				this.add('-status', target, 'slp');
@@ -99,10 +99,6 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 	substitutebroken: {
 		noCopy: true,
 	},
-	trapped: {
-		inherit: true,
-		noCopy: false,
-	},
 	trapper: {
 		inherit: true,
 		noCopy: false,
@@ -125,6 +121,14 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 		onStart(pokemon) {
 			if (!pokemon.lastMove) return false;
 			this.effectState.move = pokemon.lastMove.id;
+		},
+	},
+	mustrecharge: {
+		inherit: true,
+		onBeforeMove(pokemon) {
+			this.add('cant', pokemon, 'recharge');
+			pokemon.removeVolatile('mustrecharge');
+			return null;
 		},
 	},
 	futuremove: {
