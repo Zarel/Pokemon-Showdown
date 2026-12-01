@@ -3,7 +3,7 @@
 		"level": 88,
 		"sets": [
 			{
-				"movepool": ["Dragon Dance", "Breaking Swipe", "Wing Attack", "Bulldoze"],
+				"movepool": ["Extreme Speed", "Breaking Swipe", "Wing Attack", "Earthquake", "Roost"],
 				"abilities": ["Multiscale"],
 				"items": ["Scizorite"]
 			}
@@ -13,7 +13,7 @@
 		"level": 88,
 		"sets": [
 			{
-				"movepool": ["Stealth Rock", "Body Press", "Salt Cure", "Recover"],
+				"movepool": ["Stealth Rock", "Body Press", "Salt Cure", "Recover", "Protect"],
 				"abilities": ["Purifying Salt"],
 				"items": ["Tyranitarite"]
 			}
@@ -23,7 +23,7 @@
 		"level": 83,
 		"sets": [
 			{
-				"movepool": ["Rapid Spin", "Close Combat", "Headlong Rush", "Ice Spinner"],
+				"movepool": ["Rapid Spin", "Body Press", "Headlong Rush", "Ice Spinner", "Supercell Slam"],
 				"abilities": ["Protosynthesis"],
 				"items": ["Lopunnite"]
 			}
@@ -70,10 +70,10 @@
 		]
 	},
 	"archaludon": {
-		"level": 85,
+		"level": 87,
 		"sets": [
 			{
-				"movepool": ["Flash Cannon", "Dragon Pulse", "Electro Shot", "Stealth Rock"],
+				"movepool": ["Flash Cannon", "Draco Meteor", "Aura Sphere", "Electro Shot", "Stealth Rock"],
 				"abilities": ["Stamina"],
 				"items": ["Blue Orb"]
 			}
@@ -100,10 +100,10 @@
 		]
 	},
 	"gougingfire": {
-		"level": 84,
+		"level": 81,
 		"sets": [
 			{
-				"movepool": ["Flare Blitz", "Double-Edge", "Burning Bulwark", "Dragon Dance"],
+				"movepool": ["Flare Blitz", "Double-Edge", "Morning Sun", "Dragon Dance"],
 				"abilities": ["Protosynthesis"],
 				"items": ["Pinsirite"]
 			}
@@ -123,7 +123,7 @@
 		"level": 88,
 		"sets": [
 			{
-				"movepool": ["Jaw Lock", "Fire Fang", "Roost", "U-turn"],
+				"movepool": ["Jaw Lock", "Fire Fang", "Thunder Fang", "Roost", "U-turn"],
 				"abilities": ["Protosynthesis"],
 				"items": ["Sharpedonite"]
 			}
@@ -163,7 +163,7 @@
 		"level": 85,
 		"sets": [
 			{
-				"movepool": ["Nasty Plot", "Shadow Ball", "Sludge Wave", "Giga Drain"],
+				"movepool": ["Nasty Plot", "Shadow Ball", "Sludge Wave", "Giga Drain", "Focus Blast"],
 				"abilities": ["Cursed Body"],
 				"items": ["Dragoninite"]
 			}
@@ -180,7 +180,7 @@
 		]
 	},
 	"regieleki": {
-		"level": 83,
+		"level": 82,
 		"sets": [
 			{
 				"movepool": ["Body Slam", "Volt Switch", "Rapid Spin", "Explosion"],
@@ -203,7 +203,7 @@
 		"level": 90,
 		"sets": [
 			{
-				"movepool": ["Dark Pulse", "Ice Beam", "Focus Blast", "Nasty Plot"],
+				"movepool": ["Dark Pulse", "Ice Beam", "Focus Blast", "Surf", "Nasty Plot"],
 				"abilities": ["Pressure"],
 				"items": ["Zygardite"]
 			}
@@ -240,7 +240,7 @@
 		]
 	},
 	"salazzle": {
-		"level": 88,
+		"level": 87,
 		"sets": [
 			{
 				"movepool": ["Fire Lash", "Poison Jab", "Will-O-Wisp", "Encore"],
@@ -250,7 +250,7 @@
 		]
 	},
 	"mamoswine": {
-		"level": 87,
+		"level": 88,
 		"sets": [
 			{
 				"movepool": ["Icicle Crash", "Freeze-Dry", "Earthquake", "Ice Shard"],
@@ -273,14 +273,14 @@
 		"level": 87,
 		"sets": [
 			{
-				"movepool": ["Thunder Wave", "Doom Desire", "Wish", "U-turn"],
+				"movepool": ["Thunder Wave", "Flash Cannon", "Wish", "U-turn"],
 				"abilities": ["Serene Grace"],
 				"items": ["Clefablite"]
 			}
 		]
 	},
 	"hippowdon": {
-		"level": 92,
+		"level": 91,
 		"sets": [
 			{
 				"movepool": ["Earthquake", "Stone Edge", "Stealth Rock", "Slack Off"],
@@ -313,14 +313,14 @@
 		"level": 88,
 		"sets": [
 			{
-				"movepool": ["Stone Edge", "Earthquake", "U-turn", "Taunt"],
+				"movepool": ["Stone Edge", "Earthquake", "U-turn", "Stealth Rock"],
 				"abilities": ["Intimidate"],
 				"items": ["Scraftinite"]
 			}
 		]
 	},
 	"hydreigon": {
-		"level": 88,
+		"level": 89,
 		"sets": [
 			{
 				"movepool": ["Dark Pulse", "Flash Cannon", "Fire Blast", "Nasty Plot"],
@@ -330,7 +330,7 @@
 		]
 	},
 	"lugia": {
-		"level": 90,
+		"level": 89,
 		"sets": [
 			{
 				"movepool": ["Surf", "Psychic Noise", "Whirlwind", "Recover"],
@@ -373,7 +373,7 @@
 		"level": 84,
 		"sets": [
 			{
-				"movepool": ["Shift Gear", "Iron Head", "Double-Edge", "Temper Flare"],
+				"movepool": ["Shift Gear", "Iron Head", "Double-Edge", "High Horsepower", "Substitute"],
 				"abilities": ["Filter"],
 				"items": ["Pinsirite"]
 			}
@@ -410,7 +410,7 @@
 		]
 	},
 	"fluttermane": {
-		"level": 88,
+		"level": 89,
 		"sets": [
 			{
 				"movepool": ["Power Gem", "Shadow Ball", "Moonblast", "Psyshock"],
@@ -423,7 +423,7 @@
 		"level": 84,
 		"sets": [
 			{
-				"movepool": ["Will-O-Wisp", "Thunder", "Volt Switch", "Hydro Pump"],
+				"movepool": ["Will-O-Wisp", "Thunder", "Volt Switch", "Hydro Pump", "Pain Split"],
 				"abilities": ["Levitate"],
 				"items": ["Pidgeotite"]
 			}
@@ -460,7 +460,7 @@
 		]
 	},
 	"screamtail": {
-		"level": 85,
+		"level": 84,
 		"sets": [
 			{
 				"movepool": ["Boomburst", "Wish", "Thunder Wave", "Encore"],
@@ -480,7 +480,7 @@
 		]
 	},
 	"cryogonal": {
-		"level": 92,
+		"level": 93,
 		"sets": [
 			{
 				"movepool": ["Blizzard", "Rapid Spin", "Aurora Veil", "Recover"],
@@ -493,7 +493,7 @@
 		"level": 85,
 		"sets": [
 			{
-				"movepool": ["Body Press", "Spikes", "Whirlwind", "Ruination"],
+				"movepool": ["Body Press", "Earthquake", "Spikes", "Whirlwind", "Ruination"],
 				"abilities": ["Vessel of Ruin"],
 				"items": ["Tyranitarite"]
 			}
@@ -570,10 +570,10 @@
 		]
 	},
 	"appletun": {
-		"level": 93,
+		"level": 96,
 		"sets": [
 			{
-				"movepool": ["Apple Acid", "Draco Meteor", "Leech Seed", "Recover"],
+				"movepool": ["Apple Acid", "Draco Meteor", "Leech Seed", "Recover", "Protect"],
 				"abilities": ["Thick Fat"],
 				"items": ["Ampharosite"]
 			}
@@ -593,7 +593,7 @@
 		"level": 81,
 		"sets": [
 			{
-				"movepool": ["Scale Shot", "Icicle Spear", "Aqua Tail", "Dragon Dance"],
+				"movepool": ["Scale Shot", "Icicle Spear", "Aqua Tail", "Earthquake", "Dragon Dance"],
 				"abilities": ["Thermal Exchange"],
 				"items": ["Heracronite"]
 			}
@@ -623,17 +623,17 @@
 		"level": 90,
 		"sets": [
 			{
-				"movepool": ["Surf", "Flash Cannon", "Ice Beam", "Roost"],
+				"movepool": ["Chilling Water", "Flash Cannon", "Ice Beam", "Grass Knot", "Roost"],
 				"abilities": ["Competitive"],
 				"items": ["Abomasite"]
 			}
 		]
 	},
 	"gastrodon": {
-		"level": 88,
+		"level": 87,
 		"sets": [
 			{
-				"movepool": ["Earth Power", "Ice Beam", "Recover", "Spikes"],
+				"movepool": ["Earth Power", "Ice Beam", "Surf", "Spikes", "Recover"],
 				"abilities": ["Storm Drain"],
 				"items": ["Chandelurite"]
 			}
@@ -660,7 +660,7 @@
 		]
 	},
 	"rhyperior": {
-		"level": 90,
+		"level": 87,
 		"sets": [
 			{
 				"movepool": ["Curse", "Earthquake", "Stone Edge", "Temper Flare"],
@@ -673,14 +673,14 @@
 		"level": 88,
 		"sets": [
 			{
-				"movepool": ["First Impression", "Morning Sun", "Close Combat", "U-Turn"],
+				"movepool": ["First Impression", "Flare Blitz", "Close Combat", "U-Turn", "Morning Sun"],
 				"abilities": ["Protosynthesis"],
 				"items": ["Drampanite"]
 			}
 		]
 	},
 	"corviknight": {
-		"level": 90,
+		"level": 92,
 		"sets": [
 			{
 				"movepool": ["Brave Bird", "U-turn", "Roost", "Defog"],
@@ -720,10 +720,10 @@
 		]
 	},
 	"goodra": {
-		"level": 87,
+		"level": 88,
 		"sets": [
 			{
-				"movepool": ["Draco Meteor", "Flamethrower", "Ice Beam", "Dragon Tail"],
+				"movepool": ["Draco Meteor", "Flamethrower", "Scald", "Dragon Tail", "Toxic"],
 				"abilities": ["Gooey"],
 				"items": ["Audinite"]
 			}
@@ -750,7 +750,7 @@
 		]
 	},
 	"ditto": {
-		"level": 80,
+		"level": 90,
 		"sets": [
 			{
 				"movepool": ["Transform"],
@@ -760,10 +760,10 @@
 		]
 	},
 	"rillaboom": {
-		"level": 83,
+		"level": 85,
 		"sets": [
 			{
-				"movepool": ["Grassy Glide", "High Horsepower", "Drain Punch", "Wood Hammer"],
+				"movepool": ["Grassy Glide", "High Horsepower", "Double-Edge", "Wood Hammer", "Swords Dance"],
 				"abilities": ["Grassy Surge"],
 				"items": ["Metagrossite"]
 			}
@@ -773,14 +773,14 @@
 		"level": 88,
 		"sets": [
 			{
-				"movepool": ["Swords Dance", "Aqua Jet", "Leech Life", "Sucker Punch"],
+				"movepool": ["Swords Dance", "Aqua Jet", "Leech Life", "Liquidation", "Sucker Punch"],
 				"abilities": ["Emergency Exit"],
 				"items": ["Vile Vial"]
 			}
 		]
 	},
 	"metagross": {
-		"level": 83,
+		"level": 84,
 		"sets": [
 			{
 				"movepool": ["Psychic Fangs", "Steel Roller", "Earthquake", "Stealth Rock"],
@@ -793,17 +793,17 @@
 		"level": 87,
 		"sets": [
 			{
-				"movepool": ["Defog", "Brave Bird", "Flare Blitz", "Roost"],
+				"movepool": ["U-Turn", "Brave Bird", "Flare Blitz", "Roost", "Defog"],
 				"abilities": ["Gale Wings"],
 				"items": ["Crucibellite"]
 			}
 		]
 	},
 	"decidueyehisui": {
-		"level": 81,
+		"level": 84,
 		"sets": [
 			{
-				"movepool": ["Leaf Blade", "Triple Arrows", "Trailblaze", "Shadow Claw"],
+				"movepool": ["Leaf Blade", "Triple Arrows", "Defog", "Shadow Claw"],
 				"abilities": ["Scrappy"],
 				"items": ["Kangaskhanite"]
 			}
@@ -813,17 +813,17 @@
 		"level": 87,
 		"sets": [
 			{
-				"movepool": ["Scald", "Alluring Voice", "Ice Beam", "Flip Turn"],
+				"movepool": ["Scald", "Alluring Voice", "Wish", "Flip Turn", "Protect"],
 				"abilities": ["Water Absorb"],
 				"items": ["Audinite"]
 			}
 		]
 	},
 	"audino": {
-		"level": 92,
+		"level": 93,
 		"sets": [
 			{
-				"movepool": ["Body Slam", "Drain Punch", "Wish", "Protect"],
+				"movepool": ["Body Slam", "Drain Punch", "Throat Chop", "Wish", "Protect"],
 				"abilities": ["Regenerator"],
 				"items": ["Mewtwonite X"]
 			}
@@ -833,7 +833,7 @@
 		"level": 87,
 		"sets": [
 			{
-				"movepool": ["Bulk Up", "Power Trip", "Flare Blitz", "Drain Punch"],
+				"movepool": ["Bulk Up", "Darkest Lariat", "Flare Blitz", "Drain Punch"],
 				"abilities": ["Intimidate"],
 				"items": ["Blazikenite"]
 			}
@@ -843,9 +843,9 @@
 		"level": 87,
 		"sets": [
 			{
-				"movepool": ["Swords Dance", "Sacred Sword", "Iron Head", "Shadow Sneak"],
+				"movepool": ["Autotomize", "Shadow Ball", "Flash Cannon", "Air Slash"],
 				"abilities": ["Stance Change"],
-				"items": ["Mewtwonite-X"]
+				"items": ["Zygardite"]
 			}
 		]
 	},
@@ -853,24 +853,24 @@
 		"level": 87,
 		"sets": [
 			{
-				"movepool": ["Bullet Punch", "Close Combat", "Defog", "U-turn"],
+				"movepool": ["Bullet Punch", "Close Combat", "Swords Dance", "U-turn"],
 				"abilities": ["Technician"],
-				"items": ["Beedrillite"]
+				"items": ["Barbaracite"]
 			}
 		]
 	},
 	"sharpedo": {
-		"level": 90,
+		"level": 93,
 		"sets": [
 			{
 				"movepool": ["Protect", "Waterfall", "Crunch", "Destiny Bond"],
-				"abilities": ["Speed Boost"],
+				"abilities": ["Glimmoranite"],
 				"items": ["Lucarionite"]
 			}
 		]
 	},
 	"pincurchin": {
-		"level": 88,
+		"level": 90,
 		"sets": [
 			{
 				"movepool": ["Rising Voltage", "Zing Zap", "Sucker Punch", "Scald"],
@@ -880,7 +880,7 @@
 		]
 	},
 	"aerodactyl": {
-		"level": 84,
+		"level": 83,
 		"sets": [
 			{
 				"movepool": ["Rock Blast", "Dual Wingbeat", "Bulldoze", "Dragon Dance"],
@@ -890,7 +890,7 @@
 		]
 	},
 	"crobat": {
-		"level": 84,
+		"level": 85,
 		"sets": [
 			{
 				"movepool": ["Nasty Plot", "Hurricane", "Heat Wave", "U-Turn"],
@@ -910,7 +910,7 @@
 		]
 	},
 	"mewtwo": {
-		"level": 85,
+		"level": 84,
 		"sets": [
 			{
 				"movepool": ["Psystrike", "Fire Blast", "Earth Power", "Recover"],
@@ -920,7 +920,7 @@
 		]
 	},
 	"ninetalesalola": {
-		"level": 83,
+		"level": 84,
 		"sets": [
 			{
 				"movepool": ["Moonblast", "Freeze-Dry", "Encore", "Nasty Plot"],
@@ -940,7 +940,7 @@
 		]
 	},
 	"sylveon": {
-		"level": 87,
+		"level": 90,
 		"sets": [
 			{
 				"movepool": ["Calm Mind", "Moonblast", "Mystical Fire", "Draining Kiss"],
@@ -953,7 +953,7 @@
 		"level": 87,
 		"sets": [
 			{
-				"movepool": ["Thunderbolt", "Nature's Madness", "Roost", "Defog"],
+				"movepool": ["Thunderbolt", "Nature's Madness", "Roost", "Defog", "U-Turn"],
 				"abilities": ["Electric Surge"],
 				"items": ["Sablenite"]
 			}
