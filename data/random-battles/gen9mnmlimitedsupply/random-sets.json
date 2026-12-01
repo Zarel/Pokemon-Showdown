@@ -180,7 +180,7 @@
 		]
 	},
 	"regieleki": {
-		"level": 82,
+		"level": 83,
 		"sets": [
 			{
 				"movepool": ["Body Slam", "Volt Switch", "Rapid Spin", "Explosion"],
@@ -240,7 +240,7 @@
 		]
 	},
 	"salazzle": {
-		"level": 87,
+		"level": 88,
 		"sets": [
 			{
 				"movepool": ["Fire Lash", "Poison Jab", "Will-O-Wisp", "Encore"],
@@ -273,7 +273,7 @@
 		"level": 87,
 		"sets": [
 			{
-				"movepool": ["Thunder Wave", "Flash Cannon", "Wish", "U-turn"],
+				"movepool": ["Thunder Wave", "Doom Desire", "Wish", "U-turn"],
 				"abilities": ["Serene Grace"],
 				"items": ["Clefablite"]
 			}
@@ -720,7 +720,7 @@
 		]
 	},
 	"goodra": {
-		"level": 88,
+		"level": 87,
 		"sets": [
 			{
 				"movepool": ["Draco Meteor", "Flamethrower", "Scald", "Dragon Tail", "Toxic"],
@@ -780,7 +780,7 @@
 		]
 	},
 	"metagross": {
-		"level": 84,
+		"level": 83,
 		"sets": [
 			{
 				"movepool": ["Psychic Fangs", "Steel Roller", "Earthquake", "Stealth Rock"],
@@ -855,7 +855,7 @@
 			{
 				"movepool": ["Bullet Punch", "Close Combat", "Swords Dance", "U-turn"],
 				"abilities": ["Technician"],
-				"items": ["Barbaracite"]
+				"items": ["Beedrillite"]
 			}
 		]
 	},

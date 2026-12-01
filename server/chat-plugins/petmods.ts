@@ -101,9 +101,11 @@ export const commands: Chat.ChatCommands = {
 			const level = data.level;
 			let buf = `<span class="gray">Moves for ${pokemon.name} in ${format.name}:</span><br/>`;
 			buf += `<b>Level</b>: ${level}<br/>`;
+
 			if (pokemon.id.includes('petmodder')) {
 				buf += `<b>Rubba Dub Sub move:</b> ${RUBBA_DUB_SUB_MOVES[Dex.toID(species.forme)]}`;
 			};
+
 			for (const set of sets) {
 				if (set.role) buf += `<details class="details"><summary>${set.role}</summary>`;
 				if (dex.gen === 9 && set.teraTypes) {
