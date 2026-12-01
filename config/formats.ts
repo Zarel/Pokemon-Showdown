@@ -679,7 +679,8 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		],
 		onValidateTeam(team) {
 			let typeTable: string[] = [];
-			for (const [i, set] of team.entries()) {
+			let generated = false;
+			for (const set of team) {
 				const species = this.dex.species.get(set.species);
 				if (set.moves.length) {
 					const moves = set.moves.map(m => this.dex.moves.get(m));
@@ -701,8 +702,9 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 						];
 					}
 					const illegalMoveTypes = illegalMoves.map(m => m.type);
-					if (i === 0) {
+					if (!generated) {
 						typeTable = illegalMoveTypes;
+						generated = true;
 					} else {
 						typeTable = typeTable.filter(type => illegalMoveTypes.includes(type));
 					}
