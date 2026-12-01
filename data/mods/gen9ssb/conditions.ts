@@ -2961,7 +2961,7 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { innateName?: s
 		},
 		onModifyMovePriority: -1,
 		onModifyMove(move, pokemon, target) {
-			if (!target || !this.checkMoveMakesContact(move, pokemon, target) || move.category === "Status") return;
+			if (!target || !move.flags['contact'] || move.category === "Status") return;
 			if (!move.secondaries) move.secondaries = [];
 			move.secondaries.push({
 				chance: 30,

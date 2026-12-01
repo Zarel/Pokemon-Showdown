@@ -21,6 +21,16 @@ describe(`Poison Touch`, () => {
 		assert.equal(battle.p2.active[0].status, 'psn', `Shuckle should be poisoned`);
 	});
 
+	it(`should still activate Poison Touch when its user holds Protective Pads`, () => {
+		battle = common.createBattle({ forceRandomChance: true }, [[
+			{ species: 'Wynaut', ability: 'poisontouch', item: 'protectivepads', moves: ['falseswipe'] },
+		], [
+			{ species: 'Shuckle', moves: ['sleeptalk'] },
+		]]);
+		battle.makeChoices();
+		assert.equal(battle.p2.active[0].status, 'psn');
+	});
+
 	it(`should not poison targets behind a Substitute or holding Covert Cloak`, () => {
 		battle = common.createBattle({ forceRandomChance: true }, [[
 			{ species: 'Wynaut', ability: 'poisontouch', moves: ['falseswipe'] },

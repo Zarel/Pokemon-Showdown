@@ -3372,10 +3372,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onSourceDamagingHit(damage, target, source, move) {
 			// Despite not being a secondary, Shield Dust / Covert Cloak block Poison Touch's effect
 			if (target.hasAbility('shielddust') || target.hasItem('covertcloak')) return;
-			if (this.checkMoveMakesContact(move, source, target)) {
-				if (this.randomChance(3, 10)) {
-					target.trySetStatus('psn', source);
-				}
+			if (move.flags['contact'] && this.randomChance(3, 10)) {
+				target.trySetStatus('psn', source);
 			}
 		},
 		flags: {},
