@@ -1958,6 +1958,7 @@ export class Battle {
 			this.add('rated', typeof this.rated === 'string' ? this.rated : '');
 		}
 
+		// These mods can't be turned off
 		if (this.gen === 1 && this.dex.currentMod !== 'gen1stadium') {
 			this.add('rule', 'Desync Clause Mod: Desyncs changed to move failure.');
 		}
