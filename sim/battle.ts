@@ -2859,7 +2859,8 @@ export class Battle {
 			// Gen 3 roll happens at 'BeforeSelection'
 			if (this.gen === 2) this.quickClawRoll = this.randomChance(60, 256);
 			if (this.gen === 4) {
-				// Determine Quick Claw priority for the rest of this turn and switch/move order of the next turn
+				// at this point, switch and move order for this turn has been determined
+				// this Quick Claw roll determines priority for other events during this turn and switch/move order of the next turn
 				for (const pokemon of this.getAllActive(true)) pokemon.quickClawRoll = this.randomChance(1, 5);
 			}
 			break;
