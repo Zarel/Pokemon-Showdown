@@ -57,7 +57,7 @@ describe('Wonder Guard', () => {
 			{ species: 'Muk-Alola', ability: 'wonderguard', moves: ['sleeptalk'] },
 		]]);
 		battle.makeChoices();
-		assert(battle.log.some(line => line.includes('|-immune|p2a: Muk|[from] ability: Wonder Guard')));
+		assert.log(battle, '|-immune|p2a: Muk|[from] ability: Wonder Guard');
 	});
 
 	it('should not make the user immune to Struggle', () => {

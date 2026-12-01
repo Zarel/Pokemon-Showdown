@@ -52,8 +52,6 @@ describe("Mirror Armor", () => {
 		]]);
 		battle.makeChoices();
 		assert.statStage(battle.p1.active[0], 'spe', 0);
-		for (const line of battle.log) {
-			assert.false(line.includes("Mirror Armor"), `Expected no Mirror Armor message, but got the following message:\n${line}`);
-		}
+		assert.false.log(battle, "Mirror Armor", `Expected no Mirror Armor message`);
 	});
 });

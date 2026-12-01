@@ -53,7 +53,7 @@ describe('Fainting', () => {
 				'|switch|p1a: Pikachu',
 				'|win|Player 1',
 			]);
-			assert(!battle.getDebugLog().includes('|switch|p1b: Eevee'));
+			assert.false.log(battle, '|switch|p1b: Eevee');
 		});
 
 		it(`should check the outcome before requesting a replacement batch`, () => {
@@ -66,7 +66,7 @@ describe('Fainting', () => {
 			battle.makeChoices();
 			assert(battle.ended);
 			assert.equal(battle.winner, 'Player 2');
-			assert(!battle.getDebugLog().includes('|switch|p2a: Shedinja'));
+			assert.false.log(battle, '|switch|p2a: Shedinja');
 		});
 
 		it(`should process hazard faints between replacements but check the outcome after the batch`, () => {
@@ -325,7 +325,7 @@ describe('Fainting', () => {
 				battle.makeChoices();
 				assert(scizor.fainted);
 				assert(froslass.fainted);
-				assert.false(battle.log.includes('|-activate|p2a: Froslass|move: Destiny Bond'));
+				assert.false.log(battle, '|-activate|p2a: Froslass|move: Destiny Bond');
 				const damage = move === 'uturn' ? 'item: Life Orb' : 'Recoil';
 				for (const faint of ['|faint|p1a: Scizor', '|faint|p2a: Froslass']) {
 					assert.logOrder(battle, [`|-damage|p1a: Scizor|0 fnt|[from] ${damage}`, faint]);
@@ -348,7 +348,7 @@ describe('Fainting', () => {
 			assert.fainted(crobat);
 			assert.false.fainted(battle.p2.active[0]);
 			assert.equal(battle.p1.requestState, 'switch');
-			assert(!battle.getDebugLog().includes('|switch|p1a: Tyranitar'));
+			assert.false.log(battle, '|switch|p1a: Tyranitar');
 			assert.logOrder(battle, [
 				'|move|p1a: Crobat|U-turn|p2a: Steelix',
 				'|-damage|p1a: Crobat|0 fnt|[from] item: Life Orb',
@@ -367,7 +367,7 @@ describe('Fainting', () => {
 			battle.makeChoices('move uturn', 'move pursuit');
 			assert.fainted(shedinja);
 			assert.equal(battle.p1.requestState, 'switch');
-			assert(!battle.getDebugLog().includes('|switch|p1a: Tyranitar'));
+			assert.false.log(battle, '|switch|p1a: Tyranitar');
 			assert.logOrder(battle, [
 				'|move|p1a: Shedinja|U-turn|p2a: Steelix',
 				'|-activate|p1a: Shedinja|move: Pursuit',
@@ -386,7 +386,7 @@ describe('Fainting', () => {
 			assert(battle.ended);
 			assert.equal(battle.winner, 'Player 1');
 			assert.species(battle.p1.active[0], 'Crobat');
-			assert(!battle.getDebugLog().includes('|switch|p1a: Tyranitar'));
+			assert.false.log(battle, '|switch|p1a: Tyranitar');
 			const lifeOrbDamage = battle.log.find(line =>
 				line.startsWith('|-damage|p1a: Crobat|') && line.endsWith('|[from] item: Life Orb'));
 			assert(lifeOrbDamage);
@@ -432,7 +432,7 @@ describe('Fainting', () => {
 			assert.species(battle.p1.active[0], 'Shedinja');
 			assert.fainted(battle.p1.active[0]);
 			assert.false.fainted(secondReplacement);
-			assert(!battle.getDebugLog().includes('|switch|p2a: Shedinja'));
+			assert.false.log(battle, '|switch|p2a: Shedinja');
 			assert(battle.ended);
 			assert.equal(battle.winner, 'Player 2');
 		});
@@ -475,7 +475,7 @@ describe('Fainting', () => {
 				'|switch|p1a: Pikachu',
 				'|win|Player 1',
 			]);
-			assert(!battle.getDebugLog().includes('|switch|p1b: Eevee'));
+			assert.false.log(battle, '|switch|p1b: Eevee');
 		});
 	});
 

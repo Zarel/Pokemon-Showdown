@@ -18,7 +18,7 @@ describe('Ability Shield', () => {
 		]]);
 
 		battle.makeChoices();
-		assert(battle.log.some(line => line.includes('Ability Shield')), `Ability Shield should trigger a block message`);
+		assert.log(battle, 'Ability Shield', `Ability Shield should trigger a block message`);
 		assert.equal(battle.p1.active[0].ability, 'shadowtag', `Holder should retain ability`);
 	});
 
@@ -30,7 +30,7 @@ describe('Ability Shield', () => {
 		]]);
 
 		battle.makeChoices();
-		assert(battle.log.some(line => line.includes('Ability Shield')), `Ability Shield should trigger a block message`);
+		assert.log(battle, 'Ability Shield', `Ability Shield should trigger a block message`);
 		assert.equal(battle.p1.active[0].ability, 'shadowtag', `Holder should retain ability`);
 	});
 
@@ -42,7 +42,7 @@ describe('Ability Shield', () => {
 		]]);
 
 		battle.makeChoices();
-		assert(battle.log.every(line => !line.includes('Ability Shield')), `Ability Shield should not trigger a block message`);
+		assert.false.log(battle, 'Ability Shield', `Ability Shield should not trigger a block message`);
 		assert.equal(battle.p2.active[0].ability, 'mummy', `Attacker should lose its ability`);
 	});
 
@@ -54,8 +54,8 @@ describe('Ability Shield', () => {
 			{ species: 'weezinggalar', ability: 'neutralizinggas', moves: ['shadowball'] },
 		]]);
 
-		assert(battle.log.some(line => line.includes('Neutralizing Gas')), `Neutralizing Gas should trigger`);
-		assert(battle.log.some(line => line.includes('Ability Shield')), `Ability Shield should trigger a block message`);
+		assert.log(battle, 'Neutralizing Gas', `Neutralizing Gas should trigger`);
+		assert.log(battle, 'Ability Shield', `Ability Shield should trigger a block message`);
 
 		battle.makeChoices();
 		assert.equal(battle.p1.active[0].hp, 1, `Holder should survive due to Sturdy`);
@@ -70,7 +70,7 @@ describe('Ability Shield', () => {
 			{ species: 'weezinggalar', ability: 'moldbreaker', moves: ['shadowball', 'earthpower'] },
 		]]);
 
-		assert(battle.log.every(line => !line.includes('Ability Shield')), `Ability Shield should not trigger a block message`);
+		assert.false.log(battle, 'Ability Shield', `Ability Shield should not trigger a block message`);
 
 		battle.makeChoices();
 		assert.equal(battle.p1.active[0].hp, 1, `Holder should survive from sturdy`);
@@ -87,7 +87,7 @@ describe('Ability Shield', () => {
 		]]);
 
 		battle.makeChoices('move splash', 'move gastroacid');
-		assert(battle.log.some(line => line.includes('Ability Shield')), `Ability Shield should trigger a block message`);
+		assert.log(battle, 'Ability Shield', `Ability Shield should trigger a block message`);
 
 		battle.makeChoices('move splash', 'move shadowball');
 		assert.equal(battle.p1.active[0].hp, 1, `Holder should survive due to Sturdy`);
@@ -130,7 +130,7 @@ describe('Ability Shield', () => {
 		]]);
 
 		battle.makeChoices();
-		assert(battle.log.some(line => line.includes('Ability Shield')), `Ability Shield should trigger a block message`);
+		assert.log(battle, 'Ability Shield', `Ability Shield should trigger a block message`);
 		assert.equal(battle.p1.active[0].ability, 'klutz', `Holder should retain ability`);
 	});
 

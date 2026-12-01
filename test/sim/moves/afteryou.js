@@ -66,7 +66,7 @@ describe('After You', () => {
 
 		battle.makeChoices('move afteryou', 'move seismictoss');
 		battle.makeChoices('move ember', 'move afteryou');
-		assert(battle.log.includes('|-fail|p1a: Wynaut'));
-		assert(battle.log.includes('|-fail|p2a: Tyrogue'));
+		assert.log(battle, '|-fail|p1a: Wynaut');
+		assert.log(battle, '|-fail|p2a: Tyrogue');
 	});
 });

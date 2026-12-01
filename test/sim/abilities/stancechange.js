@@ -18,6 +18,6 @@ describe('Stance change', () => {
 		]]);
 
 		battle.makeChoices();
-		assert(battle.log.some(line => line.startsWith('|-formechange')));
+		assert.log(battle, '|-formechange');
 	});
 });

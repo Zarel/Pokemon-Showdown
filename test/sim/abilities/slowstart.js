@@ -19,14 +19,10 @@ describe(`Slow Start`, () => {
 		]]);
 		battle.makeChoices('switch 2', 'auto');
 		for (let i = 0; i < 4; i++) { battle.makeChoices(); }
-		let log = battle.getDebugLog();
-		let slowStartEnd = log.indexOf('|-end|p1a: Regigigas|Slow Start');
-		assert.false(slowStartEnd > -1, 'Slow Start should remain in effect after 4 active turns.');
+		assert.false.log(battle, '|-end|p1a: Regigigas|Slow Start', 'Slow Start should remain in effect after 4 active turns.');
 
 		battle.makeChoices();
-		log = battle.getDebugLog();
-		slowStartEnd = log.indexOf('|-end|p1a: Regigigas|Slow Start');
-		assert(slowStartEnd > -1, 'Slow Start should not be in effect after 5 active turns.');
+		assert.log(battle, '|-end|p1a: Regigigas|Slow Start', 'Slow Start should not be in effect after 5 active turns.');
 	});
 
 	it(`[Gen 7] should halve the user's Special Attack when using a special Z-move`, () => {

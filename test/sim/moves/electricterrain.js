@@ -121,6 +121,6 @@ describe('Electric Terrain', () => {
 		// Modding accuracy so Sleep Powder always misses
 		battle.onEvent('Accuracy', battle.format, false);
 		battle.makeChoices();
-		assert(battle.log.some(line => line.includes('|-activate|p1a: Tapu Koko|move: Electric Terrain')));
+		assert.log(battle, '|-activate|p1a: Tapu Koko|move: Electric Terrain');
 	});
 });

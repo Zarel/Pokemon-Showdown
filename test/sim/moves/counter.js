@@ -191,8 +191,8 @@ describe('Counter', () => {
 		battle.lastDamage = 1; // avoid KO's
 		battle.makeChoices('move counter', 'switch 2');
 		assert.false.hurts(battle.p2.active[0], () => battle.makeChoices('move counter', 'move fight'));
-		assert(battle.log.some(line => line.includes('Desync Clause Mod activated')));
-		assert(battle.log.some(line => line.includes("In Gen 1, if Counter is used against a target that switched in and spent the turn sleeping, from the Counter user's perspective, it will fail if the move in the target's first slot is also Counter.")));
+		assert.log(battle, 'Desync Clause Mod activated');
+		assert.log(battle, "In Gen 1, if Counter is used against a target that switched in and spent the turn sleeping, from the Counter user's perspective, it will fail if the move in the target's first slot is also Counter.");
 
 		// seed chosen so the second move full paras
 		battle = common.gen(1).createBattle({ seed: [0, 0, 0, 2] }, [[
@@ -202,8 +202,8 @@ describe('Counter', () => {
 		]]);
 		battle.makeChoices('move thunderwave', 'move pound');
 		assert.hurts(battle.p2.active[0], () => battle.makeChoices('move counter', 'move watergun'));
-		assert(battle.log.some(line => line.includes('Desync Clause Mod activated')));
-		assert(battle.log.some(line => line.includes("In Gen 1, from the Counter user's perspective, Counter uses the last announced move by the target's team to determine if it will succeed.")));
+		assert.log(battle, 'Desync Clause Mod activated');
+		assert.log(battle, "In Gen 1, from the Counter user's perspective, Counter uses the last announced move by the target's team to determine if it will succeed.");
 
 		// seed chosen so the second move full paras
 		battle = common.gen(1).createBattle({ seed: [0, 0, 0, 2] }, [[
@@ -213,8 +213,8 @@ describe('Counter', () => {
 		]]);
 		battle.makeChoices('move thunderwave', 'move watergun');
 		assert.false.hurts(battle.p2.active[0], () => battle.makeChoices('move counter', 'move pound'));
-		assert(battle.log.some(line => line.includes('Desync Clause Mod activated')));
-		assert(battle.log.some(line => line.includes("In Gen 1, from the Counter user's perspective, Counter uses the last announced move by the target's team to determine if it will succeed.")));
+		assert.log(battle, 'Desync Clause Mod activated');
+		assert.log(battle, "In Gen 1, from the Counter user's perspective, Counter uses the last announced move by the target's team to determine if it will succeed.");
 	});
 
 	it(`[Gen 1] should counter attacks made against substitutes`, () => {
@@ -345,7 +345,7 @@ describe('Counter', () => {
 			{ species: 'Chansey', moves: ['Metronome'] },
 		]]);
 		battle.makeChoices();
-		assert(battle.log.some(line => line.includes('Chansey|Counter')));
+		assert.log(battle, 'Chansey|Counter');
 		assert.fullHP(battle.p1.active[0]);
 	});
 });

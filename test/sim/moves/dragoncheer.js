@@ -30,7 +30,7 @@ describe('Dragon Cheer', () => {
 		);
 
 		battle.makeChoices('auto', 'auto');
-		assert(battle.log.some(line => line.startsWith('|-start')));
+		assert.log(battle, '|-start');
 	});
 
 	it('should raise critical hit ratio by 1 stage for non-dragon types', () => {
@@ -48,7 +48,7 @@ describe('Dragon Cheer', () => {
 		);
 
 		battle.makeChoices('auto', 'auto');
-		assert(battle.log.some(line => line.startsWith('|-start')));
+		assert.log(battle, '|-start');
 	});
 
 	it('should fail if used twice on the same ally', () => {
@@ -62,8 +62,8 @@ describe('Dragon Cheer', () => {
 
 		battle.makeChoices('auto', 'auto');
 		battle.makeChoices('auto', 'auto');
-		assert(battle.log.some(line => line.startsWith('|-start'))); // first trigger
-		assert(battle.log.some(line => line.startsWith('|-fail'))); // second trigger
+		assert.log(battle, '|-start'); // first trigger
+		assert.log(battle, '|-fail'); // second trigger
 	});
 
 	it('should not increase ratio if affected Pokemon turns into a Dragon Type after Dragon Cheer', () => {

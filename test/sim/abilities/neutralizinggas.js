@@ -168,7 +168,7 @@ describe('Neutralizing Gas', () => {
 		]]);
 
 		battle.makeChoices('auto', 'switch 2');
-		assert(battle.log.some(line => line.includes('|-end|p1a: Zoroark|Illusion')));
+		assert.log(battle, '|-end|p1a: Zoroark|Illusion');
 	});
 
 	it(`should cause Slow Start to instantly wear off/restart when Neutralizing Gas leaves/enters the field`, () => {
@@ -261,7 +261,7 @@ describe('Neutralizing Gas', () => {
 		]]);
 
 		battle.makeChoices('move sleeptalk', 'switch 2');
-		assert(battle.log.every(line => !line.startsWith('|-end')));
+		assert.false.log(battle, '|-end');
 		assert.statStage(battle.p2.active[0], 'atk', 0);
 	});
 

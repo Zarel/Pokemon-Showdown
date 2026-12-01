@@ -20,7 +20,7 @@ describe(`Pursuit`, () => {
 			]]);
 			const message = '|-activate|p2a: Snorlax|move: Pursuit';
 			battle.makeChoices('move pursuit', 'move splash');
-			assert.false(battle.log.includes(message), 'Ordinary Pursuit should not announce a withdrawal');
+			assert.false.log(battle, message, 'Ordinary Pursuit should not announce a withdrawal');
 			const start = battle.log.length;
 			battle.makeChoices('move pursuit', 'switch 2');
 			const log = battle.log.slice(start);
@@ -242,7 +242,7 @@ describe(`Pursuit`, () => {
 			{ species: 'Wynaut', moves: ['swordsdance'] },
 		]]);
 		battle.makeChoices('move pursuit 2, auto', 'switch 4, auto');
-		assert.false(battle.log.includes('|-activate|p2a: Alakazam|move: Pursuit'));
+		assert.false.log(battle, '|-activate|p2a: Alakazam|move: Pursuit');
 		assert.false.fullHP(battle.p2.active[1]);
 	});
 
@@ -308,7 +308,7 @@ describe(`Pursuit`, () => {
 		battle.makeChoices('move pursuit 1, move sleeptalk', 'move encore 1, move uturn 2');
 		assert.fullHP(deoxys);
 		assert.fullHP(infernape);
-		assert.false(battle.log.includes('|-activate|p2b: Infernape|move: Pursuit'));
+		assert.false.log(battle, '|-activate|p2b: Infernape|move: Pursuit');
 		battle.makeChoices('', 'switch 3');
 		assert.false.fullHP(deoxys);
 	});
@@ -392,7 +392,7 @@ describe(`Pursuit`, () => {
 			battle.makeChoices('move pursuit 1, move sleeptalk', 'move encore 1, move uturn 2');
 			assert.fullHP(deoxys);
 			assert.fullHP(infernape);
-			assert.false(battle.log.includes('|-activate|p2b: Infernape|move: Pursuit'));
+			assert.false.log(battle, '|-activate|p2b: Infernape|move: Pursuit');
 			battle.makeChoices('', 'switch 3');
 			assert.false.fullHP(deoxys);
 		});

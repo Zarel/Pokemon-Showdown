@@ -30,8 +30,6 @@ describe(`Me First`, () => {
 		]]);
 		battle.makeChoices();
 		battle.makeChoices('move mefirst', 'auto');
-		const log = battle.getDebugLog();
-		const rechargeIndex = log.indexOf('|move|p1a: Aerodactyl|recharge|');
-		assert.equal(rechargeIndex, -1, 'Aerodactyl should fail to copy a recharge turn, not recharge itself.');
+		assert.false.log(battle, '|move|p1a: Aerodactyl|recharge|', 'Aerodactyl should fail to copy a recharge turn, not recharge itself.');
 	});
 });

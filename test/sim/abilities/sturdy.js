@@ -88,8 +88,7 @@ describe('Sturdy', () => {
 		]]);
 
 		battle.makeChoices();
-		const sturdyIndex = battle.getDebugLog().indexOf('|-ability|p2a: Stufful|Sturdy');
-		assert.equal(sturdyIndex, -1, 'Sturdy should not activate.');
+		assert.false.log(battle, '|-ability|p2a: Stufful|Sturdy', 'Sturdy should not activate.');
 	});
 
 	it(`should not trigger when the user is damaged to 1 HP from False Swipe`, () => {
@@ -100,7 +99,6 @@ describe('Sturdy', () => {
 		]]);
 
 		battle.makeChoices();
-		const sturdyIndex = battle.getDebugLog().indexOf('|-ability|p2a: Stufful|Sturdy');
-		assert.equal(sturdyIndex, -1, 'Sturdy should not activate.');
+		assert.false.log(battle, '|-ability|p2a: Stufful|Sturdy', 'Sturdy should not activate.');
 	});
 });

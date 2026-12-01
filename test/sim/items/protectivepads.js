@@ -34,8 +34,8 @@ describe('Protective Pads', () => {
 		]]);
 		battle.makeChoices();
 		assert.fullHP(battle.p1.active[0], `Attacker should not be damaged`);
-		assert(battle.log.some(line => line.includes('Iron Barbs')));
-		assert(battle.log.some(line => line.includes('Protective Pads')));
+		assert.log(battle, 'Iron Barbs');
+		assert.log(battle, 'Protective Pads');
 	});
 
 	it(`should prevent stat stage-changing abilities triggered by contact from acting`, () => {
@@ -46,8 +46,8 @@ describe('Protective Pads', () => {
 		]]);
 		battle.makeChoices();
 		assert.statStage(battle.p1.active[0], 'spe', 0, `Speed should not be lowered`);
-		assert(battle.log.some(line => line.includes('Gooey')));
-		assert(battle.log.some(line => line.includes('Protective Pads')));
+		assert.log(battle, 'Gooey');
+		assert.log(battle, 'Protective Pads');
 	});
 
 	it(`should not stop Pickpocket`, () => {
@@ -69,8 +69,8 @@ describe('Protective Pads', () => {
 		]]);
 		battle.makeChoices();
 		assert.fullHP(battle.p1.active[0], `Attacker should not be hurt`);
-		assert(battle.log.every(line => !line.includes('Rocky Helmet')));
-		assert(battle.log.every(line => !line.includes('Protective Pads')));
+		assert.false.log(battle, 'Rocky Helmet');
+		assert.false.log(battle, 'Protective Pads');
 	});
 
 	it(`should not activate on the opponent's moves`, () => {
@@ -92,8 +92,8 @@ describe('Protective Pads', () => {
 		battle.makeChoices();
 		assert.false(battle.p1.active[0].volatiles['perishsong'], 'Perish Body should not have activated on Wynaut due to Protective Pads.');
 		assert.false(battle.p2.active[0].volatiles['perishsong'], 'Perish Body should not have activated on Cursola due to Protective Pads.');
-		assert(battle.log.every(line => !line.includes('Perish Body')));
-		assert(battle.log.every(line => !line.includes('Protective Pads')));
+		assert.false.log(battle, 'Perish Body');
+		assert.false.log(battle, 'Protective Pads');
 	});
 
 	it(`should block against Protecting effects with a contact side effect`, () => {
@@ -112,7 +112,7 @@ describe('Protective Pads', () => {
 		assert.equal(wynaut.status, '', `Wynaut should not have been poisoned by Baneful Bunker`);
 		assert.statStage(wynaut, 'def', 0, `Wynaut's Defense should not have been lowered by Obstruct`);
 		assert.fullHP(wynaut, `Wynaut should not have lost HP from Spiky Shield`);
-		assert(battle.log.every(line => !line.includes('Protective Pads')));
+		assert.false.log(battle, 'Protective Pads');
 	});
 
 	it(`should not protect against Gulp Missile when using a contact move`, () => {
@@ -125,6 +125,6 @@ describe('Protective Pads', () => {
 		const wynaut = battle.p1.active[0];
 		assert.equal(wynaut.hp, wynaut.maxhp - Math.floor(wynaut.maxhp / 4), `Wynaut should be damaged by Gulp Missile, but not Rocky Helmet`);
 		assert.equal(wynaut.status, 'par');
-		assert(battle.log.every(line => !line.includes('Protective Pads')));
+		assert.false.log(battle, 'Protective Pads');
 	});
 });

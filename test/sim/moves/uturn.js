@@ -38,8 +38,8 @@ describe('U-turn', () => {
 			assert.equal(battle.p1.active[0], scizor);
 			assert.equal(battle.p1.requestState, 'switch');
 			assert.equal(battle.p2.requestState, 'switch');
-			assert(battle.log.includes('|-activate|p2a: Froslass|move: Destiny Bond'));
-			assert(!battle.getDebugLog().includes('|switch|p1a: Tyranitar'));
+			assert.log(battle, '|-activate|p2a: Froslass|move: Destiny Bond');
+			assert.false.log(battle, '|switch|p1a: Tyranitar');
 		});
 
 		it(`should lose its PP to Grudge before switching out`, () => {

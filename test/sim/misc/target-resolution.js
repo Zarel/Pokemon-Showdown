@@ -39,8 +39,8 @@ describe('Target Resolution', () => {
 			const newHps = activePokemonList.map(pokemon => pokemon.hp);
 
 			assert.deepEqual(prevHps, newHps);
-			assert(battle.log.includes('|move|p1a: Wailord|Water Gun|p1: Latias|[notarget]'));
-			assert(battle.log.includes('|-fail|p1a: Wailord'));
+			assert.log(battle, '|move|p1a: Wailord|Water Gun|p1: Latias|[notarget]');
+			assert.log(battle, '|-fail|p1a: Wailord');
 		});
 
 		it(`should support RedirectTarget event for a fainted foe and type 'any' `, () => {
@@ -181,10 +181,10 @@ describe('Target Resolution', () => {
 			const newHps = attackers.map(pokemon => pokemon.hp);
 
 			assert.deepEqual(prevHps, newHps);
-			assert(battle.log.includes('|move|p1a: Wailord|Water Gun|p1: Shedinja|[notarget]'));
-			assert(battle.log.includes('|-fail|p1a: Wailord'));
-			assert(battle.log.includes('|move|p2a: Wailord|Water Gun|p2: Shedinja|[notarget]'));
-			assert(battle.log.includes('|-fail|p2a: Wailord'));
+			assert.log(battle, '|move|p1a: Wailord|Water Gun|p1: Shedinja|[notarget]');
+			assert.log(battle, '|-fail|p1a: Wailord');
+			assert.log(battle, '|move|p2a: Wailord|Water Gun|p2: Shedinja|[notarget]');
+			assert.log(battle, '|-fail|p2a: Wailord');
 		});
 
 		it(`should support RedirectTarget event for a fainted foe and type 'any'`, () => {
