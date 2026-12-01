@@ -683,15 +683,15 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 				const species = this.dex.species.get(set.species);
 				if (set.moves.length) {
 					const moves = set.moves.map(m => this.dex.moves.get(m));
-					const restrictedMoves = moves.filter(m => this.ruleTable.isRestricted(`move:${m.id}`));
+					const illegalMoves = moves.filter(m => typeof this.checkCanLearn(m, species, this.allSources(), set) === 'string');
+					if (!illegalMoves.length) continue; // Early exit into normal validation for this set
+					const restrictedMoves = illegalMoves.filter(m => this.ruleTable.isRestricted(`move:${m.id}`));
 					if (restrictedMoves.length) {
 						const plural = restrictedMoves.length > 1;
 						return [
 							`${restrictedMoves.map(m => m.name).join(',')} ${plural ? 'are' : 'is a'} restricted move${plural ? 's' : ''}.`,
 						];
 					}
-					const illegalMoves = moves.filter(m => typeof this.checkCanLearn(m, species, this.allSources(), set) === 'string');
-					if (!illegalMoves.length) continue; // Early exit into normal validation for this set
 					const illegalMovesSize = new Set(illegalMoves.map(m => m.type)).size;
 					// Make sure a single set isn't running new moves of different types
 					if (illegalMovesSize > 1) {
@@ -730,7 +730,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		name: "[Gen 9] National Dex Pokebilities AAA",
 		desc: `Pok&eacute;mon have all of their released abilities simultaneously, as well as one ability they cannot normally use. National Dex version.`,
 		mod: 'pokebilities',
-		ruleset: ['Standard OMs', 'NatDex Mod', '!Obtainable Abilities', 'Ability Clause = 2', 'AAA Restricted Abilities', 'Evasion Abilities Clause', 'Sleep Moves Clause', 'Terastal Clause'],
+		ruleset: ['Standard OMs', 'NatDex Mod', '!Obtainable Abilities', 'Ability Clause = 2', 'AAA Restricted Abilities', 'Evasion Abilities Clause', 'Sleep Moves Clause', 'Terastal Clause', 'Z-Move Clause'],
 		banlist: [
 			'Annihilape', 'Arcanine-Hisui', 'Arceus', 'Arctozolt', 'Basculin', 'Basculegion', 'Baxcalibur', 'Bisharp', 'Blacephalon', 'Blastoise-Mega', 'Blaziken-Mega', 'Calyrex-Ice',
 			'Calyrex-Shadow', 'Ceruledge', 'Cetitan', 'Chien-Pao', 'Chi-Yu', 'Clefable', 'Cloyster', 'Conkeldurr', 'Darkrai', 'Darmanitan-Galar', 'Deoxys-Normal', 'Deoxys-Attack',
@@ -815,11 +815,18 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		],
 	},
 	{
-		name: "[Gen 8] National Dex UU",
-		mod: 'gen8',
+		name: "[Gen 9] National Dex Ubers UU",
+		mod: 'gen9',
 		// searchShow: false,
-		ruleset: ['[Gen 8] National Dex'],
-		banlist: ['ND OU', 'ND UUBL', 'Drizzle', 'Drought', 'Light Clay', 'Slowbronite'],
+		ruleset: ['[Gen 9] National Dex Ubers'],
+		banlist: [
+			'Alomomola', 'Arceus-Normal', 'Arceus-Dark', 'Arceus-Ground', 'Calyrex-Ice', 'Deoxys-Attack', 'Deoxys-Speed', 'Ditto', 'Dondozo', 'Eternatus',
+			'Giratina-Origin', 'Groudon-Primal', 'Ho-Oh', 'Kyogre-Primal', 'Lunala', 'Marshadow', 'Mewtwo-Mega-Y', 'Necrozma-Dusk-Mane', 'Necrozma-Ultra',
+			'Salamence-Mega', 'Smeargle', 'Yveltal', 'Zacian-Crowned', 'Zygarde-50%',
+			// UUBL
+			'Arceus-Dragon', 'Arceus-Fairy', 'Arceus-Fire', 'Arceus-Flying', 'Arceus-Ghost', 'Arceus-Water', 'Blaziken-Mega', 'Chi-Yu', 'Chien-Pao', 'Dracovish', 'Flutter Mane', 'Groudon',
+			'Kyogre', 'Kyurem-Black', 'Rayquaza', 'Shaymin-Sky', 'Zacian', 'Zekrom', 'Power Construct', 'Light Clay', 'Ultranecrozium Z', 'Last Respects',
+		],
 	},
 	{
 		name: "[Gen 9] Resetmons Random Battle",
@@ -3879,18 +3886,11 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		banlist: ['ND AG', 'Ultranecrozium Z', 'Moody', 'Shadow Tag', 'Baton Pass'],
 	},
 	{
-		name: "[Gen 9] National Dex Ubers UU",
-		mod: 'gen9',
+		name: "[Gen 8] National Dex UU",
+		mod: 'gen8',
 		searchShow: false,
-		ruleset: ['[Gen 9] National Dex Ubers'],
-		banlist: [
-			'Alomomola', 'Arceus-Normal', 'Arceus-Dark', 'Arceus-Ground', 'Calyrex-Ice', 'Deoxys-Attack', 'Deoxys-Speed', 'Ditto', 'Dondozo', 'Eternatus',
-			'Giratina-Origin', 'Groudon-Primal', 'Ho-Oh', 'Kyogre-Primal', 'Lunala', 'Marshadow', 'Mewtwo-Mega-Y', 'Necrozma-Dusk-Mane', 'Necrozma-Ultra',
-			'Salamence-Mega', 'Smeargle', 'Yveltal', 'Zacian-Crowned', 'Zygarde-50%',
-			// UUBL
-			'Arceus-Dragon', 'Arceus-Fairy', 'Arceus-Fire', 'Arceus-Flying', 'Arceus-Ghost', 'Arceus-Water', 'Blaziken-Mega', 'Chi-Yu', 'Chien-Pao', 'Dracovish', 'Flutter Mane', 'Groudon',
-			'Kyogre', 'Kyurem-Black', 'Rayquaza', 'Shaymin-Sky', 'Zacian', 'Zekrom', 'Power Construct', 'Light Clay', 'Ultranecrozium Z', 'Last Respects',
-		],
+		ruleset: ['[Gen 8] National Dex'],
+		banlist: ['ND OU', 'ND UUBL', 'Drizzle', 'Drought', 'Light Clay', 'Slowbronite'],
 	},
 	{
 		name: "[Gen 8] National Dex RU",
