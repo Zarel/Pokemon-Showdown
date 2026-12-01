@@ -3,7 +3,7 @@ export const Scripts: ModdedBattleScriptsData = {
 	gen: 4,
 	pokemon: {
 		inherit: true,
-		getActionSpeed() {
+		getActionSpeed(checkQuickClaw = true) {
 			let speed = this.getStat('spe', false, false);
 			const fractionalPriority = this.getFractionalPriority();
 			if (fractionalPriority > 0) return speed;

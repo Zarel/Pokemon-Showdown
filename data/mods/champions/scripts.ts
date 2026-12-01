@@ -43,7 +43,7 @@ export const Scripts: ModdedBattleScriptsData = {
 	},
 	pokemon: {
 		// Remove Trick Room underflow
-		getActionSpeed() {
+		getActionSpeed(checkQuickClaw = true) {
 			let speed = this.getStat('spe', false, false);
 			const trickRoomCheck = this.battle.ruleTable.has('twisteddimensionmod') ?
 				!this.battle.field.getPseudoWeather('trickroom') : this.battle.field.getPseudoWeather('trickroom');

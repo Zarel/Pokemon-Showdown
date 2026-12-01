@@ -687,7 +687,10 @@ export class Pokemon {
 		return stat;
 	}
 
-	getActionSpeed() {
+	/**
+	 * checkQuickClaw is only used in Gen 3
+	 */
+	getActionSpeed(checkQuickClaw = true) {
 		let speed = this.getStat('spe', false, false);
 		const trickRoomCheck = this.battle.ruleTable.has('twisteddimensionmod') ?
 			!this.battle.field.getPseudoWeather('trickroom') : this.battle.field.getPseudoWeather('trickroom');

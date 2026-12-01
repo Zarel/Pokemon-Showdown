@@ -20,17 +20,21 @@ describe('Quick Claw', () => {
 
 			const snorlax = battle.p1.active[0];
 			const mew = battle.p2.active[0];
-			const damageOrder = [];
-			battle.onEvent('Damage', battle.format, (damage, pokemon, source, effect) => {
-				if (effect.id === 'tox') damageOrder.push(pokemon.species.name);
-			});
 			assert.false(snorlax.quickClawRoll);
 			battle.makeChoices();
-			assert.deepEqual(damageOrder, ['Mew', 'Snorlax']);
+			assert.logOrder(battle, [
+				'|turn|1',
+				`|-damage|p2a: Mew|${mew.getHealth().secret}|[from] psn`,
+				`|-damage|p1a: Snorlax|${snorlax.getHealth().secret}|[from] psn`,
+			]);
 
 			assert.false(snorlax.quickClawRoll);
 			battle.makeChoices();
-			assert.deepEqual(damageOrder, ['Mew', 'Snorlax', 'Snorlax', 'Mew']);
+			assert.logOrder(battle, [
+				'|turn|2',
+				`|-damage|p1a: Snorlax|${snorlax.getHealth().secret}|[from] psn`,
+				`|-damage|p2a: Mew|${mew.getHealth().secret}|[from] psn`,
+			]);
 
 			assert(snorlax.quickClawRoll);
 			battle.makeChoices('move growl', 'move tackle');
@@ -40,6 +44,26 @@ describe('Quick Claw', () => {
 	});
 
 	describe('[Gen 3]', () => {
+		it(`should affect move order but not switch order`, () => {
+			battle = common.gen(3).createBattle({ forceRandomChance: true }, [[
+				{ species: 'Snorlax', item: 'quickclaw', moves: ['splash'] },
+				{ species: 'Blissey', moves: ['splash'] },
+			], [
+				{ species: 'Mewtwo', moves: ['splash'] },
+				{ species: 'Mew', moves: ['splash'] },
+			]]);
+			battle.makeChoices();
+			assert.logOrder(battle, [
+				'|move|p1a: Snorlax|Splash',
+				'|move|p2a: Mewtwo|Splash',
+			]);
+			battle.makeChoices('switch 2', 'switch 2');
+			assert.logOrder(battle, [
+				'|switch|p2a: Mew|',
+				'|switch|p1a: Blissey|',
+			]);
+		});
+
 		it(`causes Speed ties with every holder when activated`, () => {
 			battle = common.gen(3).createBattle({ seed: [163, 106, 112, 542] }, [[
 				{ species: 'snorlax', item: 'quickclaw', moves: ['spore'] },

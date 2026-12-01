@@ -2724,7 +2724,7 @@ export class Battle {
 			action.speed = 1;
 		} else {
 			const pokemon = action.pokemon as Pokemon;
-			action.speed = pokemon.getActionSpeed();
+			action.speed = pokemon.getActionSpeed(!(['instaswitch', 'switch'].includes(action.choice) && this.gen === 3));
 			if ((this.gen === 2 && action.choice === 'move') || this.gen === 4) {
 				action.fractionalPriority = pokemon.getFractionalPriority();
 			}

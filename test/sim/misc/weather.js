@@ -103,13 +103,11 @@ describe('Weather damage calculation', () => {
 			], [
 				{ species: 'Mew', moves: ['splash'] },
 			]]);
-			const damageOrder = [];
-			battle.onEvent('Damage', battle.format, (damage, pokemon, source, effect) => {
-				if (effect.id === 'sandstorm') damageOrder.push(pokemon.species.name);
-			});
-
 			battle.makeChoices();
-			assert.deepEqual(damageOrder, ['Snorlax', 'Mew']);
+			assert.logOrder(battle, [
+				'|-damage|p1a: Snorlax|',
+				'|-damage|p2a: Mew|',
+			]);
 		});
 
 		it(`should damage a Pokemon with Stall before a Lagging Tail holder in weather`, () => {
@@ -118,13 +116,11 @@ describe('Weather damage calculation', () => {
 			], [
 				{ species: 'Sableye', ability: 'stall', moves: ['splash'] },
 			]]);
-			const damageOrder = [];
-			battle.onEvent('Damage', battle.format, (damage, pokemon, source, effect) => {
-				if (effect.id === 'sandstorm') damageOrder.push(pokemon.species.name);
-			});
-
 			battle.makeChoices();
-			assert.deepEqual(damageOrder, ['Sableye', 'Snorlax']);
+			assert.logOrder(battle, [
+				'|-damage|p2a: Sableye|',
+				'|-damage|p1a: Snorlax|',
+			]);
 		});
 	});
 });

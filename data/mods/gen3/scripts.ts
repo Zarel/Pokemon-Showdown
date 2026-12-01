@@ -33,8 +33,8 @@ export const Scripts: ModdedBattleScriptsData = {
 	},
 	pokemon: {
 		inherit: true,
-		getActionSpeed() {
-			if (this.battle.quickClawRoll && this.hasItem('quickclaw')) {
+		getActionSpeed(checkQuickClaw = true) {
+			if (checkQuickClaw && this.battle.quickClawRoll && this.hasItem('quickclaw')) {
 				return 0xFFFFFFFF;
 			}
 			let speed = this.getStat('spe', false, false);
