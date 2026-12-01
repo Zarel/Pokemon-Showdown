@@ -157,7 +157,7 @@
         ]
     },
     "raticate": {
-        "level": 88,
+        "level": 89,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -492,7 +492,7 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["closecombat", "extremespeed", "flareblitz", "morningsun", "roar", "toxic", "wildcharge", "willowisp"],
+                "movepool": ["closecombat", "extremespeed", "flareblitz", "morningsun", "roar", "toxic", "willowisp"],
                 "abilities": ["Intimidate"]
             },
             {
@@ -613,7 +613,7 @@
         ]
     },
     "golemalola": {
-        "level": 90,
+        "level": 91,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -815,7 +815,7 @@
         ]
     },
     "exeggutoralola": {
-        "level": 91,
+        "level": 92,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -1018,7 +1018,7 @@
         ]
     },
     "pinsir": {
-        "level": 84,
+        "level": 83,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -1561,7 +1561,7 @@
         ]
     },
     "espeon": {
-        "level": 83,
+        "level": 84,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -1665,12 +1665,6 @@
     "steelix": {
         "level": 82,
         "sets": [
-            {
-                "role": "Wallbreaker",
-                "movepool": ["earthquake", "ironhead", "roar", "rockslide", "stealthrock", "toxic"],
-                "abilities": ["Sheer Force"],
-                "preferredTypes": ["Steel"]
-            },
             {
                 "role": "Staller",
                 "movepool": ["earthquake", "heavyslam", "protect", "toxic"],
@@ -2556,7 +2550,7 @@
         ]
     },
     "plusle": {
-        "level": 95,
+        "level": 94,
         "sets": [
             {
                 "role": "Bulky Setup",
@@ -2761,7 +2755,7 @@
         ]
     },
     "altaria": {
-        "level": 92,
+        "level": 91,
         "sets": [
             {
                 "role": "Bulky Setup",
@@ -3490,7 +3484,7 @@
         ]
     },
     "bibarel": {
-        "level": 90,
+        "level": 91,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -3551,7 +3545,7 @@
         ]
     },
     "bastiodon": {
-        "level": 92,
+        "level": 91,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -3959,7 +3953,7 @@
         ]
     },
     "abomasnow": {
-        "level": 87,
+        "level": 86,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -4193,7 +4187,7 @@
         ]
     },
     "gallade": {
-        "level": 84,
+        "level": 85,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -4318,7 +4312,7 @@
         ]
     },
     "rotommow": {
-        "level": 86,
+        "level": 87,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -4338,7 +4332,7 @@
         ]
     },
     "mesprit": {
-        "level": 86,
+        "level": 85,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -4363,7 +4357,7 @@
         ]
     },
     "dialga": {
-        "level": 74,
+        "level": 73,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -4816,8 +4810,8 @@
         "level": 80,
         "sets": [
             {
-                "role": "Fast Support",
-                "movepool": ["defog", "dragonpulse", "glare", "hiddenpowerfire", "leafstorm", "leechseed", "substitute"],
+                "role": "Fast Attacker",
+                "movepool": ["defog", "glare", "hiddenpowerfire", "hiddenpowerice", "leafstorm", "leechseed", "substitute", "synthesis"],
                 "abilities": ["Contrary"]
             }
         ]
@@ -5563,7 +5557,7 @@
         ]
     },
     "cryogonal": {
-        "level": 87,
+        "level": 88,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -5646,7 +5640,7 @@
         ]
     },
     "bisharp": {
-        "level": 81,
+        "level": 80,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -5808,7 +5802,7 @@
         ]
     },
     "tornadus": {
-        "level": 82,
+        "level": 83,
         "sets": [
             {
                 "role": "Fast Support",
@@ -5859,7 +5853,7 @@
         ]
     },
     "reshiram": {
-        "level": 75,
+        "level": 74,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -5869,7 +5863,7 @@
         ]
     },
     "zekrom": {
-        "level": 75,
+        "level": 74,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -6116,7 +6110,7 @@
         ]
     },
     "vivillon": {
-        "level": 85,
+        "level": 84,
         "sets": [
             {
                 "role": "Bulky Setup",
@@ -6151,7 +6145,7 @@
         ]
     },
     "florges": {
-        "level": 85,
+        "level": 86,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -6303,7 +6297,7 @@
         "sets": [
             {
                 "role": "Setup Sweeper",
-                "movepool": ["earthquake", "liquidation", "lowkick", "shellsmash", "stoneedge"],
+                "movepool": ["earthquake", "liquidation", "lowkick", "poisonjab", "shellsmash", "stoneedge"],
                 "abilities": ["Tough Claws"]
             }
         ]
@@ -6532,7 +6526,7 @@
         ]
     },
     "xerneas": {
-        "level": 64,
+        "level": 65,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -6608,7 +6602,7 @@
         ]
     },
     "hoopa": {
-        "level": 86,
+        "level": 85,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -6818,7 +6812,7 @@
         ]
     },
     "lycanrocmidnight": {
-        "level": 86,
+        "level": 85,
         "sets": [
             {
                 "role": "Fast Attacker",
