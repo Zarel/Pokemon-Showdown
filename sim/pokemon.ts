@@ -593,7 +593,7 @@ export class Pokemon {
 	}
 
 	getFractionalPriority() {
-		if (this.battle.gen !== 2 && this.battle.gen !== 4) throw new Error("Fractional priority is only relevant in Gens 2 and 4");
+		if (![2, 4].includes(this.battle.gen)) throw new Error("Fractional priority is only relevant in Gens 2 and 4");
 		// Running the full event would be the correct behavior, but for performance reasons,
 		// we only run the singleEvent version of the FractionalPriority event.
 		// Stall has lower priority than the items.
