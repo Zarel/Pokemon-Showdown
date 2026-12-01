@@ -1,6 +1,6 @@
 {
     "venusaur": {
-        "level": 53,
+        "level": 52,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -55,7 +55,7 @@
         ]
     },
     "charizardmegay": {
-        "level": 47,
+        "level": 46,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -100,7 +100,7 @@
         ]
     },
     "beedrillmega": {
-        "level": 47,
+        "level": 48,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -240,7 +240,7 @@
         ]
     },
     "ninetales": {
-        "level": 53,
+        "level": 52,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -260,7 +260,7 @@
         ]
     },
     "wigglytuff": {
-        "level": 57,
+        "level": 58,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -364,7 +364,7 @@
         ]
     },
     "victreebel": {
-        "level": 56,
+        "level": 55,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -394,7 +394,7 @@
         ]
     },
     "slowbro": {
-        "level": 52,
+        "level": 53,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -486,7 +486,7 @@
         ]
     },
     "starmie": {
-        "level": 51,
+        "level": 52,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -768,7 +768,7 @@
         ]
     },
     "typhlosion": {
-        "level": 53,
+        "level": 52,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -819,7 +819,7 @@
         ]
     },
     "ariados": {
-        "level": 59,
+        "level": 58,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -1092,7 +1092,7 @@
         ]
     },
     "houndoommega": {
-        "level": 50,
+        "level": 49,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -1117,7 +1117,7 @@
         ]
     },
     "tyranitarmega": {
-        "level": 46,
+        "level": 47,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -1172,7 +1172,7 @@
         ]
     },
     "blazikenmega": {
-        "level": 44,
+        "level": 45,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -1319,7 +1319,7 @@
         ]
     },
     "medicham": {
-        "level": 52,
+        "level": 53,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -1405,7 +1405,7 @@
         ]
     },
     "sharpedomega": {
-        "level": 50,
+        "level": 49,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -1517,7 +1517,7 @@
         ]
     },
     "chimecho": {
-        "level": 58,
+        "level": 59,
         "sets": [
             {
                 "role": "Bulky Setup",
@@ -1686,7 +1686,7 @@
         ]
     },
     "staraptor": {
-        "level": 50,
+        "level": 49,
         "sets": [
             {
                 "role": "Bulky Setup",
@@ -1833,7 +1833,7 @@
         ]
     },
     "garchompmegaz": {
-        "level": 46,
+        "level": 45,
         "sets": [
             {
                 "role": "Fast Support",
@@ -1879,7 +1879,7 @@
         ]
     },
     "lucariomegaz": {
-        "level": 44,
+        "level": 45,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -1980,7 +1980,7 @@
         ]
     },
     "gliscor": {
-        "level": 50,
+        "level": 49,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -2197,7 +2197,7 @@
         ]
     },
     "liepard": {
-        "level": 55,
+        "level": 56,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -2269,7 +2269,7 @@
         ]
     },
     "excadrillmega": {
-        "level": 46,
+        "level": 47,
         "sets": [
             {
                 "role": "Bulky Setup",
@@ -2304,7 +2304,7 @@
         ]
     },
     "conkeldurr": {
-        "level": 52,
+        "level": 51,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -2719,7 +2719,7 @@
         ]
     },
     "vivillon": {
-        "level": 53,
+        "level": 52,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -2979,7 +2979,7 @@
         ]
     },
     "dragalge": {
-        "level": 54,
+        "level": 53,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -3014,7 +3014,7 @@
         ]
     },
     "heliolisk": {
-        "level": 53,
+        "level": 54,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -3059,7 +3059,7 @@
         ]
     },
     "hawlucha": {
-        "level": 49,
+        "level": 50,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -3234,7 +3234,7 @@
         ]
     },
     "decidueyehisui": {
-        "level": 54,
+        "level": 55,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -3477,7 +3477,7 @@
         ]
     },
     "drampamega": {
-        "level": 53,
+        "level": 54,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -3545,7 +3545,7 @@
         ]
     },
     "thievul": {
-        "level": 56,
+        "level": 57,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -3724,7 +3724,7 @@
         ]
     },
     "pincurchin": {
-        "level": 56,
+        "level": 57,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -3790,7 +3790,7 @@
         ]
     },
     "wyrdeer": {
-        "level": 55,
+        "level": 54,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -3828,7 +3828,7 @@
         ]
     },
     "basculegionf": {
-        "level": 50,
+        "level": 51,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -3849,7 +3849,7 @@
         ]
     },
     "overqwil": {
-        "level": 50,
+        "level": 49,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -3889,7 +3889,7 @@
         ]
     },
     "quaquaval": {
-        "level": 50,
+        "level": 49,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -3924,7 +3924,7 @@
         ]
     },
     "arboliva": {
-        "level": 56,
+        "level": 57,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -3984,7 +3984,7 @@
         ]
     },
     "bellibolt": {
-        "level": 53,
+        "level": 52,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -4061,7 +4061,7 @@
         ]
     },
     "tinkaton": {
-        "level": 51,
+        "level": 50,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -4092,7 +4092,7 @@
         ]
     },
     "orthworm": {
-        "level": 55,
+        "level": 54,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -4107,7 +4107,7 @@
         ]
     },
     "glimmora": {
-        "level": 44,
+        "level": 43,
         "sets": [
             {
                 "role": "Fast Support",
@@ -4184,7 +4184,7 @@
         ]
     },
     "baxcaliburmega": {
-        "level": 47,
+        "level": 46,
         "sets": [
             {
                 "role": "Bulky Setup",

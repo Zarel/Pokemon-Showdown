@@ -140,7 +140,7 @@
         ]
     },
     "raticate": {
-        "level": 88,
+        "level": 89,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -235,7 +235,7 @@
         ]
     },
     "clefable": {
-        "level": 80,
+        "level": 81,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -1114,7 +1114,7 @@
         ]
     },
     "meganium": {
-        "level": 92,
+        "level": 93,
         "sets": [
             {
                 "role": "Staller",
@@ -1710,7 +1710,7 @@
         ]
     },
     "stantler": {
-        "level": 90,
+        "level": 89,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -2238,7 +2238,7 @@
         ]
     },
     "mawilemega": {
-        "level": 76,
+        "level": 77,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -3014,7 +3014,7 @@
         ]
     },
     "groudon": {
-        "level": 73,
+        "level": 72,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -3267,7 +3267,7 @@
         ]
     },
     "bastiodon": {
-        "level": 92,
+        "level": 91,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -3904,7 +3904,7 @@
         ]
     },
     "dusknoir": {
-        "level": 89,
+        "level": 88,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -4006,7 +4006,7 @@
         ]
     },
     "mesprit": {
-        "level": 84,
+        "level": 82,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -4506,7 +4506,7 @@
         ]
     },
     "stoutland": {
-        "level": 85,
+        "level": 84,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -5768,7 +5768,7 @@
         ]
     },
     "aegislash": {
-        "level": 77,
+        "level": 76,
         "sets": [
             {
                 "role": "Staller",
