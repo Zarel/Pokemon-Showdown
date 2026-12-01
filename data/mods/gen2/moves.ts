@@ -250,6 +250,15 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			}
 		},
 	},
+	hiddenpower: {
+		inherit: true,
+		onModifyMove(move, pokemon) {
+			move.type = pokemon.hpType || 'Dark';
+			if (this.dex.types.get(move.type).num >= 20) {
+				move.category = 'Special';
+			}
+		},
+	},
 	highjumpkick: {
 		inherit: true,
 		onMoveFail(target, source, move) {
