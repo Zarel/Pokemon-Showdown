@@ -1,556 +1,418 @@
 // Winning submissions: https://www.smogon.com/forums/threads/3788834/
 export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormatsDataTable = {
 	seedstrom: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	gravitart: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	harvesta: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	poltkinspice: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	foliavite: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	wendihoax: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	verdame: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	headlesshorsemanpumpkinhead: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	headlesshorseman: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	hauntmare: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	abductoid: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	jobapplication: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	swirlixhatted: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	cacackle: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	mimikry: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	mimikryenraged: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	faincess: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	spinarakman: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	tyrannotserious: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	stakatakahaunted: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	skeletap: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	populate: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	ogerponshape: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	ogerponshapetera: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	vamplasma: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	dullanggal: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	krampird: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	trickstaur: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	cosmops: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	boospool: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	dualhan: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	cuddlbite: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	baalsket: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	rotomstereo: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	popotion: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	appletunpumpkin: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	jumpider: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	metallergy: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	inverturn: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	gwcarver: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	hackolantern: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	jackogoomba: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	vessel: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	oktobrew: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	yvonneon: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	pritailor: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	wrappior: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	wrapwatt: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	caramalice: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	rock: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	pirouetch: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
-	pirouetchrevealed: {
-		tier: "OU",
-		doublesTier: "DOU",
+	pirourevealed: {
+		tier: "Petmod",
 	},
 	unluckat: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	maryflect: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	laddevour: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	cauldronisoar: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	slweesh: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	slweeshwrapped: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	funeraltl: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	azereveras: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	yamaskcalavera: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	ofrendolith: {
 		tier: "Illegal",
-		doublesTier: "Illegal",
 	},
 	spirpapel: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	spirpapelcalaca: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	spirpapelvela: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	spirpapelcempasuchil: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	jackolamp: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	grimm: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	grimmnightmareking: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	wavike: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	gooigi: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	singularctic: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	melloweed: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	partiweed: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	bangoose: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	deviper: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	harvinvid: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	scaredoe: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	spritzeeblossom: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	theroaringknight: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodder: {
 		tier: "Illegal",
-		doublesTier: "Illegal",
 	},
 	petmodderstarpiranhaplant: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderappletunfan: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderanaconja: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddereggdude: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddercyaneedle: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderiforgetwhyimhere: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderbekama: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderathenastrive9: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddershadepied: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderorangesodapop: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddermimik909: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddershreyashhy: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderflareth13: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderaninjadude: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddergaboswampert: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderzxgzxg: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderauctoria: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderpileoftrubbish: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderkeeganskymin4444: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderdesktopini: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderyvonneon: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddercchang21: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddergoodchap: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddercat111ca: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderdragonphoenix333: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderbloatationdevice: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddermena: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddermafusimp: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderawesomedoom82: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddervishyfishy: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderthehisuiregion: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddertoxicariados: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderretrosquad: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderfailuretoxic: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderdrag0n: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddergeorgetheduck: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderrawwood: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddertdloriat: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddermintchip: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderserperiorgirl: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddertheevilmouse: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderbubbytubby: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddergastrodoniscool93: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderimaginaryneon: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderhimithey: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderherring: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderhappigoji: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderno0bbattlerr: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddersards: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderarestheomega: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderfalchion: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddershunblight: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmoddertanny89k: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderisangy: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	petmodderemikatana: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	anathemoth: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	quiverqueen: {
-		tier: "OU",
-		doublesTier: "DOU",
+		tier: "Petmod",
 	},
 	snaquaza: {
 		tier: "CAP",
@@ -588,7 +450,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		natDexTier: "CAP",
 		isNonstandard: "CAP",
 	},
-	sweyrupmatcha: {
+	sweyruouatcha: {
 		tier: "CAP",
 		doublesTier: "CAP",
 		natDexTier: "CAP",
@@ -606,7 +468,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		natDexTier: "CAP",
 		isNonstandard: "CAP",
 	},
-	sweyrupmixed: {
+	sweyruouixed: {
 		tier: "CAP",
 		doublesTier: "CAP",
 		natDexTier: "CAP",

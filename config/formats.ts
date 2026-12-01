@@ -4105,8 +4105,9 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		desc: `Pet Mods's Halloween Advent Calendar! Play with entirely new Pokemon, moves, abilities, and more.`,
 		mod: 'gen9halloween',
 		searchShow: false,
-		ruleset: ['Standard', 'Evasion Abilities Clause', 'Sleep Moves Clause', '!Sleep Clause Mod', 'Terastal Clause', 'Data Preview', 'Halloween Advent'],
-		banlist: ['Uber', 'AG', 'Arena Trap', 'Moody', 'Shadow Tag', 'King\'s Rock', 'Razor Fang', 'Baton Pass', 'Last Respects', 'Shed Tail', 'Tera Blast'],
+		ruleset: ['Standard', 'Evasion Abilities Clause', 'Sleep Moves Clause', '!Sleep Clause Mod', 'Terastal Clause', 'Data Preview', 'Rubba Dub Sub Rule'],
+		banlist: ['All Pokemon'],
+		unbanlist: ['Petmod'],
 		onChangeSet(set) {
 			const original = this.dex.species.get(set.species);
 			const item = this.dex.toID(set.item);
@@ -4137,7 +4138,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		desc: `Pet Mods's Halloween Advent Calendar! Play with entirely new Pokemon, moves, abilities, and more.`,
 		mod: 'gen9halloween',
 		team: 'randomHallo',
-		ruleset: ['[Gen 9] Random Battle', 'Terastal Clause', 'Data Preview', 'Halloween Advent'],
+		ruleset: ['[Gen 9] Random Battle', 'Terastal Clause', 'Data Preview', 'Rubba Dub Sub Rule'],
 	},
 	{
 		name: "[Gen 9] Resetmons",

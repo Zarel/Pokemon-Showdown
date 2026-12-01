@@ -220,6 +220,10 @@ export const Tags: { [id: IDEntry]: TagData } = {
 		name: "CAP NFE",
 		speciesFilter: species => species.tier === 'CAP NFE',
 	},
+	petmod: {
+		name: "Petmod",
+		speciesFilter: species => species.tier === 'Petmod',
+	},
 	ag: {
 		name: "AG",
 		speciesFilter: species => species.tier === 'AG' || species.tier === '(AG)',
