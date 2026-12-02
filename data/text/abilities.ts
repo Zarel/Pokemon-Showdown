@@ -2085,8 +2085,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: "While this Pokemon is poisoned, the power of its physical attacks is multiplied by 1.5.",
 		shortDesc: "While this Pokemon is poisoned, its physical attacks have 1.5× power.",
 		champions: {
-		desc: "While this Pokemon is poisoned, the power of its physical attacks is multiplied by 2.",
-		shortDesc: "While this Pokemon is poisoned, its physical attacks have 2× power.",
+			desc: "While this Pokemon is poisoned, the power of its physical attacks is multiplied by 2.",
+			shortDesc: "While this Pokemon is poisoned, its physical attacks have 2× power.",
 		},
 	},
 	toxicchain: {
