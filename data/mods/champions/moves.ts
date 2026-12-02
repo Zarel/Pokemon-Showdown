@@ -138,14 +138,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		inherit: true,
 		isNonstandard: "Past",
 	},
-	conversion: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
-	conversion2: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
 	corrosivegas: {
 		inherit: true,
 		isNonstandard: null,
@@ -157,10 +149,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	crushclaw: {
 		inherit: true,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1 },
-	},
-	crushgrip: {
-		inherit: true,
-		isNonstandard: "Past",
 	},
 	curse: {
 		inherit: true,
@@ -241,10 +229,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		inherit: true,
 		isNonstandard: "Past",
 	},
-	doodle: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
 	doomdesire: {
 		inherit: true,
 		isNonstandard: "Past",
@@ -272,10 +256,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	dragonclaw: {
 		inherit: true,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1 },
-	},
-	dragonenergy: {
-		inherit: true,
-		isNonstandard: "Past",
 	},
 	dragonhammer: {
 		inherit: true,
@@ -604,19 +584,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		inherit: true,
 		isNonstandard: "Past",
 	},
-	lusterpurge: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
 	magicalleaf: {
 		inherit: true,
 		isNonstandard: "Past",
 	},
 	magicaltorque: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
-	magmastorm: {
 		inherit: true,
 		isNonstandard: "Past",
 	},
@@ -668,10 +640,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		isNonstandard: "Past",
 	},
 	mist: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
-	mistball: {
 		inherit: true,
 		isNonstandard: "Past",
 	},
@@ -728,10 +696,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	octolock: {
 		inherit: true,
 		isNonstandard: null,
-	},
-	orderup: {
-		inherit: true,
-		isNonstandard: "Past",
 	},
 	originpulse: {
 		inherit: true,
@@ -1066,10 +1030,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		isNonstandard: "Past",
 	},
 	terastarstorm: {
-		inherit: true,
-		isNonstandard: "Past",
-	},
-	thundercage: {
 		inherit: true,
 		isNonstandard: "Past",
 	},

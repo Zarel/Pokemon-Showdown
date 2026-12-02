@@ -256,6 +256,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	{
 		name: "[Gen 9 Champions] Random Battle",
 		desc: `Randomized teams of Pok&eacute;mon with sets that are generated to be competitively viable.`,
+		// TODO: Change to old mod
 		mod: 'champions',
 		team: 'random',
 		bestOfDefault: true,
@@ -278,25 +279,27 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		name: "[Gen 9 Champions] Doubles",
 		mod: 'champions',
 		gameType: 'doubles',
-		searchShow: false,
 		ruleset: ['Standard Doubles', 'Evasion Abilities Clause'],
 		banlist: ['DUber'],
 	},
 	{
-		name: "[Gen 9 Champions] BSS Reg M-C",
+		name: "[Gen 9 Champions] BSS Reg M-D",
 		mod: 'champions',
+		searchShow: false,
 		bestOfDefault: true,
 		ruleset: ['Flat Rules', 'VGC Timer'],
 	},
 	{
-		name: "[Gen 9 Champions] BSS Reg M-B",
-		mod: 'championsregmb',
+		name: "[Gen 9 Champions] BSS Reg M-C",
+		// TODO: Change to old mod
+		mod: 'champions',
 		searchShow: false,
 		bestOfDefault: true,
 		ruleset: ['Flat Rules', 'VGC Timer'],
 	},
 	{
 		name: "[Gen 9 Champions] Random Doubles Battle",
+		// TODO: Change to old mod
 		mod: 'champions',
 		gameType: 'doubles',
 		team: 'random',
@@ -305,6 +308,20 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	},
 	{
 		name: "[Gen 9 Champions] VGC 2026 Reg M-C",
+		// TODO: Change to old mod
+		mod: 'champions',
+		gameType: 'doubles',
+		bestOfDefault: true,
+		ruleset: ['Flat Rules', 'VGC Timer', 'Open Team Sheets'],
+	},
+	{
+		name: "[Gen 9 Champions] VGC 2026 Reg M-D (Bo3)",
+		mod: 'champions',
+		gameType: 'doubles',
+		ruleset: ['Flat Rules', 'VGC Timer', 'Force Open Team Sheets', 'Best of = 3'],
+	},
+	{
+		name: "[Gen 9 Champions] VGC 2026 Reg M-D",
 		mod: 'champions',
 		gameType: 'doubles',
 		bestOfDefault: true,
@@ -312,6 +329,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	},
 	{
 		name: "[Gen 9 Champions] VGC 2026 Reg M-C (Bo3)",
+		// TODO: Change to old mod
 		mod: 'champions',
 		gameType: 'doubles',
 		ruleset: ['Flat Rules', 'VGC Timer', 'Force Open Team Sheets', 'Best of = 3'],
