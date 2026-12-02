@@ -1958,6 +1958,14 @@ export class Battle {
 			this.add('rated', typeof this.rated === 'string' ? this.rated : '');
 		}
 
+		// These mods can't be turned off
+		if (this.gen === 1 && this.dex.currentMod !== 'gen1stadium') {
+			this.add('rule', 'Desync Clause Mod: Desyncs changed to move failure.');
+		}
+		if (this.gen === 3) {
+			this.add('rule', `Deoxys Camouflage Clause${this.dex.currentMod === 'gen3colosseum' ? '' : ' Mod'}: Reveals the Deoxys forme when it is sent in battle.`);
+		}
+
 		format.onBegin?.call(this);
 		for (const rule of this.ruleTable.keys()) {
 			if ('+*-!'.includes(rule.charAt(0))) continue;
@@ -2706,12 +2714,21 @@ export class Battle {
 		if (!action.pokemon) {
 			action.speed = 1;
 		} else {
-			if (this.gen <= 4 && action.choice === 'move' && action.fractionalPriority < 0) {
+			const pokemon = action.pokemon as Pokemon;
+			if (this.turn > 0 && !this.ruleTable.has('speedpriorityclausemod') && (
+				(this.gen <= 4 && action.choice === 'instaswitch') ||
+				(this.gen <= 3 && action.choice === 'switch')
+				// TODO there are A LOT of other events sorted by port priority
+			)) {
+				// Port switch priority goes: p1a, p2a, p1b, p2b
+				// Not supported: in Gen 1, each trainer sees his own Pokemon switch first
+				action.speed = this.activePerHalf * 2 - pokemon.getFieldPositionValue();
+			} else if (this.gen <= 4 && action.choice === 'move' && action.fractionalPriority < 0) {
 				// in Gen 4, Pokemon with decrease fractional priority act in reverse speed order
 				// ignores Trick Room, does not ignore boosts and Simple
-				action.speed = -action.pokemon.getStat('spe', false, false);
+				action.speed = -pokemon.getStat('spe', false, false);
 			} else {
-				action.speed = action.pokemon.getActionSpeed();
+				action.speed = pokemon.getActionSpeed();
 			}
 		}
 	}

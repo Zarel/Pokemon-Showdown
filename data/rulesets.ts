@@ -159,7 +159,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 		name: 'Standard Draft',
 		desc: "The custom Draft League ruleset",
 		ruleset: [
-			'Obtainable', 'Nickname Clause', 'Beat Up Nicknames Mod', '+Unreleased', '+CAP', 'Sketch Post-Gen 7 Moves', 'Team Preview', 'Sleep Clause Mod', 'OHKO Clause', 'Evasion Clause', 'Endless Battle Clause', 'HP Percentage Mod', 'Cancel Mod',
+			'Obtainable', 'Nickname Clause', '+Unreleased', '+CAP', 'Sketch Post-Gen 7 Moves', 'Team Preview', 'Sleep Clause Mod', 'OHKO Clause', 'Evasion Clause', 'Endless Battle Clause', 'HP Percentage Mod', 'Cancel Mod',
 		],
 		// timer: {starting: 60 * 60, grace: 0, addPerTurn: 10, maxPerTurn: 100, timeoutAutoChoose: true},
 	},
@@ -1403,31 +1403,13 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			}
 		},
 	},
-	switchpriorityclausemod: {
+	speedpriorityclausemod: {
 		effectType: 'Rule',
-		name: 'Switch Priority Clause Mod',
-		desc: "Makes a faster Pokemon switch first when double-switching",
+		name: 'Speed Priority Clause Mod',
+		desc: "Sorts Pokemon by Speed during events that would normally be sorted by port priority, such as switching",
+		// Implemented in Battle#getActionSpeed
 		onBegin() {
-			this.add('rule', 'Switch Priority Clause Mod: Faster Pokemon switch first');
-		},
-	},
-	desyncclausemod: {
-		effectType: 'Rule',
-		name: 'Desync Clause Mod',
-		desc: 'Causes moves to resolve to link battle behavior from the acting player\'s perspective if a desync would happen. This rule covers online desyncs related to move selection, and offline disparities related to Bide and Psywave',
-		onBegin() {
-			this.add('rule', 'Desync Clause Mod: Desyncs resolve to link battle behavior from the acting player\'s perspective.');
-		},
-		// Hardcoded in gen1/moves.ts
-		// Can't be disabled (no precedent for how else to handle desyncs)
-	},
-	deoxyscamouflageclausemod: {
-		effectType: 'Rule',
-		name: 'Deoxys Camouflage Clause Mod',
-		desc: "Reveals the Deoxys forme when it is sent in battle",
-		// Hardcoded into effect, cannot be disabled.
-		onBegin() {
-			this.add('rule', 'Deoxys Camouflage Clause Mod: Reveals the Deoxys forme when it is sent in battle.');
+			this.add('rule', 'Speed Priority Clause Mod: Replace port priority with speed priority');
 		},
 	},
 	freezeclausemod: {
