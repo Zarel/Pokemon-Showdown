@@ -118,6 +118,14 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			move.flags.bypasssub = 1;
 		},
 	},
+	toxicboost: {
+		inherit: true,
+		onBasePower(basePower, attacker, defender, move) {
+			if ((attacker.status === 'psn' || attacker.status === 'tox') && move.category === 'Physical') {
+				return this.chainModify(2);
+			}
+		},
+	},
 	unseenfist: {
 		inherit: true,
 		onModifyMove: undefined, // no inherit
