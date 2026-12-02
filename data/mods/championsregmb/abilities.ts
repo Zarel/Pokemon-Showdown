@@ -5,6 +5,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			pokemon.removeVolatile('flashfire');
 		},
 		condition: {
+			inherit: true,
 			onModifyAtk(atk, attacker, defender, move) {
 				if (move.type === 'Fire' && attacker.hasAbility('flashfire')) {
 					this.debug('Flash Fire boost');
