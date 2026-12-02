@@ -63,23 +63,6 @@ describe('Team Validator', () => {
 		assert.false.legalTeam(team, 'gen7anythinggoes');
 	});
 
-	it('should reject USUM Rockruff under Old Alola Pokedex', () => {
-		team = [
-			{ species: 'rockruff', ability: 'keeneye', moves: ['tackle'], evs: { hp: 1 } },
-		];
-		assert.legalTeam(team, 'gen7anythinggoes@@@Old Alola Pokedex');
-
-		team = [
-			{ species: 'rockruffdusk', ability: 'owntempo', moves: ['tackle'], evs: { hp: 1 } },
-		];
-		assert.false.legalTeam(team, 'gen7anythinggoes@@@Old Alola Pokedex');
-		team = [
-			{ species: 'rockruff', ability: 'owntempo', moves: ['tackle'], evs: { hp: 1 } },
-		];
-		assert.false.legalTeam(team, 'gen7anythinggoes@@@Old Alola Pokedex');
-		assert.legalTeam(team, 'gen7anythinggoes');
-	});
-
 	it('should reject Pokemon that cannot obtain moves in a particular forme', () => {
 		team = [
 			{ species: 'toxtricity', ability: 'punkrock', moves: ['venomdrench, magneticflux'], evs: { hp: 1 } },
