@@ -1,8 +1,4 @@
 export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
-	burnup: {
-		inherit: true,
-		isNonstandard: null,
-	},
 	conversion: {
 		inherit: true,
 		isNonstandard: "Future",
@@ -10,10 +6,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	conversion2: {
 		inherit: true,
 		isNonstandard: "Future",
-	},
-	corrosivegas: {
-		inherit: true,
-		isNonstandard: null,
 	},
 	courtchange: {
 		inherit: true,
@@ -39,10 +31,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		inherit: true,
 		isNonstandard: "Future",
 	},
-	electrify: {
-		inherit: true,
-		isNonstandard: null,
-	},
 	frostbreath: {
 		inherit: true,
 		accuracy: 90,
@@ -54,14 +42,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	jawlock: {
 		inherit: true,
 		isNonstandard: "Future",
-	},
-	kingsshield: {
-		inherit: true,
-		isNonstandard: null,
-	},
-	lightofruin: {
-		inherit: true,
-		isNonstandard: null,
 	},
 	lusterpurge: {
 		inherit: true,
@@ -91,10 +71,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		inherit: true,
 		isNonstandard: "Future",
 	},
-	powershift: {
-		inherit: true,
-		isNonstandard: null,
-	},
 	pyroball: {
 		inherit: true,
 		isNonstandard: "Future",
@@ -123,10 +99,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		inherit: true,
 		isNonstandard: "Future",
 	},
-	snaptrap: {
-		inherit: true,
-		isNonstandard: null,
-	},
 	snipeshot: {
 		inherit: true,
 		isNonstandard: "Future",
@@ -135,10 +107,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		inherit: true,
 		accuracy: 90,
 	},
-	stormthrow: {
-		inherit: true,
-		isNonstandard: null,
-	},
 	strengthsap: {
 		inherit: true,
 		pp: 10,
@@ -146,10 +114,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	thundercage: {
 		inherit: true,
 		isNonstandard: "Future",
-	},
-	trickortreat: {
-		inherit: true,
-		isNonstandard: null,
 	},
 	wish: {
 		inherit: true,
