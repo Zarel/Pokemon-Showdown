@@ -735,7 +735,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				];
 			} else if (source.species.id === 'spirpapelcempasuchil') {
 				move.ignoreImmunity = { Ground: true };
-				// oxlint-disable-next-line no-unused-expressions
 				move.onEffectiveness = function (typeMod, target, type) {
 					if (move.type !== 'Ground') return;
 					if (!target) return; // avoid crashing when called from a chat plugin
