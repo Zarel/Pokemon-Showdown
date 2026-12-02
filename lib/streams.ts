@@ -126,7 +126,7 @@ export class ReadStream {
 		if (typeof buf === 'string') {
 			size = Buffer.byteLength(buf, encoding);
 			this.ensureCapacity(size);
-			this.buf.write(buf, this.bufEnd);
+			size = this.buf.write(buf, this.bufEnd, encoding);
 		} else {
 			size = buf.length;
 			this.ensureCapacity(size);
@@ -349,7 +349,7 @@ export class ReadStream {
 			return this.readAll(encoding);
 		} else {
 			const out = await this.read(idx, encoding);
-			this.bufStart += Buffer.byteLength(symbol, 'utf8');
+			this.bufStart += Buffer.byteLength(symbol, encoding);
 			return out;
 		}
 	}
