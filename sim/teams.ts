@@ -554,6 +554,7 @@ export const Teams = new class Teams {
 	}
 	/** Accepts a team in any format (JSON, packed, or exported) */
 	import(buffer: string, aggressive?: boolean): PokemonSet[] | null {
+		buffer = buffer.trim();
 		const sanitize = aggressive ? toID : Dex.getName;
 		if (buffer.startsWith('[')) {
 			try {
