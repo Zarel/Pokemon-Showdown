@@ -135,6 +135,39 @@ describe('Champions abilities', () => {
 		});
 	});
 
+	describe('Flash Fire', () => {
+		it('should keep the boost after a Pokemon Mega Evolves', () => {
+			battle = createChampionsBattle([[
+				{ species: 'Houndoom', ability: 'flashfire', item: 'houndoominite', moves: ['willowisp', 'flamethrower'] },
+			], [
+				{ species: 'Houndoom', ability: 'earlybird', item: 'houndoominite', moves: ['willowisp', 'flamethrower'] },
+			]]);
+			const flashFire = battle.p1.active[0];
+			const control = battle.p2.active[0];
+			battle.makeChoices('move willowisp', 'move willowisp');
+			battle.makeChoices('move flamethrower mega', 'move flamethrower mega');
+
+			// Flash Fire Houndoom will deal more damage,
+			// so the control Houndoom should have less HP
+			assert.bounded(flashFire.maxhp - flashFire.hp, [37, 44]);
+			assert.bounded(control.maxhp - control.hp, [55, 66]);
+		});
+
+		it('should keep the boost after losing its ability', () => {
+			battle = createChampionsBattle([[
+				{ species: 'Houndoom', ability: 'flashfire', moves: ['sleeptalk', 'flamethrower'] },
+			], [
+				{ species: 'Incineroar', moves: ['willowisp', 'skillswap'] },
+				{ species: 'Incineroar', moves: ['sleeptalk'] },
+			]]);
+			battle.makeChoices();
+			battle.makeChoices('move sleeptalk', 'move skillswap');
+			battle.makeChoices('move flamethrower', 'switch 2');
+			const incineroar = battle.p2.active[0];
+			assert.bounded(incineroar.maxhp - incineroar.hp, [45, 54]);
+		});
+	});
+
 	describe('Mega Sol', () => {
 		it('should apply Sunny Day damage boosts', () => {
 			battle = createChampionsBattle([[
@@ -248,40 +281,7 @@ describe('Champions abilities', () => {
 		});
 	});
 
-	describe('Unseen Fist', () => {
-		it(`should make contact moves deal one quarter damage through Protect`, () => {
-			battle = createChampionsBattle([[
-				{ species: 'Golurk', ability: 'unseenfist', item: 'golurkite', moves: ['shadowpunch'] },
-			], [
-				{ species: 'Clefable', moves: ['protect'] },
-			]]);
-			const clefable = battle.p2.active[0];
-
-			battle.makeChoices('move shadowpunch mega', 'move protect');
-			assert.bounded(clefable.maxhp - clefable.hp, [16, 19]);
-		});
-	});
-
-	describe('Flash Fire', () => {
-		it('should keep the boost after a Pokemon Mega Evolves', () => {
-			battle = createChampionsBattle([[
-				{ species: 'Houndoom', ability: 'flashfire', item: 'houndoominite', moves: ['willowisp', 'flamethrower'] },
-			], [
-				{ species: 'Houndoom', ability: 'earlybird', item: 'houndoominite', moves: ['willowisp', 'flamethrower'] },
-			]]);
-			const flashFire = battle.p1.active[0];
-			const control = battle.p2.active[0];
-			battle.makeChoices('move willowisp', 'move willowisp');
-			battle.makeChoices('move flamethrower mega', 'move flamethrower mega');
-
-			// Flash Fire Houndoom will deal more damage,
-			// so the control Houndoom should have less HP
-			assert.bounded(flashFire.hp, [106, 113]);
-			assert.bounded(control.hp, [84, 95]);
-		});
-	});
-
-	describe('Infiltrator', () => {
+	describe('Stalwart', () => {
 		it('should hit through Substitute', () => {
 			battle = createChampionsBattle([[
 				{ species: 'Archaludon', ability: 'stalwart', moves: ['flashcannon'] },
@@ -302,6 +302,20 @@ describe('Champions abilities', () => {
 
 			battle.makeChoices('move flashcannon', 'move auroraveil');
 			assert.false.fainted(battle.p2.active[0]);
+		});
+	});
+
+	describe('Unseen Fist', () => {
+		it(`should make contact moves deal one quarter damage through Protect`, () => {
+			battle = createChampionsBattle([[
+				{ species: 'Golurk', ability: 'unseenfist', item: 'golurkite', moves: ['shadowpunch'] },
+			], [
+				{ species: 'Clefable', moves: ['protect'] },
+			]]);
+			const clefable = battle.p2.active[0];
+
+			battle.makeChoices('move shadowpunch mega', 'move protect');
+			assert.bounded(clefable.maxhp - clefable.hp, [16, 19]);
 		});
 	});
 });

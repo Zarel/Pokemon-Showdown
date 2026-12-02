@@ -38,20 +38,17 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	flashfire: {
 		inherit: true,
-		onEnd(pokemon) {
-			if (!pokemon.species.isMega) {
-				pokemon.removeVolatile('flashfire');
-			}
-		},
+		onEnd: undefined, // no inherit
 		condition: {
+			inherit: true,
 			onModifyAtk(atk, attacker, defender, move) {
-				if (move.type === 'Fire' && (attacker.hasAbility('flashfire') || attacker.species.isMega)) {
+				if (move.type === 'Fire') {
 					this.debug('Flash Fire boost');
 					return this.chainModify(1.5);
 				}
 			},
 			onModifySpA(atk, attacker, defender, move) {
-				if (move.type === 'Fire' && (attacker.hasAbility('flashfire') || attacker.species.isMega)) {
+				if (move.type === 'Fire') {
 					this.debug('Flash Fire boost');
 					return this.chainModify(1.5);
 				}
