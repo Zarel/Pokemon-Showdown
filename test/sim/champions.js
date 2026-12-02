@@ -45,6 +45,23 @@ describe('Champions abilities', () => {
 		});
 	});
 
+	describe('Commander', () => {
+		it(`should redirect attacks from Tatsugiri to Dondozo`, () => {
+			battle = createChampionsBattle({ gameType: 'doubles' }, [[
+				{ species: 'Dragapult', moves: ['dragondarts'] },
+				{ species: 'Duraludon', ability: 'stalwart', moves: ['tackle'] },
+			], [
+				{ species: 'Tatsugiri', ability: 'commander', moves: ['sleeptalk'] },
+				{ species: 'Dondozo', moves: ['sleeptalk'] },
+			]]);
+
+			battle.makeChoices('move dragondarts 1, move tackle 1', 'auto');
+			const [tatsugiri, dondozo] = battle.p2.active;
+			assert.fullHP(tatsugiri);
+			assert.equal(dondozo.timesAttacked, 3);
+		});
+	});
+
 	describe('Emergency Exit', () => {
 		it(`should not prevent Eject Button's activation`, () => {
 			battle = createChampionsBattle([[
