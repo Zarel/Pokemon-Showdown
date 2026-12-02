@@ -389,6 +389,10 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	},
 	greninjite: {
 		inherit: true,
+		megaStone: {
+			"Greninja": "Greninja-Mega",
+			"Greninja-Bond": "Greninja-Mega",
+		},
 		isNonstandard: null,
 	},
 	grepaberry: {
