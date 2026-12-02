@@ -2637,7 +2637,10 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 	greninjite: {
 		name: "Greninjite",
 		spritenum: 560,
-		megaStone: { "Greninja": "Greninja-Mega" },
+		megaStone: {
+			"Greninja": "Greninja-Mega",
+			"Greninja-Bond": "Greninja-Mega",
+		},
 		itemUser: ["Greninja"],
 		onTakeItem(item, source) {
 			return !item.megaStone?.[source.baseSpecies.baseSpecies];
