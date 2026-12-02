@@ -45,7 +45,7 @@ describe('Champions abilities', () => {
 		});
 	});
 
-	describe.only('Commander', () => {
+	describe('Commander', () => {
 		it(`should redirect attacks from Tatsugiri to Dondozo`, () => {
 			battle = createChampionsBattle({ gameType: 'doubles' }, [[
 				{ species: 'Dragapult', moves: ['dragondarts'] },
