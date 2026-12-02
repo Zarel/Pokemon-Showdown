@@ -256,8 +256,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	{
 		name: "[Gen 9 Champions] Random Battle",
 		desc: `Randomized teams of Pok&eacute;mon with sets that are generated to be competitively viable.`,
-		// TODO: Change to old mod
-		mod: 'champions',
+		mod: 'championsregmc',
 		team: 'random',
 		bestOfDefault: true,
 		ruleset: ['Obtainable', 'Species Clause', 'Cancel Mod', 'Sleep Clause Mod', 'Illusion Level Mod', 'Level Clause Mod'],
@@ -291,7 +290,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	},
 	{
 		name: "[Gen 9 Champions] BSS Reg M-C",
-		mod: 'champions',
+		mod: 'championsregmc',
 		searchShow: false,
 		bestOfDefault: true,
 		ruleset: ['Flat Rules', 'VGC Timer'],
@@ -302,8 +301,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	},
 	{
 		name: "[Gen 9 Champions] Random Doubles Battle",
-		// TODO: Change to old mod
-		mod: 'champions',
+		mod: 'championsregmc',
 		gameType: 'doubles',
 		team: 'random',
 		bestOfDefault: true,
@@ -324,7 +322,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	},
 	{
 		name: "[Gen 9 Champions] VGC 2026 Reg M-C",
-		mod: 'champions',
+		mod: 'championsregmc',
 		gameType: 'doubles',
 		bestOfDefault: true,
 		ruleset: ['Flat Rules', 'VGC Timer', 'Open Team Sheets'],
@@ -335,7 +333,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	},
 	{
 		name: "[Gen 9 Champions] VGC 2026 Reg M-C (Bo3)",
-		mod: 'champions',
+		mod: 'championsregmc',
 		gameType: 'doubles',
 		ruleset: ['Flat Rules', 'VGC Timer', 'Force Open Team Sheets', 'Best of = 3'],
 		banlist: [
