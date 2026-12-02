@@ -1933,8 +1933,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		shortDesc: "Su Velocidad sube 1 nivel al final de cada turno completo en combate.", // NEEDS QC
 	},
 	specialorder: {
-		name: null, // NEEDS TRANSLATION
-		shortDesc: null, // NEEDS TRANSLATION
+		name: "Comanda Especial",
+		shortDesc: "Al entrar, su Ataque Esp. sube 1 nivel.", // NEEDS QC
 	},
 	spicyspray: {
 		name: "Salpicante",
@@ -2246,8 +2246,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: "Mientras este Pokémon está envenenado, la potencia de sus ataques físicos se multiplica por 1.5.", // NEEDS QC
 		shortDesc: "Envenenado, sus ataques físicos tienen 1.5× de potencia.", // NEEDS QC
 		champions: {
-			desc: null, // NEEDS TRANSLATION
-			shortDesc: null, // NEEDS TRANSLATION
+			desc: "Mientras este Pokémon está envenenado, la potencia de sus ataques físicos se multiplica por 2.", // NEEDS QC
+			shortDesc: "Envenenado, sus ataques físicos tienen 2× de potencia.", // NEEDS QC
 		},
 	},
 	toxicchain: {

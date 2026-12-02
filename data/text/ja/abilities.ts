@@ -141,8 +141,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		shortDesc: "直接攻撃で受けるダメージが半減する。", // NEEDS QC
 	},
 	specialorder: {
-		name: null, // NEEDS TRANSLATION
-		shortDesc: null, // NEEDS TRANSLATION
+		name: "とくじょう",
+		shortDesc: "出たとき特攻が1段階上がる。", // NEEDS QC
 	},
 	baddreams: {
 		name: "ナイトメア",
@@ -2264,8 +2264,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: "このポケモンがどく状態の間、物理技の威力が1.5倍になる。", // NEEDS QC
 		shortDesc: "どく状態のとき物理技の威力が1.5倍になる。", // NEEDS QC
 		champions: {
-			desc: null, // NEEDS TRANSLATION
-			shortDesc: null, // NEEDS TRANSLATION
+			desc: "このポケモンがどく状態の間、物理技の威力が2倍になる。", // NEEDS QC
+			shortDesc: "どく状態のとき物理技の威力が2倍になる。", // NEEDS QC
 		},
 	},
 	toxicchain: {

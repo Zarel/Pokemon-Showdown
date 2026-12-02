@@ -1926,8 +1926,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		shortDesc: "Seine Initiative steigt am Ende jeder vollen Runde um eine Stufe.", // NEEDS QC
 	},
 	specialorder: {
-		name: null, // NEEDS TRANSLATION
-		shortDesc: null, // NEEDS TRANSLATION
+		name: "Spezialqualität",
+		shortDesc: "Beim Einwechseln steigt sein Sp.-Ang. um eine Stufe.", // NEEDS QC
 	},
 	spicyspray: {
 		name: "Chilispritzer",
@@ -2239,8 +2239,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: "Solange dieses Pokémon vergiftet ist, wird die Stärke seiner physischen Angriffe mit 1,5 multipliziert.", // NEEDS QC
 		shortDesc: "Ist es vergiftet, haben seine physischen Angriffe 1,5-fache Stärke.", // NEEDS QC
 		champions: {
-			desc: null, // NEEDS TRANSLATION
-			shortDesc: null, // NEEDS TRANSLATION
+			desc: "Solange dieses Pokémon vergiftet ist, wird die Stärke seiner physischen Angriffe mit 2 multipliziert.", // NEEDS QC
+			shortDesc: "Ist es vergiftet, haben seine physischen Angriffe 2-fache Stärke.", // NEEDS QC
 		},
 	},
 	toxicchain: {

@@ -1926,8 +1926,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		shortDesc: "La Velocità aumenta di un livello a ogni fine turno completo in campo.", // NEEDS QC
 	},
 	specialorder: {
-		name: null, // NEEDS TRANSLATION
-		shortDesc: null, // NEEDS TRANSLATION
+		name: "Primascelta",
+		shortDesc: "All'entrata, l'Att. Sp. aumenta di un livello.", // NEEDS QC
 	},
 	spicyspray: {
 		name: "Spargipiccante",
@@ -2239,8 +2239,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: "Quando questo Pokémon è avvelenato, la potenza dei suoi attacchi fisici è moltiplicata per 1,5.", // NEEDS QC
 		shortDesc: "Quando è avvelenato, i suoi attacchi fisici hanno 1,5× più potenza.", // NEEDS QC
 		champions: {
-			desc: null, // NEEDS TRANSLATION
-			shortDesc: null, // NEEDS TRANSLATION
+			desc: "Quando questo Pokémon è avvelenato, la potenza dei suoi attacchi fisici è moltiplicata per 2.", // NEEDS QC
+			shortDesc: "Quando è avvelenato, i suoi attacchi fisici hanno 2× più potenza.", // NEEDS QC
 		},
 	},
 	toxicchain: {

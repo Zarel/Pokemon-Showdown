@@ -1926,8 +1926,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		shortDesc: "배틀에서 완전히 보낸 턴의 종료 시마다 스피드가 1단계 올라간다.", // NEEDS QC
 	},
 	specialorder: {
-		name: null, // NEEDS TRANSLATION
-		shortDesc: null, // NEEDS TRANSLATION
+		name: "특상",
+		shortDesc: "등장했을 때 특수공격이 1단계 올라간다.", // NEEDS QC
 	},
 	spicyspray: {
 		name: "하바네로분출",
@@ -2239,8 +2239,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: "이 포켓몬이 독 상태일 때 물리 공격 기술의 위력이 1.5배가 된다.", // NEEDS QC
 		shortDesc: "독 상태일 때 물리 기술의 위력이 1.5배가 된다.", // NEEDS QC
 		champions: {
-			desc: null, // NEEDS TRANSLATION
-			shortDesc: null, // NEEDS TRANSLATION
+			desc: "이 포켓몬이 독 상태일 때 물리 공격 기술의 위력이 2배가 된다.", // NEEDS QC
+			shortDesc: "독 상태일 때 물리 기술의 위력이 2배가 된다.", // NEEDS QC
 		},
 	},
 	toxicchain: {

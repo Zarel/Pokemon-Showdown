@@ -1926,8 +1926,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		shortDesc: "每在场上度过1回合，速度提高1级。", // NEEDS QC
 	},
 	specialorder: {
-		name: null, // NEEDS TRANSLATION
-		shortDesc: null, // NEEDS TRANSLATION
+		name: "特级",
+		shortDesc: "出场时特攻提高1级。", // NEEDS QC
 	},
 	spicyspray: {
 		name: "辣椒喷发",
@@ -2239,8 +2239,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: "该宝可梦处于中毒状态时，其物理攻击的威力变为1.5倍。", // NEEDS QC
 		shortDesc: "中毒时物理招式威力变为1.5倍。", // NEEDS QC
 		champions: {
-			desc: null, // NEEDS TRANSLATION
-			shortDesc: null, // NEEDS TRANSLATION
+			desc: "该宝可梦处于中毒状态时，其物理攻击的威力变为2倍。", // NEEDS QC
+			shortDesc: "中毒时物理招式威力变为2倍。", // NEEDS QC
 		},
 	},
 	toxicchain: {

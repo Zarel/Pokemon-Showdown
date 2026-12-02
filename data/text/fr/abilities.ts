@@ -1938,8 +1938,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		shortDesc: "Sa Vitesse monte d'un niveau à la fin de chaque tour complet passé au combat.", // NEEDS QC
 	},
 	specialorder: {
-		name: null, // NEEDS TRANSLATION
-		shortDesc: null, // NEEDS TRANSLATION
+		name: "Saveur Spéciale",
+		shortDesc: "À l'entrée, l'Atq. Spé de ce Pokémon monte d'un niveau.", // NEEDS QC
 	},
 	spicyspray: {
 		name: "Habanéruption",
@@ -2254,8 +2254,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: "Quand ce Pokémon est empoisonné, la puissance de ses attaques physiques est multipliée par 1,5.", // NEEDS QC
 		shortDesc: "Quand il est empoisonné, ses attaques physiques ont une puissance ×1,5.", // NEEDS QC
 		champions: {
-			desc: null, // NEEDS TRANSLATION
-			shortDesc: null, // NEEDS TRANSLATION
+			desc: "Quand ce Pokémon est empoisonné, la puissance de ses attaques physiques est multipliée par 2.", // NEEDS QC
+			shortDesc: "Quand il est empoisonné, ses attaques physiques ont une puissance ×2.", // NEEDS QC
 		},
 	},
 	toxicchain: {
