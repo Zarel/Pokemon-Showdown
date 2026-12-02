@@ -40,6 +40,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		inherit: true,
 		onEnd: undefined, // no inherit
 		condition: {
+			inherit: true,
 			onModifyAtk(atk, attacker, defender, move) {
 				if (move.type === 'Fire') {
 					this.debug('Flash Fire boost');
