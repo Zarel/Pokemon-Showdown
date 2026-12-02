@@ -11312,6 +11312,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			weatherball: ["9M"],
 		},
 	},
+	greninjabond: {},
 	diggersby: {
 		learnset: {
 			agility: ["9M"],
@@ -17940,6 +17941,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			whirlpool: ["9M"],
 		},
 	},
+	tatsugiristretchy: {},
 	farigiraf: {
 		learnset: {
 			agility: ["9M"],
