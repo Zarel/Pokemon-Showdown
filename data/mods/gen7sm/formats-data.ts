@@ -23,6 +23,10 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		isNonstandard: "Future",
 		tier: "Illegal",
 	},
+	togedemarutotem: {
+		isNonstandard: "Future",
+		tier: "Illegal",
+	},
 	necrozmaduskmane: {
 		isNonstandard: "Future",
 		tier: "Illegal",
