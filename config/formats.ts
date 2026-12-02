@@ -5333,7 +5333,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		name: "[Gen 5] Ubers",
 		mod: 'gen5',
 		searchShow: false,
-		ruleset: ['Standard', 'Sleep Clause Mod', '!Evasion Clause'],
+		ruleset: ['Standard', 'Sleep Clause Mod', '!Evasion Items Clause', '!Evasion Moves Clause'],
 	},
 	{
 		name: "[Gen 5] RU",
