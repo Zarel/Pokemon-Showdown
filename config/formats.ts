@@ -4032,23 +4032,12 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	},
 	{
 		name: "[Gen 9] Touhoumons",
-		desc: `2hu`,
+		desc: `Play with Pokemon inspired by the Touhou series!`,
 		mod: 'gen9touhoumons',
 		searchShow: false,
 		ruleset: ['Standard NatDex', 'Terastal Clause', '!Evasion Clause', 'Evasion Moves Clause', 'Data Preview', 'Z-Move Clause'],
 		banlist: ['All Pokemon'],
-		unbanlist: ['Light of Ruin', 'PM'],
-		/* onValidateTeam(team, format) {
-			for (const set of team) {
-				if (set.species == 'Cirno-Tanned' && set.ability !== 'Drought') {
-					 return ["Cirno-Tanned can only have Drought as its ability."];
-				}
-				if ((set.species !== 'Cirno-Tanned' && set.species !== 'Cirno') &&
-					set.ability === 'Drought') {
-					 return ["Only Cirno-Tanned can have Drought as its ability."];
-				}
-			}
-		}, */
+		unbanlist: ['Petmod'],
 		onBegin() {
 			this.add(`raw|<div class="broadcast-green"><strong>Welcome to Touhoumons!</strong><br>You can find our thread and metagame resources <a href="https://www.smogon.com/forums/threads/3773598/" target="_blank">here</a>.<br>Be sure to swing by the <a href="https://play.pokemonshowdown.com/petmods" target="_blank">Pet Mods room</a> to discuss the metagame and participate in roomtours!</div>`);
 			this.add(`raw|<b>Make sure to check out the <a href="https://docs.google.com/spreadsheets/d/1YJXE8wUNJijWSfNKIUqgObN5uEVgTliewTluGe0w4Y4/" target="_blank">spreadsheet</a> for all moves and mons!</b>`);
@@ -4056,7 +4045,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	},
 	{
 		name: "[Gen 9] Touhoumons Doubles",
-		desc: `tou hou but doubles`,
+		desc: `Play with Pokemon inspired by the Touhou series!`,
 		threads: [
 			`&bullet; <a href="https://www.smogon.com/forums/threads/3773598/">Smogon Thread</a>`,
 			`&bullet; <a href="https://docs.google.com/spreadsheets/d/1YJXE8wUNJijWSfNKIUqgObN5uEVgTliewTluGe0w4Y4/">Info Sheet</a>`,

@@ -630,4 +630,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			return null;
 		},
 	},
+	lightofruin: {
+		isNonstandard: null,
+	},
 };
