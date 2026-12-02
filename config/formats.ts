@@ -307,8 +307,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		ruleset: ['Obtainable', 'Species Clause', 'Cancel Mod', 'Sleep Clause Mod', 'Illusion Level Mod', 'Level Clause Mod'],
 	},
 	{
-		name: "[Gen 9 Champions] VGC 2026 Reg M-C",
-		// TODO: Change to old mod
+		name: "[Gen 9 Champions] VGC 2026 Reg M-D",
 		mod: 'champions',
 		gameType: 'doubles',
 		bestOfDefault: true,
@@ -321,7 +320,8 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		ruleset: ['Flat Rules', 'VGC Timer', 'Force Open Team Sheets', 'Best of = 3'],
 	},
 	{
-		name: "[Gen 9 Champions] VGC 2026 Reg M-D",
+		name: "[Gen 9 Champions] VGC 2026 Reg M-C",
+		// TODO: Change to old mod
 		mod: 'champions',
 		gameType: 'doubles',
 		bestOfDefault: true,
