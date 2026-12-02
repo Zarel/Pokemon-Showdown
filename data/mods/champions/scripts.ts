@@ -41,6 +41,7 @@ export const Scripts: ModdedBattleScriptsData = {
 	calculatePP(move, ppUps) {
 		return move.noPPBoosts ? move.pp : (move.pp / 5 + 1) * 4;
 	},
+	// Redirect moves that target a commanding Pokemon
 	getTarget(pokemon: Pokemon, move: string | Move, targetLoc: number, originalTarget?: Pokemon) {
 		move = this.dex.moves.get(move);
 
@@ -94,6 +95,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		}
 		return this.getRandomTarget(pokemon, move);
 	},
+	// Redirect moves that target a commanding Pokemon
 	getRandomTarget(pokemon: Pokemon, move: string | Move) {
 		// A move was used without a chosen target
 
