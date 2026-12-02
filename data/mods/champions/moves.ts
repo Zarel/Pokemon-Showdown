@@ -628,8 +628,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	},
 	meteorassault: {
 		inherit: true,
-		basePower: 170,
 		isNonstandard: null,
+		basePower: 170,
 	},
 	metronome: {
 		inherit: true,
