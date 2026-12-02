@@ -325,13 +325,12 @@ export class ReadStream {
 	}
 
 	async indexOf(symbol: string, encoding: BufferEncoding = this.encoding) {
-		let idx = this.buf.indexOf(symbol, this.bufStart, encoding);
-		while (!this.atEOF && (idx >= this.bufEnd || idx < 0)) {
+		let idx = this.buf.subarray(this.bufStart, this.bufEnd).indexOf(symbol, 0, encoding);
+		while (!this.atEOF && idx < 0) {
 			await this.loadIntoBuffer(true);
-			idx = this.buf.indexOf(symbol, this.bufStart, encoding);
+			idx = this.buf.subarray(this.bufStart, this.bufEnd).indexOf(symbol, 0, encoding);
 		}
-		if (idx >= this.bufEnd) return -1;
-		return idx - this.bufStart;
+		return idx;
 	}
 
 	async readAll(encoding: BufferEncoding = this.encoding) {
