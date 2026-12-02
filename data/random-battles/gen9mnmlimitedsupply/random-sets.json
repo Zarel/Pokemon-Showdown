@@ -35,6 +35,7 @@
 			{
 				"movepool": ["Magma Storm", "Dragon Pulse", "Earth Power", "Will-O-Wisp"],
 				"abilities": ["Flash Fire"],
+        "teraTypes": ["Fire"],
 				"items": ["Garchompite Z"]
 			}
 		]
