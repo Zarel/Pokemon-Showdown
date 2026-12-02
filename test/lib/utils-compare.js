@@ -12,14 +12,14 @@ describe('Utils.compare arrays', () => {
 		[[[1]], [[1], [2]]],
 	]) {
 		it(`should order ${JSON.stringify(shorter)} before its extension`, () => {
-			assert.ok(Utils.compare(shorter, longer) < 0);
-			assert.ok(Utils.compare(longer, shorter) > 0);
+			assert(Utils.compare(shorter, longer) < 0);
+			assert(Utils.compare(longer, shorter) > 0);
 		});
 	}
 
 	it('should use differing elements before comparing lengths', () => {
-		assert.ok(Utils.compare([1, 9], [2]) < 0);
-		assert.ok(Utils.compare([2], [1, 9]) > 0);
+		assert(Utils.compare([1, 9], [2]) < 0);
+		assert(Utils.compare([2], [1, 9]) > 0);
 		assert.equal(Utils.compare([1, ['a', true]], [1, ['a', true]]), 0);
 	});
 
