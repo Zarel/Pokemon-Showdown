@@ -3377,7 +3377,6 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			playrough: ["9M"],
 			powergem: ["9M"],
 			powerswap: ["9M"],
-			playrough: ["9M"],
 			protect: ["9M"],
 			psychic: ["9M"],
 			psychicfangs: ["9M"],
