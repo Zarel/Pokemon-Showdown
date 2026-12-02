@@ -12,6 +12,11 @@
                 "movepool": ["earthquake", "hiddenpowerghost", "sleeppowder", "sludgebomb", "swordsdance", "synthesis"],
                 "abilities": ["Overgrow"],
                 "preferredTypes": ["Ground"]
+            },
+            {
+                "role": "Bulky Attacker",
+                "movepool": ["earthquake", "hiddenpowergrass", "sleeppowder", "sludgebomb", "synthesis"],
+                "abilities": ["Overgrow"]
             }
         ]
     },
@@ -179,7 +184,7 @@
         ]
     },
     "sandslash": {
-        "level": 85,
+        "level": 86,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -1013,11 +1018,6 @@
                 "role": "Fast Attacker",
                 "movepool": ["doubleedge", "earthquake", "hiddenpowerflying", "rockslide"],
                 "abilities": ["Rock Head"]
-            },
-            {
-                "role": "Berry Sweeper",
-                "movepool": ["earthquake", "hiddenpowerflying", "rockslide", "substitute"],
-                "abilities": ["Pressure"]
             }
         ]
     },
@@ -1374,7 +1374,7 @@
         ]
     },
     "jumpluff": {
-        "level": 89,
+        "level": 90,
         "sets": [
             {
                 "role": "Generalist",
@@ -1643,7 +1643,7 @@
         ]
     },
     "qwilfish": {
-        "level": 82,
+        "level": 81,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -1673,7 +1673,7 @@
         ]
     },
     "heracross": {
-        "level": 77,
+        "level": 76,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -1987,6 +1987,11 @@
                 "role": "Bulky Attacker",
                 "movepool": ["calmmind", "icebeam", "rest", "substitute", "surf"],
                 "abilities": ["Pressure"]
+            },
+            {
+                "role": "Bulky Setup",
+                "movepool": ["calmmind", "protect", "substitute", "surf"],
+                "abilities": ["Pressure"]
             }
         ]
     },
@@ -2276,7 +2281,7 @@
         ]
     },
     "ninjask": {
-        "level": 84,
+        "level": 85,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -2297,6 +2302,11 @@
             {
                 "role": "Wallbreaker",
                 "movepool": ["batonpass", "hiddenpowerfighting", "shadowball", "silverwind"],
+                "abilities": ["Wonder Guard"]
+            },
+            {
+                "role": "Wallbreaker",
+                "movepool": ["hiddenpowerfighting", "return", "shadowball", "silverwind"],
                 "abilities": ["Wonder Guard"]
             }
         ]
@@ -3122,7 +3132,7 @@
         ]
     },
     "deoxysattack": {
-        "level": 70,
+        "level": 69,
         "sets": [
             {
                 "role": "Fast Attacker",

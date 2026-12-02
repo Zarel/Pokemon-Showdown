@@ -25,7 +25,7 @@
         ]
     },
     "charizard": {
-        "level": 50,
+        "level": 49,
         "sets": [
             {
                 "role": "Offensive Protect",
@@ -170,7 +170,7 @@
         ]
     },
     "raichumegax": {
-        "level": 49,
+        "level": 50,
         "sets": [
             {
                 "role": "Doubles Support",
@@ -180,7 +180,7 @@
         ]
     },
     "raichumegay": {
-        "level": 47,
+        "level": 46,
         "sets": [
             {
                 "role": "Offensive Protect",
@@ -205,7 +205,7 @@
         ]
     },
     "clefable": {
-        "level": 53,
+        "level": 54,
         "sets": [
             {
                 "role": "Offensive Protect",
@@ -418,7 +418,7 @@
         ]
     },
     "slowbrogalar": {
-        "level": 52,
+        "level": 53,
         "sets": [
             {
                 "role": "Doubles Wallbreaker",
@@ -589,7 +589,7 @@
         ]
     },
     "taurospaldeaaqua": {
-        "level": 49,
+        "level": 50,
         "sets": [
             {
                 "role": "Offensive Protect",
@@ -962,7 +962,7 @@
         ]
     },
     "steelix": {
-        "level": 53,
+        "level": 54,
         "sets": [
             {
                 "role": "Doubles Bulky Setup",
@@ -1042,7 +1042,7 @@
         ]
     },
     "skarmory": {
-        "level": 52,
+        "level": 53,
         "sets": [
             {
                 "role": "Doubles Bulky Setup",
@@ -1173,7 +1173,7 @@
         ]
     },
     "swampert": {
-        "level": 51,
+        "level": 52,
         "sets": [
             {
                 "role": "Doubles Support",
@@ -1273,7 +1273,7 @@
         ]
     },
     "aggron": {
-        "level": 55,
+        "level": 56,
         "sets": [
             {
                 "role": "Doubles Bulky Attacker",
@@ -1506,7 +1506,7 @@
         ]
     },
     "absol": {
-        "level": 54,
+        "level": 55,
         "sets": [
             {
                 "role": "Doubles Wallbreaker",
@@ -1537,7 +1537,7 @@
         ]
     },
     "glalie": {
-        "level": 57,
+        "level": 58,
         "sets": [
             {
                 "role": "Doubles Support",
@@ -1587,7 +1587,7 @@
         ]
     },
     "metagross": {
-        "level": 49,
+        "level": 50,
         "sets": [
             {
                 "role": "Doubles Bulky Attacker",
@@ -1940,7 +1940,7 @@
         ]
     },
     "gallade": {
-        "level": 50,
+        "level": 49,
         "sets": [
             {
                 "role": "Choice Item user",
@@ -2211,7 +2211,7 @@
         ]
     },
     "excadrillmega": {
-        "level": 48,
+        "level": 49,
         "sets": [
             {
                 "role": "Offensive Protect",
@@ -2221,7 +2221,7 @@
         ]
     },
     "audino": {
-        "level": 60,
+        "level": 61,
         "sets": [
             {
                 "role": "Doubles Support",
@@ -2342,7 +2342,7 @@
         ]
     },
     "cofagrigus": {
-        "level": 53,
+        "level": 52,
         "sets": [
             {
                 "role": "Doubles Bulky Setup",
@@ -2404,7 +2404,7 @@
         ]
     },
     "vanilluxe": {
-        "level": 48,
+        "level": 47,
         "sets": [
             {
                 "role": "Offensive Protect",
@@ -2429,7 +2429,7 @@
         ]
     },
     "eelektross": {
-        "level": 54,
+        "level": 53,
         "sets": [
             {
                 "role": "Doubles Support",
@@ -2450,7 +2450,7 @@
         ]
     },
     "chandelure": {
-        "level": 50,
+        "level": 49,
         "sets": [
             {
                 "role": "Choice Item user",
@@ -2550,7 +2550,7 @@
         ]
     },
     "volcarona": {
-        "level": 48,
+        "level": 47,
         "sets": [
             {
                 "role": "Doubles Setup Sweeper",
@@ -2595,7 +2595,7 @@
         ]
     },
     "delphox": {
-        "level": 50,
+        "level": 49,
         "sets": [
             {
                 "role": "Doubles Setup Sweeper",
@@ -2741,7 +2741,7 @@
         ]
     },
     "gogoat": {
-        "level": 56,
+        "level": 57,
         "sets": [
             {
                 "role": "Doubles Bulky Setup",
@@ -2897,7 +2897,7 @@
         ]
     },
     "barbaraclemega": {
-        "level": 49,
+        "level": 50,
         "sets": [
             {
                 "role": "Doubles Setup Sweeper",
@@ -2932,7 +2932,7 @@
         ]
     },
     "clawitzer": {
-        "level": 53,
+        "level": 52,
         "sets": [
             {
                 "role": "Choice Item user",
@@ -3094,7 +3094,7 @@
         ]
     },
     "gourgeist": {
-        "level": 55,
+        "level": 56,
         "sets": [
             {
                 "role": "Offensive Protect",
@@ -3124,7 +3124,7 @@
         ]
     },
     "gourgeistsuper": {
-        "level": 55,
+        "level": 56,
         "sets": [
             {
                 "role": "Offensive Protect",
@@ -3154,7 +3154,7 @@
         ]
     },
     "noivern": {
-        "level": 53,
+        "level": 52,
         "sets": [
             {
                 "role": "Doubles Wallbreaker",
@@ -3164,7 +3164,7 @@
         ]
     },
     "decidueye": {
-        "level": 55,
+        "level": 54,
         "sets": [
             {
                 "role": "Offensive Protect",
@@ -3249,7 +3249,7 @@
         ]
     },
     "lycanroc": {
-        "level": 54,
+        "level": 53,
         "sets": [
             {
                 "role": "Offensive Protect",
@@ -3505,7 +3505,7 @@
         ]
     },
     "thievul": {
-        "level": 57,
+        "level": 58,
         "sets": [
             {
                 "role": "Doubles Support",
@@ -3555,7 +3555,7 @@
         ]
     },
     "toxtricity": {
-        "level": 51,
+        "level": 50,
         "sets": [
             {
                 "role": "Choice Item user",
@@ -3575,7 +3575,7 @@
         ]
     },
     "grapploct": {
-        "level": 53,
+        "level": 52,
         "sets": [
             {
                 "role": "Offensive Protect",
@@ -3636,7 +3636,7 @@
         ]
     },
     "mrrime": {
-        "level": 56,
+        "level": 55,
         "sets": [
             {
                 "role": "Doubles Support",
@@ -3711,7 +3711,7 @@
         ]
     },
     "indeedee": {
-        "level": 49,
+        "level": 48,
         "sets": [
             {
                 "role": "Offensive Protect",
@@ -3861,7 +3861,7 @@
         ]
     },
     "skeledirge": {
-        "level": 49,
+        "level": 50,
         "sets": [
             {
                 "role": "Doubles Bulky Setup",
@@ -3896,7 +3896,7 @@
         ]
     },
     "maushold": {
-        "level": 50,
+        "level": 49,
         "sets": [
             {
                 "role": "Doubles Setup Sweeper",
@@ -3946,7 +3946,7 @@
         ]
     },
     "armarouge": {
-        "level": 50,
+        "level": 49,
         "sets": [
             {
                 "role": "Choice Item user",
@@ -3966,7 +3966,7 @@
         ]
     },
     "ceruledge": {
-        "level": 48,
+        "level": 49,
         "sets": [
             {
                 "role": "Doubles Setup Sweeper",
@@ -3976,7 +3976,7 @@
         ]
     },
     "bellibolt": {
-        "level": 50,
+        "level": 49,
         "sets": [
             {
                 "role": "Doubles Bulky Setup",

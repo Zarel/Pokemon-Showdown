@@ -140,7 +140,7 @@
         ]
     },
     "raticate": {
-        "level": 88,
+        "level": 89,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -235,7 +235,7 @@
         ]
     },
     "clefable": {
-        "level": 80,
+        "level": 81,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -373,7 +373,7 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["closecombat", "extremespeed", "flareblitz", "morningsun", "roar", "toxic", "wildcharge", "willowisp"],
+                "movepool": ["closecombat", "extremespeed", "flareblitz", "morningsun", "roar", "toxic", "willowisp"],
                 "abilities": ["Intimidate"]
             },
             {
@@ -1114,7 +1114,7 @@
         ]
     },
     "meganium": {
-        "level": 92,
+        "level": 93,
         "sets": [
             {
                 "role": "Staller",
@@ -1450,12 +1450,6 @@
         "level": 83,
         "sets": [
             {
-                "role": "Wallbreaker",
-                "movepool": ["earthquake", "ironhead", "roar", "rockslide", "stealthrock", "toxic"],
-                "abilities": ["Sheer Force"],
-                "preferredTypes": ["Steel"]
-            },
-            {
                 "role": "Staller",
                 "movepool": ["earthquake", "heavyslam", "protect", "toxic"],
                 "abilities": ["Sturdy"]
@@ -1716,7 +1710,7 @@
         ]
     },
     "stantler": {
-        "level": 90,
+        "level": 89,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -2244,7 +2238,7 @@
         ]
     },
     "mawilemega": {
-        "level": 76,
+        "level": 77,
         "sets": [
             {
                 "role": "Wallbreaker",
@@ -3020,7 +3014,7 @@
         ]
     },
     "groudon": {
-        "level": 73,
+        "level": 72,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -3273,7 +3267,7 @@
         ]
     },
     "bastiodon": {
-        "level": 92,
+        "level": 91,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -3910,7 +3904,7 @@
         ]
     },
     "dusknoir": {
-        "level": 89,
+        "level": 88,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -4012,7 +4006,7 @@
         ]
     },
     "mesprit": {
-        "level": 84,
+        "level": 82,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -4456,7 +4450,7 @@
         "sets": [
             {
                 "role": "Fast Attacker",
-                "movepool": ["dragonpulse", "glare", "hiddenpowerfire", "leafstorm", "leechseed", "substitute"],
+                "movepool": ["glare", "hiddenpowerfire", "hiddenpowerice", "leafstorm", "leechseed", "substitute", "synthesis"],
                 "abilities": ["Contrary"]
             }
         ]
@@ -4512,7 +4506,7 @@
         ]
     },
     "stoutland": {
-        "level": 85,
+        "level": 84,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -5774,7 +5768,7 @@
         ]
     },
     "aegislash": {
-        "level": 77,
+        "level": 76,
         "sets": [
             {
                 "role": "Staller",
@@ -5829,7 +5823,7 @@
         "sets": [
             {
                 "role": "Setup Sweeper",
-                "movepool": ["earthquake", "lowkick", "razorshell", "shellsmash", "stoneedge"],
+                "movepool": ["earthquake", "lowkick", "poisonjab", "razorshell", "shellsmash", "stoneedge"],
                 "abilities": ["Tough Claws"]
             }
         ]

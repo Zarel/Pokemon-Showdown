@@ -50,7 +50,7 @@
         ]
     },
     "butterfree": {
-        "level": 92,
+        "level": 93,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -100,7 +100,7 @@
         ]
     },
     "fearow": {
-        "level": 83,
+        "level": 84,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -317,9 +317,8 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["extremespeed", "flareblitz", "hiddenpowergrass", "morningsun", "thunderfang", "toxic", "willowisp"],
-                "abilities": ["Intimidate"],
-                "preferredTypes": ["Normal"]
+                "movepool": ["extremespeed", "flareblitz", "morningsun", "toxic", "willowisp"],
+                "abilities": ["Intimidate"]
             },
             {
                 "role": "Fast Attacker",
@@ -387,7 +386,7 @@
         ]
     },
     "tentacruel": {
-        "level": 80,
+        "level": 79,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -423,7 +422,7 @@
         ]
     },
     "slowbro": {
-        "level": 85,
+        "level": 86,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -496,7 +495,7 @@
         ]
     },
     "cloyster": {
-        "level": 86,
+        "level": 85,
         "sets": [
             {
                 "role": "Staller",
@@ -522,7 +521,7 @@
         ]
     },
     "hypno": {
-        "level": 92,
+        "level": 91,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -601,7 +600,7 @@
         ]
     },
     "hitmonchan": {
-        "level": 85,
+        "level": 84,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -986,7 +985,7 @@
         "sets": [
             {
                 "role": "Wallbreaker",
-                "movepool": ["aquatail", "doubleedge", "firepunch", "shadowclaw", "trick", "uturn"],
+                "movepool": ["brickbreak", "doubleedge", "shadowclaw", "uturn"],
                 "abilities": ["Keen Eye"]
             }
         ]
@@ -1042,7 +1041,7 @@
         ]
     },
     "xatu": {
-        "level": 87,
+        "level": 88,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -1165,7 +1164,7 @@
         ]
     },
     "espeon": {
-        "level": 81,
+        "level": 80,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -1484,7 +1483,7 @@
         ]
     },
     "smeargle": {
-        "level": 86,
+        "level": 87,
         "sets": [
             {
                 "role": "Fast Support",
@@ -1566,7 +1565,7 @@
         ]
     },
     "suicune": {
-        "level": 79,
+        "level": 78,
         "sets": [
             {
                 "role": "Bulky Attacker",
@@ -1576,6 +1575,11 @@
             {
                 "role": "Bulky Setup",
                 "movepool": ["calmmind", "hydropump", "icebeam", "rest", "substitute", "surf"],
+                "abilities": ["Pressure"]
+            },
+            {
+                "role": "Bulky Attacker",
+                "movepool": ["calmmind", "protect", "substitute", "surf"],
                 "abilities": ["Pressure"]
             }
         ]
@@ -1782,7 +1786,7 @@
         ]
     },
     "gardevoir": {
-        "level": 86,
+        "level": 85,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -1869,7 +1873,7 @@
         ]
     },
     "shedinja": {
-        "level": 96,
+        "level": 95,
         "sets": [
             {
                 "role": "Setup Sweeper",
@@ -2089,7 +2093,7 @@
         ]
     },
     "torkoal": {
-        "level": 88,
+        "level": 89,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -2268,7 +2272,7 @@
         ]
     },
     "armaldo": {
-        "level": 84,
+        "level": 85,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -2310,7 +2314,7 @@
         ]
     },
     "kecleon": {
-        "level": 95,
+        "level": 96,
         "sets": [
             {
                 "role": "Bulky Support",
@@ -2945,7 +2949,7 @@
         ]
     },
     "lopunny": {
-        "level": 88,
+        "level": 87,
         "sets": [
             {
                 "role": "Fast Support",
@@ -2964,7 +2968,7 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["destinybond", "hiddenpowerfighting", "painsplit", "shadowball", "substitute", "taunt", "willowisp"],
+                "movepool": ["destinybond", "hiddenpowerfighting", "shadowball", "substitute", "taunt", "willowisp"],
                 "abilities": ["Levitate"]
             },
             {
@@ -3230,7 +3234,7 @@
         ]
     },
     "magmortar": {
-        "level": 81,
+        "level": 82,
         "sets": [
             {
                 "role": "Fast Attacker",
@@ -3347,7 +3351,7 @@
         ]
     },
     "probopass": {
-        "level": 89,
+        "level": 90,
         "sets": [
             {
                 "role": "Bulky Attacker",

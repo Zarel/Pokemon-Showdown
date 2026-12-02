@@ -674,6 +674,7 @@ export class RandomGen3Teams extends RandomGen4Teams {
 		const typeCount: { [k: string]: number } = {};
 		const typeWeaknesses: { [k: string]: number } = {};
 		const typeDoubleWeaknesses: { [k: string]: number } = {};
+		const typeResistances: { [k: string]: number } = {};
 		const teamDetails: RandomTeamsTypes.TeamDetails = {};
 		let numMaxLevelPokemon = 0;
 
@@ -711,11 +712,13 @@ export class RandomGen3Teams extends RandomGen4Teams {
 				if (skip) continue;
 
 				// Limit three weak to any type, and one double weak to any type
+				// Gen 2: limit two weak to any type, or three if the team already resists or is immune to it
 				for (const typeName of this.dex.types.names()) {
 					// it's weak to the type
 					if (this.dex.getEffectiveness(typeName, species) > 0) {
 						if (!typeWeaknesses[typeName]) typeWeaknesses[typeName] = 0;
-						if (typeWeaknesses[typeName] >= limit(3)) {
+						const weakLimit = (this.gen === 2 && !typeResistances[typeName]) ? limit(2) : limit(3);
+						if (typeWeaknesses[typeName] >= weakLimit) {
 							skip = true;
 							break;
 						}
@@ -780,6 +783,10 @@ export class RandomGen3Teams extends RandomGen4Teams {
 				}
 				if (this.dex.getEffectiveness(typeName, species) > 1) {
 					typeDoubleWeaknesses[typeName]++;
+				}
+				// it resists or is immune to the type
+				if (this.dex.getEffectiveness(typeName, species) < 0 || !this.dex.getImmunity(typeName, species)) {
+					typeResistances[typeName] = (typeResistances[typeName] || 0) + 1;
 				}
 			}
 

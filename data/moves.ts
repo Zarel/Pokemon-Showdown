@@ -12973,7 +12973,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
 		onTryImmunity(target) {
-			return this.dex.getImmunity('trapped', target);
+			return target.runTrappingImmunity();
 		},
 		volatileStatus: 'octolock',
 		condition: {

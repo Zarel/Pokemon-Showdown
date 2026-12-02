@@ -1042,7 +1042,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 	starmiemega: {
 		tier: "Uber",
 		doublesTier: "DOU",
-		natDexTier: "OU",
+		natDexTier: "Uber",
 	},
 	mimejr: {
 		isNonstandard: "Past",
@@ -3100,7 +3100,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 	lucariomegaz: {
 		tier: "Uber",
 		doublesTier: "DOU",
-		natDexTier: "OU",
+		natDexTier: "Uber",
 	},
 	hippopotas: {
 		isNonstandard: "Past",

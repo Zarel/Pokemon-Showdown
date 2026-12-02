@@ -42,7 +42,9 @@ export class RandomGen2Teams extends RandomGen3Teams {
 			Normal: (movePool, moves, abilities, types, counter) => !counter.get('Normal'),
 			Poison: (movePool, moves, abilities, types, counter) => !counter.get('Poison'),
 			Psychic: (movePool, moves, abilities, types, counter, species) => !counter.get('Psychic') && species.id !== 'starmie',
-			Rock: (movePool, moves, abilities, types, counter, species) => !counter.get('Rock') && species.id !== 'magcargo',
+			Rock: (movePool, moves, abilities, types, counter, species) => (
+				!counter.get('Rock') && !['aerodactyl', 'magcargo'].includes(species.id)
+			),
 			Water: (movePool, moves, abilities, types, counter) => !counter.get('Water'),
 		};
 	}
@@ -133,8 +135,6 @@ export class RandomGen2Teams extends RandomGen3Teams {
 		];
 
 		for (const pair of incompatiblePairs) this.incompatibleMoves(moves, movePool, pair[0], pair[1]);
-
-		if (!role.includes('Bulky')) this.incompatibleMoves(moves, movePool, ['rest', 'sleeptalk'], 'roar');
 	}
 
 	// Generate random moveset for a given species, role, preferred type.
