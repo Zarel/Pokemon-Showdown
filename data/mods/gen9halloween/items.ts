@@ -96,7 +96,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
 			return !(pokemon.baseSpecies.num === 493 || source?.baseSpecies.num === 493 ||
-				pokemon.baseSpecies.baseSpecies === 'Grimm' || source?.baseSpecies.baseSpecies === 'Grimm')
+				pokemon.baseSpecies.baseSpecies === 'Grimm' || source?.baseSpecies.baseSpecies === 'Grimm');
 		},
 	},
 	princeshat: {
@@ -118,7 +118,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		forcedForme: "Spritzee-Blossom",
 		itemUser: ["Spritzee", "Spritzee-Blossom"],
 		onTakeItem(item, pokemon, source) {
-			return !(pokemon.baseSpecies.baseSpecies === 'Spritzee' || source?.baseSpecies.baseSpecies === 'Spritzee')
+			return !(pokemon.baseSpecies.baseSpecies === 'Spritzee' || source?.baseSpecies.baseSpecies === 'Spritzee');
 		},
 	},
 	warpweed: {

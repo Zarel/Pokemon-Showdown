@@ -80,11 +80,11 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 						disabledSource: '',
 						used: false,
 					};
-					
+
 					const index = pokemon.baseMoveSlots.findIndex(s => this.toID(s.id) === 'rubbadubsub');
-					pokemon.baseMoveSlots[index] = pokemon.moveSlots[index]= {...newSlot};
+					pokemon.baseMoveSlots[index] = pokemon.moveSlots[index] = { ...newSlot };
 				}
 			}
-		}
+		},
 	},
 };

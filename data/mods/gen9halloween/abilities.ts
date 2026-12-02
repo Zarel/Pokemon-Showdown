@@ -34,7 +34,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			failskillswap: 1, cantsuppress: 1, breakable: 1, notransform: 1 },
 		onDamagePriority: 1,
 		onDamage(damage, target, source, effect) {
-			if (effect?.effectType === 'Move' && target.species.id == 'headlesshorsemanpumpkinhead') {
+			if (effect?.effectType === 'Move' && target.species.id === 'headlesshorsemanpumpkinhead') {
 				this.add('-activate', target, 'ability: Spooky Disguise');
 				this.effectState.busted = true;
 				return 0;

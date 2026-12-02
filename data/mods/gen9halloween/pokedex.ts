@@ -1019,7 +1019,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 			"Petmodder-George the duck", "Petmodder-raw wood", "Petmodder-TDLoriat", "Petmodder-mintchip", "Petmodder-SerperiorGirl",
 			"Petmodder-The Evil Mouse", "Petmodder-BubbyTubby", "Petmodder-gastrodoniscool93", "Petmodder-ImaginaryNeon", "Petmodder-himithey",
 			"Petmodder-herring", "Petmodder-HappiGoji", "Petmodder-No0bBattlErr", "Petmodder-Sards", "Petmodder-AresTheOmega", "Petmodder-Falchion",
-			"Petmodder-ShunBlight", "Petmodder-Tanny89k", "Petmodder-isAngy", "Petmodder-emikatana"
+			"Petmodder-ShunBlight", "Petmodder-Tanny89k", "Petmodder-isAngy", "Petmodder-emikatana",
 		],
 		formeOrder: [
 			"Petmodder", "Petmodder-StarPiranhaPlant", "Petmodder-AppletunFan", "Petmodder-anaconja", "Petmodder-eggdude", "Petmodder-Cyaneedle",
@@ -1032,7 +1032,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 			"Petmodder-raw wood", "Petmodder-TDLoriat", "Petmodder-mintchip", "Petmodder-SerperiorGirl", "Petmodder-The Evil Mouse", "Petmodder-BubbyTubby",
 			"Petmodder-gastrodoniscool93", "Petmodder-ImaginaryNeon", "Petmodder-himithey", "Petmodder-herring", "Petmodder-HappiGoji",
 			"Petmodder-No0bBattlErr", "Petmodder-Sards", "Petmodder-AresTheOmega", "Petmodder-Falchion", "Petmodder-ShunBlight", "Petmodder-Tanny89k",
-			"Petmodder-isAngy", "Petmodder-emikatana"
+			"Petmodder-isAngy", "Petmodder-emikatana",
 		],
 		gen: 9,
 	},

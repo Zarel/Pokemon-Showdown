@@ -34,7 +34,7 @@ export class RandomHallo extends RandomTeams {
 		const set = this.sampleIfArray(possibleSets);
 		const role = set.role;
 		const movePool: string[] = [];
-		if (petmodder) movePool.push('rubbadubsub')
+		if (petmodder) movePool.push('rubbadubsub');
 		for (const movename of set.movepool) {
 			if (petmodder && movename === 'Rubba Dub Sub') continue;
 			movePool.push(this.dex.moves.get(movename).id);
@@ -50,13 +50,15 @@ export class RandomHallo extends RandomTeams {
 		const abilities = petmodder ? [species.abilities[0]] : set.abilities!;
 
 		// Get moves
-		let moves = this.randomMoveset(types, abilities, teamDetails, species, isLead, movePool, species.types[0], role, isDoubles);
+		let moves = this.randomMoveset(types, abilities, teamDetails, species,
+			isLead, movePool, species.types[0], role, isDoubles);
 		// force Rubba Dub Sub on Petmodder
 		if (petmodder) moves = new Set(['rubbadubsub', ...moves].slice(1));
 		const counter = this.queryMoves(moves, species, species.types[0], abilities);
 
 		// Get ability
-		ability = this.getAbility(types, moves, abilities, counter, teamDetails, species, isLead, isDoubles, species.types[0], role);
+		ability = this.getAbility(types, moves, abilities, counter, teamDetails,
+			species, isLead, isDoubles, species.types[0], role);
 
 		// Get items
 		item = species.requiredItem || (set.items ? set.items[0] : 'Life Orb');
@@ -120,7 +122,7 @@ export class RandomHallo extends RandomTeams {
 		}
 
 		return {
-			name: petmodder ? species.name.slice('Petmodder-'.length) :species.baseSpecies,
+			name: petmodder ? species.name.slice('Petmodder-'.length) : species.baseSpecies,
 			species: forme,
 			speciesId: species.id,
 			gender: species.gender || (this.random(2) ? 'F' : 'M'),

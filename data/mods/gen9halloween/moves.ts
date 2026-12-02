@@ -735,19 +735,20 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				];
 			} else if (source.species.id === 'spirpapelcempasuchil') {
 				move.ignoreImmunity = { Ground: true };
-				move.onEffectiveness = function(typeMod, target, type, move) {
+				// oxlint-disable-next-line no-unused-expressions
+				move.onEffectiveness = function (typeMod, target, type) {
 					if (move.type !== 'Ground') return;
 					if (!target) return; // avoid crashing when called from a chat plugin
 					// ignore effectiveness if the target is Flying type and immune to Ground
 					if (!target.runImmunity('Ground')) {
 						if (target.hasType('Flying')) return 0;
 					}
-				},
+				};
 				move.secondaries = [{ chance: 100, volatileStatus: 'smackdown' }];
 			}
 		},
 		onPrepareHit(target, source) {
-			const type = 
+			const type =
 				source.hasType('Ghost') ? 'Water' :
 				source.hasType('Fire') ? 'Fire' :
 				'Grass';

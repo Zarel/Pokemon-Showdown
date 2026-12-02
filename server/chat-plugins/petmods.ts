@@ -89,7 +89,9 @@ export const commands: Chat.ChatCommands = {
 		}
 		const species = dex.species.get(searchResults[0].name);
 
-		if (species.id === 'petmodder') throw new Chat.ErrorMessage(`Showing all Petmodder sets would flood the chat, please search each forme individually.`);
+		if (species.id === 'petmodder') {
+			throw new Chat.ErrorMessage(`Showing all Petmodder sets would flood the chat, please search each forme individually.`);
+		}
 
 		const movesets = [];
 		const setsToCheck = [species];
