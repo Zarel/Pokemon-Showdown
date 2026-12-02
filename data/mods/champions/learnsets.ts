@@ -3374,7 +3374,6 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			magicroom: ["9M"],
 			morningsun: ["9M"],
 			mudslap: ["9M"],
-			playrough: ["9M"],
 			powergem: ["9M"],
 			powerswap: ["9M"],
 			playrough: ["9M"],
