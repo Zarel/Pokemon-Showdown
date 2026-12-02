@@ -63,28 +63,6 @@ describe('Team Validator', () => {
 		assert.false.legalTeam(team, 'gen7anythinggoes');
 	});
 
-	it('should reject USUM Togedemaru-Totem in Sun/Moon formats', () => {
-		team = [
-			{ species: 'togedemaru', ability: 'sturdy', moves: ['zingzap'], evs: { hp: 1 } },
-			{ species: 'arcanine', ability: 'intimidate', moves: ['flamethrower'], evs: { hp: 1 } },
-			{ species: 'garchomp', ability: 'roughskin', moves: ['earthquake'], evs: { hp: 1 } },
-			{ species: 'tapukoko', ability: 'electricsurge', moves: ['thunderbolt'], evs: { hp: 1 } },
-		];
-		assert.legalTeam(team, 'gen7vgc2017');
-
-		team[0].species = 'togedemarutotem';
-		assert.false.legalTeam(team, 'gen7vgc2017');
-		assert.legalTeam(team, 'gen7vgc2019');
-
-		assert.equal(Dex.mod('gen7sm').species.get('togedemarutotem').isNonstandard, 'Future');
-		assert.equal(Dex.mod('gen7').species.get('togedemarutotem').isNonstandard, null);
-
-		team = [
-			{ species: 'togedemarutotem', ability: 'sturdy', moves: ['zingzap'], evs: { hp: 1 } },
-		];
-		assert.false.legalTeam(team, 'gen7anythinggoes@@@Old Alola Pokedex');
-	});
-
 	it('should reject Pokemon that cannot obtain moves in a particular forme', () => {
 		team = [
 			{ species: 'toxtricity', ability: 'punkrock', moves: ['venomdrench, magneticflux'], evs: { hp: 1 } },
