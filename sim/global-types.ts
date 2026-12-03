@@ -321,6 +321,7 @@ interface ModdedBattlePokemon {
 		move: string, id: string, disabled?: string | boolean, disabledSource?: string,
 		target?: string, pp?: number, maxpp?: number,
 	}[];
+	getSmartTargets?: (this: Pokemon, target: Pokemon, move: ActiveMove) => Pokemon[];
 	getMoveTargets?: (this: Pokemon, move: ActiveMove, target: Pokemon) => {
 		targets: Pokemon[], pressureTargets: Pokemon[],
 	};
