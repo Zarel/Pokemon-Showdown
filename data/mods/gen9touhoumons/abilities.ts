@@ -570,14 +570,6 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		name: "Dragon Eater",
 		shortDesc: "Attacks deal 1.5x damage against Dragon-Types.",
 	},
-	bloodsucker: {
-		onAfterMoveSecondarySelf(pokemon, target, move) {
-			if (move.flags['contact'] && (!target || target.fainted || target.hp <= 0)) pokemon.heal(pokemon.baseMaxhp / 3);
-		},
-		flags: {},
-		name: "Bloodsucker",
-		shortDesc: "KO-ing an opponent with a contact move heals 33%.",
-	},
 	void: {
 		onSwitchIn(pokemon) {
 			for (const foe of pokemon.foes()) {
@@ -685,5 +677,18 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		flags: {},
 		name: "Truth Overload",
 		shortDesc: "An attacker making contact has a 30% chance to become confused.",
+	},
+	libero: {
+		inherit: true,
+		onPrepareHit(source, target, move) {
+			if (this.effectState.libero && !source.hasItem('maskofhope')) return;
+			if (move.hasBounced || move.flags['futuremove'] || move.sourceEffect === 'snatch' || move.callsMove) return;
+			const type = move.type;
+			if (type && type !== '???' && source.getTypes().join() !== type) {
+				if (!source.setType(type)) return;
+				this.effectState.libero = true;
+				this.add('-start', source, 'typechange', type, '[from] ability: Libero');
+			}
+		},
 	},
 };

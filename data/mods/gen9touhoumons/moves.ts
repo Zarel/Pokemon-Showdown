@@ -19,7 +19,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	},
 	silverdagger: {
 		accuracy: 100,
-		basePower: 65,
+		basePower: 75,
 		basePowerCallback(pokemon, target, move) {
 			if (target.newlySwitched || this.queue.willMove(target)) {
 				this.debug('Silvr Dagger damage boost');
@@ -624,5 +624,21 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	lightofruin: {
 		inherit: true,
 		isNonstandard: null,
+	},
+	drinkup: {
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: "Drink Up",
+		pp: 20,
+		priority: 0,
+		flags: { snatch: 1, metronome: 1 },
+		boosts: {
+			atk: 1,
+			spd: 1,
+		},
+		target: "self",
+		type: "Fighting",
+		zMove: { boost: { atk: 1 } },
 	},
 };
