@@ -134,11 +134,10 @@ describe('Trace', () => {
 				{ species: "Suicune", ability: 'pressure', moves: ['sleeptalk'] },
 				{ species: "Raikou", ability: 'pressure', moves: ['sleeptalk'] },
 			]]);
-			const debugLog = battle.getDebugLog();
-			const raltsTrace = debugLog.indexOf('|-ability|p1a: Ralts|Pressure');
-			const arcanineTrace = debugLog.indexOf('|-ability|p1b: Arcanine|Intimidate');
-			assert(arcanineTrace > 0);
-			assert(arcanineTrace < raltsTrace, `Expected Arcanine's Intimidate to activate before Ralts's copied Pressure.`);
+			assert.logOrder(battle, [
+				'|-ability|p1b: Arcanine|Intimidate',
+				'|-ability|p1a: Ralts|Pressure',
+			]);
 		});
 	});
 

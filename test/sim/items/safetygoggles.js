@@ -17,7 +17,7 @@ describe('Safety Goggles', () => {
 			{ species: 'amoonguss', moves: ['spore'] },
 		]]);
 		battle.makeChoices();
-		assert(battle.log.some(line => line.includes('|item: Safety Goggles|')));
+		assert.log(battle, '|item: Safety Goggles|');
 	});
 
 	it(`should be revealed if the move would have missed`, () => {
@@ -28,6 +28,6 @@ describe('Safety Goggles', () => {
 		]]);
 
 		battle.makeChoices();
-		assert(battle.log.some(line => line.includes('|item: Safety Goggles|')));
+		assert.log(battle, '|item: Safety Goggles|');
 	});
 });

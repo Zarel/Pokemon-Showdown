@@ -42,7 +42,7 @@ describe('Disable', () => {
 		]]);
 
 		battle.makeChoices();
-		assert(battle.log.indexOf('|-fail|p1a: Wynaut') > 0, `Disable should have failed vs Struggle`);
+		assert.log(battle, '|-fail|p1a: Wynaut', `Disable should have failed vs Struggle`);
 	});
 
 	describe(`[Gen 1] Disable`, () => {
@@ -55,7 +55,7 @@ describe('Disable', () => {
 			battle.makeChoices('auto', 'move tackle');
 			battle.makeChoices('auto', 'move splash');
 			battle.makeChoices('auto', 'move splash');
-			assert(battle.log.includes('|-fail|p1a: Mew'), `Disable should fail if a move is already disabled`);
+			assert.log(battle, '|-fail|p1a: Mew', `Disable should fail if a move is already disabled`);
 		});
 
 		it(`should work on the first turn so long as the opponent has move with PP`, () => {
@@ -76,7 +76,7 @@ describe('Disable', () => {
 			]]);
 			battle.p2.active[0].deductPP('hyperbeam', 8);
 			battle.makeChoices();
-			assert(battle.log.includes('|-fail|p2a: Muk'), 'Muk has no moves with positive PP');
+			assert.log(battle, '|-fail|p2a: Muk', 'Muk has no moves with positive PP');
 		});
 
 		it(`should not select moves with 0 PP`, () => {
@@ -134,7 +134,7 @@ describe('Disable', () => {
 			// Modding accuracy so Disable always hits
 			battle.onEvent('Accuracy', battle.format, true);
 			battle.makeChoices();
-			assert(battle.log.some(line => line.startsWith('|-boost|')));
+			assert.log(battle, '|-boost|');
 
 			battle = common.gen(1).createBattle([[
 				{ species: 'Drowzee', moves: ['disable'] },
@@ -146,7 +146,7 @@ describe('Disable', () => {
 				return move.id === 'rage';
 			});
 			battle.makeChoices();
-			assert(battle.log.some(line => line.startsWith('|-boost|')));
+			assert.log(battle, '|-boost|');
 		});
 	});
 });

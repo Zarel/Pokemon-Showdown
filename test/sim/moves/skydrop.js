@@ -267,7 +267,7 @@ describe('Sky Drop', () => {
 		battle.makeChoices();
 		battle.makeChoices('switch 2');
 		battle.makeChoices();
-		assert(battle.log.indexOf('|-end|p1a: Wynaut|Sky Drop|[interrupt]') < 0, `Sky Drop should only announce that it failed, not that any Pokemon was freed.`);
+		assert.false.log(battle, '|-end|p1a: Wynaut|Sky Drop|[interrupt]', `Sky Drop should only announce that it failed, not that any Pokemon was freed.`);
 	});
 });
 

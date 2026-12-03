@@ -92,6 +92,6 @@ describe('Clear Body', () => {
 		battle.makeChoices();
 		battle.makeChoices('move sleeptalk', 'move growl');
 		assert.statStage(battle.p1.active[0], 'atk', -6);
-		assert(battle.log.includes('|-unboost|p1a: Dragapult|atk|0'));
+		assert.log(battle, '|-unboost|p1a: Dragapult|atk|0');
 	});
 });

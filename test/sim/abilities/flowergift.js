@@ -63,7 +63,7 @@ describe('Flower Gift', () => {
 			{ species: 'Heatran', moves: ['blastburn'] },
 		]]);
 		battle.makeChoices('auto', 'move blastburn dynamax');
-		assert(battle.log.every(line => !line.startsWith('|-formechange')));
+		assert.false.log(battle, '|-formechange');
 	});
 
 	it(`should not trigger if dragged in by a Mold Breaker Pokemon`, () => {

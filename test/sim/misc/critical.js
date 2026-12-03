@@ -18,7 +18,7 @@ describe('Critical hits', () => {
 		]]);
 
 		battle.makeChoices('move confuseray', 'move softboiled');
-		assert(battle.log.some(line => line.includes('[from] confusion')));
-		assert(battle.log.every(line => !line.startsWith('|-crit')));
+		assert.log(battle, '[from] confusion');
+		assert.false.log(battle, '|-crit');
 	});
 });

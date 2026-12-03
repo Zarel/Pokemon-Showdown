@@ -218,7 +218,7 @@ describe('Champions abilities', () => {
 
 			battle.makeChoices();
 			assert.fainted(battle.p2.active[0]);
-			assert.false(battle.log.some(line => line.startsWith('|-hitcount|')));
+			assert.false.log(battle, '|-hitcount|');
 		});
 	});
 

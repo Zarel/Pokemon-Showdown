@@ -17,7 +17,7 @@ describe(`Teleport`, () => {
 			{ species: 'pichu', moves: ['swordsdance'] },
 		]]);
 		battle.makeChoices();
-		assert(battle.log.some(line => line.startsWith('|-fail')));
+		assert.log(battle, '|-fail');
 
 		battle = common.createBattle({ gameType: 'doubles' }, [[
 			{ species: 'wynaut', moves: ['teleport'] },
@@ -27,6 +27,6 @@ describe(`Teleport`, () => {
 			{ species: 'pichu', moves: ['swordsdance'] },
 		]]);
 		battle.makeChoices();
-		assert(battle.log.some(line => line.startsWith('|-fail')));
+		assert.log(battle, '|-fail');
 	});
 });

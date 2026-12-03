@@ -39,7 +39,7 @@ describe('Weather Ball', () => {
 			{ species: 'Cofagrigus', ability: 'shellarmor', moves: ['sleeptalk'] },
 		]]);
 		assert.hurts(battle.p2.active[0], () => battle.makeChoices('move weatherball dynamax', 'move sleeptalk'));
-		assert(battle.getDebugLog().includes('Max Hailstorm'));
+		assert.log(battle, 'Max Hailstorm');
 	});
 
 	describe('[Gen 3]', () => {

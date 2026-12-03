@@ -178,6 +178,16 @@ assert.hurtsBy = function (pokemon, damage, fn, message) {
 	});
 };
 
+assert.log = function (battle, entry, message) {
+	const log = battle.getDebugLog();
+	if (!log.includes(entry)) {
+		throw new AssertionError({
+			message: message || `Entry "${entry}" was not found.`,
+			stackStartFunction: assert.log,
+		});
+	}
+};
+
 assert.logOrder = function (battle, logs) {
 	const log = battle.getDebugLog();
 	let lastIndex = -1;

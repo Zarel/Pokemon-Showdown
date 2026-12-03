@@ -33,15 +33,12 @@ describe('Hazards', () => {
 		battle.makeChoices();
 		battle.makeChoices('move sleeptalk', 'move finalgambit');
 		battle.makeChoices('switch 2', 'switch 2');
-		const log = battle.getDebugLog();
-		const rocksKyogreIndex = log.indexOf('|-damage|p1a: Kyogre|299/341|[from] Stealth Rock');
-		const abilityKyogreIndex = log.indexOf('ability: Drizzle|[of] p1a: Kyogre');
-		const rocksLandorusIndex = log.indexOf('|-damage|p2a: Landorus|280/319|[from] Stealth Rock');
-		const abilityLandorusIndex = log.indexOf('|-ability|p2a: Landorus|Intimidate');
-
-		assert(rocksKyogreIndex < abilityKyogreIndex, 'Stealth Rock should damage Kyogre before Drizzle activates.');
-		assert(abilityKyogreIndex < rocksLandorusIndex, 'Kyogre should activate Drizzle before Landorus takes rocks damage.');
-		assert(rocksLandorusIndex < abilityLandorusIndex, 'Stealth Rock should damage Landorus before Intimidate activates.');
+		assert.logOrder(battle, [
+			'|-damage|p1a: Kyogre|299/341|[from] Stealth Rock',
+			'ability: Drizzle|[of] p1a: Kyogre',
+			'|-damage|p2a: Landorus|280/319|[from] Stealth Rock',
+			'|-ability|p2a: Landorus|Intimidate',
+		]);
 	});
 
 	it(`should set up hazards even if there is no target`, () => {
@@ -81,15 +78,12 @@ describe('Hazards', () => {
 		battle.makeChoices('move uturn', 'move stealthrock');
 		battle.makeChoices('switch 2');
 
-		const log = battle.getDebugLog();
-		const tSpikeIndex = log.indexOf('|-status|p1a: Whismur|tox');
-		const websIndex = log.indexOf('|-activate|p1a: Whismur|move: Sticky Web');
-		const spikesIndex = log.indexOf('|[from] Spikes');
-		const rocksIndex = log.indexOf('[from] Stealth Rock');
-
-		assert(tSpikeIndex < websIndex, 'Toxic Spikes should have poisoned before Sticky Web lowered speed.');
-		assert(websIndex < spikesIndex, 'Sticky Web should have lowered speed before Spikes damage.');
-		assert(spikesIndex < rocksIndex, 'Spikes should have damaged before Stealth Rock.');
+		assert.logOrder(battle, [
+			'|-status|p1a: Whismur|tox',
+			'|-activate|p1a: Whismur|move: Sticky Web',
+			'|[from] Spikes',
+			'[from] Stealth Rock',
+		]);
 	});
 
 	it(`should allow Berries to trigger between hazards`, () => {
