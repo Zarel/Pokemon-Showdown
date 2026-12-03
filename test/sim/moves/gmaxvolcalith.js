@@ -54,10 +54,10 @@ describe('G-Max Volcalith', () => {
 		battle.makeChoices('switch 3');
 		battle.makeChoices('move firepledge 1, move grasspledge 1', 'auto');
 
-		const log = battle.getDebugLog();
-		const pledgeDamageIndex = log.lastIndexOf('|[from] Fire Pledge');
-		const volcalithDamageIndex = log.lastIndexOf('|[from] G-Max Volcalith');
-		assert(volcalithDamageIndex < pledgeDamageIndex, 'G-Max Volcalith should damage before Sea of Fire, because Volcalith was set up first.');
+		const log = battle.getDebugLog().split('\n');
+		const volcalithDamage = log.findLast(line => line.endsWith('|[from] G-Max Volcalith'));
+		const pledgeDamage = log.findLast(line => line.endsWith('|[from] Fire Pledge'));
+		assert.logOrder(battle, [volcalithDamage, pledgeDamage]);
 	});
 
 	it(`should damage Pokemon in order of Speed`, () => {
@@ -70,16 +70,19 @@ describe('G-Max Volcalith', () => {
 		]]);
 
 		battle.makeChoices('move rockthrow 1 dynamax, move sleeptalk', 'move rockthrow 1 dynamax, move sleeptalk');
+		assert.logOrder(battle, [
+			'|-damage|p2b: Mewtwo',
+			'|-damage|p1b: Wynaut',
+		]);
+
 		battle.makeChoices('auto', 'move sleeptalk, move trickroom');
-
-		const log = battle.getDebugLog();
-		const mewtwoDamagedIndex = log.indexOf('|-damage|p1b: Wynaut');
-		const wynautDamagedIndex = log.indexOf('|-damage|p2b: Mewtwo');
-		assert(wynautDamagedIndex < mewtwoDamagedIndex, 'Mewtwo should be damaged before Wynaut in normal circumstances.');
-
-		const mewtwoDamagedTRIndex = log.lastIndexOf('|-damage|p1b: Wynaut');
-		const wynautDamagedTRIndex = log.lastIndexOf('|-damage|p2b: Mewtwo');
-		assert(mewtwoDamagedTRIndex < wynautDamagedTRIndex, 'Wynaut should be damaged before Mewtwo in Trick Room.');
+		const wynaut = battle.p1.active[1];
+		const mewtwo = battle.p2.active[1];
+		assert.logOrder(battle, [
+			'|turn|2',
+			`|-damage|p1b: Wynaut|${wynaut.getHealth().secret}|[from] G-Max Volcalith`,
+			`|-damage|p2b: Mewtwo|${mewtwo.getHealth().secret}|[from] G-Max Volcalith`,
+		]);
 	});
 
 	it(`should deal damage before Black Sludge recovery/damage`, () => {

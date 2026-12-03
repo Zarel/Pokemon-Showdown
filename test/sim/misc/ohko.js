@@ -71,7 +71,7 @@ describe("OHKO moves", () => {
 			]]);
 			battle.makeChoices();
 			assert.fainted(battle.p2.active[0]);
-			assert(battle.log.some(line => line.includes('-supereffective')));
+			assert.log(battle, '-supereffective');
 		});
 	});
 
@@ -97,7 +97,7 @@ describe("OHKO moves", () => {
 			]]);
 			battle.makeChoices();
 			assert.fainted(battle.p2.active[0]);
-			assert(battle.log.some(line => line.includes('-supereffective')));
+			assert.log(battle, '-supereffective');
 		});
 
 		it(`should fail if the target has a higher speed`, () => {

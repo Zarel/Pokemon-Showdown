@@ -218,7 +218,7 @@ describe('Champions abilities', () => {
 
 			battle.makeChoices();
 			assert.fainted(battle.p2.active[0]);
-			assert.false(battle.log.some(line => line.startsWith('|-hitcount|')));
+			assert.false.log(battle, '|-hitcount|');
 		});
 	});
 
@@ -837,6 +837,30 @@ describe('Champions moves', () => {
 			assert.statStage(wynaut, 'atk', 1);
 			battle.makeChoices();
 			assert.statStage(wynaut, 'atk', 1);
+		});
+	});
+
+	describe('Order Up', () => {
+		it(`should not boost the user's stats if the commanding Pokémon has fainted`, () => {
+			battle = createChampionsBattle({ gameType: 'doubles' }, [[
+				{ species: 'Dondozo', moves: ['orderup', 'sleeptalk'] },
+				{ species: 'Tatsugiri', ability: 'commander', item: 'toxicorb', moves: ['sleeptalk'] },
+			], [
+				{ species: 'Wynaut', moves: ['sleeptalk'] },
+				{ species: 'Wobbuffet', moves: ['sleeptalk'] },
+			]]);
+
+			const [dondozo, tatsugiri] = battle.p1.active;
+			const wynaut = battle.p2.active[0];
+			tatsugiri.hp = 1;
+			battle.makeChoices('move orderup 2, pass', 'auto');
+			assert.statStage(dondozo, 'atk', 3);
+			battle.makeChoices('move sleeptalk, pass', 'auto');
+			assert.fainted(tatsugiri);
+
+			battle.makeChoices('move orderup 1', 'auto');
+			assert.false.fullHP(wynaut);
+			assert.statStage(dondozo, 'atk', 3);
 		});
 	});
 

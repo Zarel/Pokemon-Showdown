@@ -40,9 +40,7 @@ describe('Soul-Heart', () => {
 		]]);
 		battle.makeChoices();
 
-		const log = battle.getDebugLog();
-		const soulHeartIndex = log.indexOf('|Soul-Heart');
-		assert.equal(soulHeartIndex, -1, 'Soul-Heart should not have activated.');
+		assert.false.log(battle, '|Soul-Heart', 'Soul-Heart should not have activated.');
 	});
 
 	it.skip(`should activate an opposing Soul-Heart if the attacker's ally was first KOed in a spread move`, () => {
@@ -55,8 +53,6 @@ describe('Soul-Heart', () => {
 		]]);
 		battle.makeChoices();
 
-		const log = battle.getDebugLog();
-		const soulHeartIndex = log.indexOf('|Soul-Heart');
-		assert.notEqual(soulHeartIndex, -1, 'Soul-Heart should have activated, despite being KOed right after.');
+		assert.log(battle, '|Soul-Heart', 'Soul-Heart should have activated, despite being KOed right after.');
 	});
 });

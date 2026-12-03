@@ -87,9 +87,7 @@ describe('Snatch', () => {
 		]]);
 
 		battle.makeChoices('auto', 'move quickattack 1, move quickattack 2');
-		for (const line of battle.log) {
-			assert(!line.includes('-activate'), `Snatch should not have activated, but found -activate message ${line}`);
-		}
+		assert.false.log(battle, '-activate', `Snatch should not have activated`);
 	});
 
 	it('Snatched Swallow should heal the snatcher by 25% if the snatcher has no Stockpiles', () => {

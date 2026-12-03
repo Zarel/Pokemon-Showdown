@@ -47,6 +47,6 @@ describe('Doodle', () => {
 		battle.makeChoices('move doodle 1, auto', 'auto');
 		assert.equal(battle.p1.active[0].ability, 'comatose');
 		assert.equal(battle.p1.active[1].ability, 'magicguard');
-		assert.false(battle.log.some(line => line.includes('|-fail')));
+		assert.false.log(battle, '|-fail');
 	});
 });

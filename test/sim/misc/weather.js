@@ -76,10 +76,10 @@ describe('Weather damage calculation', () => {
 		battle.makeChoices();
 		battle.makeChoices();
 		battle.makeChoices('move soak', 'auto');
-		const log = battle.getDebugLog();
-		const sandDamageIndex = log.indexOf('[from] Sandstorm');
-		const futureDamageIndex = log.indexOf('|-end|p2a: Roggenrola|move: Doom Desire');
-		assert(sandDamageIndex < futureDamageIndex, `Sandstorm should have dealt damage before Doom Desire`);
+		assert.logOrder(battle, [
+			'[from] Sandstorm',
+			'|-end|p2a: Roggenrola|move: Doom Desire',
+		]);
 	});
 
 	it(`should run residual weather effects in order of Speed`, () => {
@@ -90,9 +90,9 @@ describe('Weather damage calculation', () => {
 		]]);
 
 		battle.makeChoices();
-		const log = battle.getDebugLog();
-		const drySkinIndex = log.indexOf('ability: Dry Skin');
-		const solarPowerIndex = log.indexOf('ability: Solar Power');
-		assert(drySkinIndex < solarPowerIndex, `Charizard should be damaged before Sunkern, because it is faster`);
+		assert.logOrder(battle, [
+			'ability: Dry Skin',
+			'ability: Solar Power',
+		]);
 	});
 });

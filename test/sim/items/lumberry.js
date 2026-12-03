@@ -52,7 +52,7 @@ describe('Lum Berry', () => {
 			{ species: 'Shuckle', item: 'lumberry', moves: ['sleeptalk'] },
 		]]);
 		battle.makeChoices();
-		assert(battle.getDebugLog().includes('|-status|p2a: Shuckle|psn|[from] ability: Poison Touch'));
+		assert.log(battle, '|-status|p2a: Shuckle|psn|[from] ability: Poison Touch');
 		assert.equal(battle.p2.active[0].status, '');
 		assert.false.holdsItem(battle.p2.active[0]);
 	});

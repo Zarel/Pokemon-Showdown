@@ -166,7 +166,7 @@ describe('Substitute', () => {
 		]]);
 
 		battle.makeChoices();
-		assert(battle.log.some(line => line.includes('confusion')));
+		assert.log(battle, 'confusion');
 	});
 
 	it(`[Gen 1] if a Pokemon with a Substitute hurts itself due to confusion and the target does not have a Substitute, there is no damage dealt.`, () => {
@@ -186,7 +186,7 @@ describe('Substitute', () => {
 
 		battle.forceRandomChance = false; // to hit self in confusion
 		battle.makeChoices('move agility', 'move agility');
-		assert(battle.log.includes("|-hint|In Gen 1, if a Pokemon with a Substitute hurts itself due to confusion or Jump Kick/Hi Jump Kick recoil and the target does not have a Substitute there is no damage dealt."));
+		assert.log(battle, "|-hint|In Gen 1, if a Pokemon with a Substitute hurts itself due to confusion or Jump Kick/Hi Jump Kick recoil and the target does not have a Substitute there is no damage dealt.");
 		assert.equal(magikarp.hp, magikarpHp);
 		assert.equal(magikarp.volatiles['substitute'].hp, magikarpSubstituteHp);
 		assert.equal(alakazam.hp, alakaxamHp);
@@ -212,7 +212,7 @@ describe('Substitute', () => {
 
 		battle.forceRandomChance = false; // to hit self in confusion
 		battle.makeChoices('move agility', 'move agility');
-		assert(battle.log.includes("|-hint|In Gen 1, if a Pokemon with a Substitute hurts itself due to confusion or Jump Kick/Hi Jump Kick recoil and the target has a Substitute, the target's Substitute takes the damage."));
+		assert.log(battle, "|-hint|In Gen 1, if a Pokemon with a Substitute hurts itself due to confusion or Jump Kick/Hi Jump Kick recoil and the target has a Substitute, the target's Substitute takes the damage.");
 		assert.equal(magikarp.hp, magikarpHp);
 		assert.equal(magikarp.volatiles['substitute'].hp, magikarpSubstituteHp);
 		assert.equal(alakazam.hp, alakaxamHp);

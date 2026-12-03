@@ -42,7 +42,7 @@ describe('Explosion', () => {
 			{ species: 'aerodactyl', moves: ['rage'] },
 		]]);
 		battle.makeChoices();
-		assert(battle.log.some(line => line.startsWith('|-boost|')));
+		assert.log(battle, '|-boost|');
 
 		// Explosion misses
 		battle = common.gen(1).createBattle([[
@@ -55,7 +55,7 @@ describe('Explosion', () => {
 			return move.id === 'rage';
 		});
 		battle.makeChoices('move explosion', 'move rage');
-		assert(battle.log.some(line => line.startsWith('|-boost|')));
+		assert.log(battle, '|-boost|');
 
 		// Explosion misses against a Ghost-type
 		battle = common.gen(1).createBattle([[
@@ -64,7 +64,7 @@ describe('Explosion', () => {
 			{ species: 'gastly', moves: ['rage'] },
 		]]);
 		battle.makeChoices();
-		assert(battle.log.some(line => line.startsWith('|-boost|')));
+		assert.log(battle, '|-boost|');
 	});
 
 	it(`[Gen 1] Explosion should faint the user when the target is semi-invulnerable`, () => {

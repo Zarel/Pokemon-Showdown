@@ -77,10 +77,10 @@ describe("Dynamax", () => {
 			{ species: 'wynaut', moves: ['sleeptalk'] },
 		]]);
 		battle.makeChoices('move sleeptalk dynamax, switch 3', 'move sleeptalk dynamax, auto');
-		const log = battle.getDebugLog();
-		const kingdraMaxIndex = log.indexOf('|-start|p1a: Kingdra|Dynamax');
-		const kyogreMaxIndex = log.indexOf('|-start|p2a: Kyogre|Dynamax');
-		assert(kyogreMaxIndex < kingdraMaxIndex, 'Kyogre should have Dynamaxed before Kingdra.');
+		assert.logOrder(battle, [
+			'|-start|p2a: Kyogre|Dynamax',
+			'|-start|p1a: Kingdra|Dynamax',
+		]);
 	});
 
 	it('should revert before the start of the 4th turn, not as an end-of-turn effect on the 3rd turn', () => {
