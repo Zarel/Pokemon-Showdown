@@ -5431,7 +5431,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 		champions: {
 			desc: "Has a 20% chance to make the target flinch.",
 			shortDesc: "20% chance to make the foe(s) flinch.",
-		}
+		},
 	},
 	rocksmash: {
 		name: "Rock Smash",
