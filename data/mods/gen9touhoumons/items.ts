@@ -46,7 +46,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	dracoplate: {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
-			if ((source?.baseSpecies.num === 38) || pokemon.baseSpecies.num === 38) {
+			if ((source?.baseSpecies.num === -38) || pokemon.baseSpecies.num === -38) {
 				return false;
 			}
 			return true;
@@ -55,7 +55,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	dreadplate: {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
-			if ((source?.baseSpecies.num === 38) || pokemon.baseSpecies.num === 38) {
+			if ((source?.baseSpecies.num === -38) || pokemon.baseSpecies.num === -38) {
 				return false;
 			}
 			return true;
@@ -64,7 +64,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	earthplate: {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
-			if ((source?.baseSpecies.num === 38) || pokemon.baseSpecies.num === 38) {
+			if ((source?.baseSpecies.num === -38) || pokemon.baseSpecies.num === -38) {
 				return false;
 			}
 			return true;
@@ -73,7 +73,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	fistplate: {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
-			if ((source?.baseSpecies.num === 38) || pokemon.baseSpecies.num === 38) {
+			if ((source?.baseSpecies.num === -38) || pokemon.baseSpecies.num === -38) {
 				return false;
 			}
 			return true;
@@ -82,7 +82,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	flameplate: {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
-			if ((source?.baseSpecies.num === 38) || pokemon.baseSpecies.num === 38) {
+			if ((source?.baseSpecies.num === -38) || pokemon.baseSpecies.num === -38) {
 				return false;
 			}
 			return true;
@@ -91,7 +91,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	icicleplate: {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
-			if ((source?.baseSpecies.num === 38) || pokemon.baseSpecies.num === 38) {
+			if ((source?.baseSpecies.num === -38) || pokemon.baseSpecies.num === -38) {
 				return false;
 			}
 			return true;
@@ -100,7 +100,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	insectplate: {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
-			if ((source?.baseSpecies.num === 38) || pokemon.baseSpecies.num === 38) {
+			if ((source?.baseSpecies.num === -38) || pokemon.baseSpecies.num === -38) {
 				return false;
 			}
 			return true;
@@ -109,7 +109,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	ironplate: {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
-			if ((source?.baseSpecies.num === 38) || pokemon.baseSpecies.num === 38) {
+			if ((source?.baseSpecies.num === -38) || pokemon.baseSpecies.num === -38) {
 				return false;
 			}
 			return true;
@@ -118,7 +118,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	meadowplate: {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
-			if ((source?.baseSpecies.num === 38) || pokemon.baseSpecies.num === 38) {
+			if ((source?.baseSpecies.num === -38) || pokemon.baseSpecies.num === -38) {
 				return false;
 			}
 			return true;
@@ -127,7 +127,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	mindplate: {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
-			if ((source?.baseSpecies.num === 38) || pokemon.baseSpecies.num === 38) {
+			if ((source?.baseSpecies.num === -38) || pokemon.baseSpecies.num === -38) {
 				return false;
 			}
 			return true;
@@ -136,7 +136,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	pixieplate: {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
-			if ((source?.baseSpecies.num === 38) || pokemon.baseSpecies.num === 38) {
+			if ((source?.baseSpecies.num === -38) || pokemon.baseSpecies.num === -38) {
 				return false;
 			}
 			return true;
@@ -145,7 +145,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	skyplate: {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
-			if ((source?.baseSpecies.num === 38) || pokemon.baseSpecies.num === 38) {
+			if ((source?.baseSpecies.num === -38) || pokemon.baseSpecies.num === -38) {
 				return false;
 			}
 			return true;
@@ -154,7 +154,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	splashplate: {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
-			if ((source?.baseSpecies.num === 38) || pokemon.baseSpecies.num === 38) {
+			if ((source?.baseSpecies.num === -38) || pokemon.baseSpecies.num === -38) {
 				return false;
 			}
 			return true;
@@ -163,7 +163,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	spookyplate: {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
-			if ((source?.baseSpecies.num === 38) || pokemon.baseSpecies.num === 38) {
+			if ((source?.baseSpecies.num === -38) || pokemon.baseSpecies.num === -38) {
 				return false;
 			}
 			return true;
@@ -172,7 +172,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	stoneplate: {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
-			if ((source?.baseSpecies.num === 38) || pokemon.baseSpecies.num === 38) {
+			if ((source?.baseSpecies.num === -38) || pokemon.baseSpecies.num === -38) {
 				return false;
 			}
 			return true;
@@ -181,7 +181,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	toxicplate: {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
-			if ((source?.baseSpecies.num === 38) || pokemon.baseSpecies.num === 38) {
+			if ((source?.baseSpecies.num === -38) || pokemon.baseSpecies.num === -38) {
 				return false;
 			}
 			return true;
@@ -190,7 +190,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	zapplate: {
 		inherit: true,
 		onTakeItem(item, pokemon, source) {
-			if ((source?.baseSpecies.num === 38) || pokemon.baseSpecies.num === 38) {
+			if ((source?.baseSpecies.num === -38) || pokemon.baseSpecies.num === -38) {
 				return false;
 			}
 			return true;
