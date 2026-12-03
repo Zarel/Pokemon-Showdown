@@ -90,7 +90,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	demonparade: {
 		onModifySpe(spe, pokemon) {
-			if (pokemon.adjacentFoes().length == 0) return;
+			if (pokemon.adjacentFoes().length === 0) return;
 			const target = this.sample(pokemon.adjacentFoes());
 			if (target.status === 'brn') {
 				return this.chainModify(2);
@@ -426,7 +426,8 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	lunatictorch: {
 		onWeatherModifyDamage(damage, attacker, defender, move) {
 			if (this.field.weather !== 'sunnyday' && this.field.isTerrain('psychicterrain')) {
-				(this.dex.conditions.getByID('sunnyday' as ID) as any).onWeatherModifyDamage.call(this, damage, attacker, defender, move);
+				(this.dex.conditions.getByID('sunnyday' as ID) as any)
+					.onWeatherModifyDamage.call(this, damage, attacker, defender, move);
 			}
 		},
 		flags: {},
@@ -436,7 +437,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	foolsgold: {
 		onTryHit(target, source, move) {
 			if (move.category === 'Status' && target !== source) {
-				this.add('-immune', target, '[from] ability: Fool\'s Gold');
+				this.add('-immune', target, `[from] ability: Fool's Gold`);
 				target.setAbility('defeatist');
 				return null;
 			}
