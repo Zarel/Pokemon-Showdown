@@ -41,10 +41,12 @@ export const Scripts: ModdedBattleScriptsData = {
 			switch (weather) {
 			case 'sunnyday':
 			case 'desolateland':
-				if (this.hasAbility('shadowshroud')) return '';
+				if (this.hasAbility('shadowshroud') || this.hasItem('utilityumbrella')) return '';
+				break;
 			case 'raindance':
 			case 'primordialsea':
 				if (this.hasItem('utilityumbrella')) return '';
+				break;
 			}
 			if (this.hasAbility('lunatictorch') && this.battle.activePokemon === this &&
 				weather !== 'sunnyday' && this.battle.field.isTerrain('psychicterrain')) {
