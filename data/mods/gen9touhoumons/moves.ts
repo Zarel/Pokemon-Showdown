@@ -1,22 +1,4 @@
 export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
-	/*
-	placeholder: {
-		name: "",
-		type: "",
-		category: "",
-		basePower: 0,
-		accuracy: 100,
-		pp: 10,
-		shortDesc: "",
-		priority: 0,
-		flags: {protect: 1, mirror: 1, metronome: 1},
-		onPrepareHit(target, pokemon, move) {
-			this.attrLastMove('[still]');
-			this.add('-anim', pokemon, "", target);
-		},
-		target: "normal",
-	},
-	*/
 	dreamseal: {
 		name: "Dream Seal",
 		type: "Flying",
@@ -210,6 +192,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		flags: { heal: 1, metronome: 1 },
 		heal: [1, 2],
 		target: "self",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Recover", target);
+		},
 		onHit(pokemon) {
 			if (!pokemon.baseSpecies.name.includes('Hecatia')) return;
 			let targetForme = 'Hecatia-Otherworld';
@@ -437,6 +423,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		target: "self",
 		type: "Dark",
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Spite", target);
+		},
 	},
 	dustupheaval: {
 		name: "Dust Upheaval",
@@ -449,9 +439,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
 		onPrepareHit(target, pokemon, move) {
-			this.actions.useMove("Sandstorm", pokemon);
 			this.attrLastMove('[still]');
-			this.add('-anim', pokemon, "", target);
+			this.add('-anim', pokemon, "Sand Attack", target);
+			this.field.setWeather('sandstorm', pokemon);
+			this.add('-anim', pokemon, "Headlong Rush", target);
 		},
 		target: "normal",
 		secondary: {
@@ -631,6 +622,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 	},
 	lightofruin: {
+		inherit: true,
 		isNonstandard: null,
 	},
 };

@@ -171,14 +171,16 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	swordofhisou: {
 		onStart(pokemon) {
-			this.singleEvent('WeatherChange', this.effect, this.effectState, pokemon);
+			if (this.suppressingAbility(pokemon)) return;
+			this.add('-ability', pokemon, 'Sword of Ruin');
 		},
-		onWeatherChange(pokemon) {
-			if (pokemon.effectiveWeather()) {
-				pokemon.addVolatile('ability:swordofruin');
-			} else {
-				pokemon.removeVolatile('ability:swordofruin');
-			}
+		onAnyModifyDef(def, target, source, move) {
+			const abilityHolder = this.effectState.target;
+			if (target.hasAbility('Sword of Ruin') || !source.effectiveWeather()) return;
+			if (!move.ruinedDef?.hasAbility('Sword of Ruin')) move.ruinedDef = abilityHolder;
+			if (move.ruinedDef !== abilityHolder) return;
+			this.debug('Sword of Ruin Def drop');
+			return this.chainModify(0.75);
 		},
 		flags: {},
 		name: "Sword of Hisou",

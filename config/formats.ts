@@ -835,14 +835,16 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		desc: `Play with Pokemon inspired by the Touhou series!`,
 		threads: [
 			`&bullet; <a href="https://www.smogon.com/forums/threads/3773598/">Smogon Thread</a>`,
-			`&bullet; <a href="https://docs.google.com/spreadsheets/d/1YJXE8wUNJijWSfNKIUqgObN5uEVgTliewTluGe0w4Y4/">Info Sheet</a>`,
+			`&bullet; <a href="https://docs.google.com/spreadsheets/d/1l_eJmI78eV4bcssn1LN7uRG4ADLTla1swtPgXfxBMpM/">Info Sheet</a>`,
+			`&bullet; <a href="https://cottonee-calc.vercel.app/?gen=12">Damage Calculator</a>`,
 			`&bullet; <a href="https://github.com/Pet-Mods/pmotm-sprites">Want to see the sprites?</a>`,
 		],
 		mod: 'gen9touhoumons',
-		ruleset: ['Standard NatDex', 'Terastal Clause', 'Data Preview'],
+		team: 'randomTouhou',
+		ruleset: ['[Gen 9] Random Battle', 'Terastal Clause', 'Data Preview'],
 		onBegin() {
 			this.add(`raw|<div class="broadcast-green"><strong>Welcome to Touhoumons!</strong><br>You can find our thread and metagame resources <a href="https://www.smogon.com/forums/threads/3773598/" target="_blank">here</a>.<br>Be sure to swing by the <a href="https://play.pokemonshowdown.com/petmods" target="_blank">Pet Mods room</a> to discuss the metagame and participate in roomtours!</div>`);
-			this.add(`raw|<b>Make sure to check out the <a href="https://docs.google.com/spreadsheets/d/1YJXE8wUNJijWSfNKIUqgObN5uEVgTliewTluGe0w4Y4/" target="_blank">spreadsheet</a> for all moves and mons!</b>`);
+			this.add(`raw|<b>Make sure to check out the <a href="https://docs.google.com/spreadsheets/d/1l_eJmI78eV4bcssn1LN7uRG4ADLTla1swtPgXfxBMpM/" target="_blank">spreadsheet</a> for all moves and mons!</b>`);
 		},
 	},
 	{
@@ -4033,6 +4035,12 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	{
 		name: "[Gen 9] Touhoumons",
 		desc: `Play with Pokemon inspired by the Touhou series!`,
+		threads: [
+			`&bullet; <a href="https://www.smogon.com/forums/threads/3773598/">Smogon Thread</a>`,
+			`&bullet; <a href="https://docs.google.com/spreadsheets/d/1l_eJmI78eV4bcssn1LN7uRG4ADLTla1swtPgXfxBMpM/">Info Sheet</a>`,
+			`&bullet; <a href="https://cottonee-calc.vercel.app/?gen=12">Damage Calculator</a>`,
+			`&bullet; <a href="https://github.com/Pet-Mods/pmotm-sprites">Want to see the sprites?</a>`,
+		],
 		mod: 'gen9touhoumons',
 		searchShow: false,
 		ruleset: ['Standard NatDex', 'Terastal Clause', '!Evasion Clause', 'Evasion Moves Clause', 'Data Preview', 'Z-Move Clause'],
@@ -4040,7 +4048,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		unbanlist: ['Petmod'],
 		onBegin() {
 			this.add(`raw|<div class="broadcast-green"><strong>Welcome to Touhoumons!</strong><br>You can find our thread and metagame resources <a href="https://www.smogon.com/forums/threads/3773598/" target="_blank">here</a>.<br>Be sure to swing by the <a href="https://play.pokemonshowdown.com/petmods" target="_blank">Pet Mods room</a> to discuss the metagame and participate in roomtours!</div>`);
-			this.add(`raw|<b>Make sure to check out the <a href="https://docs.google.com/spreadsheets/d/1YJXE8wUNJijWSfNKIUqgObN5uEVgTliewTluGe0w4Y4/" target="_blank">spreadsheet</a> for all moves and mons!</b>`);
+			this.add(`raw|<b>Make sure to check out the <a href="https://docs.google.com/spreadsheets/d/1l_eJmI78eV4bcssn1LN7uRG4ADLTla1swtPgXfxBMpM/" target="_blank">spreadsheet</a> for all moves and mons!</b>`);
 		},
 	},
 	{
@@ -4048,7 +4056,8 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		desc: `Play with Pokemon inspired by the Touhou series!`,
 		threads: [
 			`&bullet; <a href="https://www.smogon.com/forums/threads/3773598/">Smogon Thread</a>`,
-			`&bullet; <a href="https://docs.google.com/spreadsheets/d/1YJXE8wUNJijWSfNKIUqgObN5uEVgTliewTluGe0w4Y4/">Info Sheet</a>`,
+			`&bullet; <a href="https://docs.google.com/spreadsheets/d/1l_eJmI78eV4bcssn1LN7uRG4ADLTla1swtPgXfxBMpM/">Info Sheet</a>`,
+			`&bullet; <a href="https://cottonee-calc.vercel.app/?gen=12">Damage Calculator</a>`,
 			`&bullet; <a href="https://github.com/Pet-Mods/pmotm-sprites">Want to see the sprites?</a>`,
 		],
 		mod: 'gen9touhoumons',

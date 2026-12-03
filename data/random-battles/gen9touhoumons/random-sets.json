@@ -34,7 +34,7 @@
 		]
 	},
 	"rumia": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Bulky Attacker",
@@ -51,7 +51,7 @@
 		]
 	},
 	"cirno": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -62,7 +62,7 @@
 		]
 	},
 	"hongmeiling": {
-		"level": 80,
+		"level": 77,
 		"sets": [
 			{
 				"role": "Setup Sweeper",
@@ -79,7 +79,7 @@
 		]
 	},
 	"patchouliknowledge": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Wallbreaker",
@@ -101,7 +101,7 @@
 		]
 	},
 	"remiliascarlet": {
-		"level": 80,
+		"level": 78,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -124,7 +124,7 @@
 		]
 	},
 	"flandrescarlet": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Wallbreaker",
@@ -135,7 +135,7 @@
 		]
 	},
 	"lettywhiterock": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -146,7 +146,7 @@
 		]
 	},
 	"chen": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Fast Support",
@@ -157,7 +157,7 @@
 		]
 	},
 	"alicemargatroid": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -191,7 +191,7 @@
 		]
 	},
 	"lyricaprismriver": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Fast Support",
@@ -202,7 +202,7 @@
 		]
 	},
 	"lunasaprismriver": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -213,7 +213,7 @@
 		]
 	},
 	"merlinprismriver": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Wallbreaker",
@@ -224,7 +224,7 @@
 		]
 	},
 	"youmukonpaku": {
-		"level": 80,
+		"level": 77,
 		"sets": [
 			{
 				"role": "Setup Sweeper",
@@ -241,7 +241,7 @@
 		]
 	},
 	"cirnotanned": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -286,7 +286,7 @@
 		]
 	},
 	"yukariyakumo": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Wallbreaker",
@@ -303,7 +303,7 @@
 		]
 	},
 	"suikaibuki": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Bulky Attacker",
@@ -320,7 +320,7 @@
 		]
 	},
 	"daiyousei": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Wallbreaker",
@@ -331,7 +331,7 @@
 		]
 	},
 	"koakuma": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Fast Support",
@@ -342,7 +342,7 @@
 		]
 	},
 	"wrigglenightbug": {
-		"level": 80,
+		"level": 77,
 		"sets": [
 			{
 				"role": "Setup Sweeper",
@@ -387,7 +387,7 @@
 		]
 	},
 	"tewiinaba": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -398,7 +398,7 @@
 		]
 	},
 	"reiseninaba": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -437,7 +437,7 @@
 		]
 	},
 	"fujiwaranomokou": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "AV Pivot",
@@ -494,7 +494,7 @@
 		]
 	},
 	"yuukakazami": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "AV Pivot",
@@ -545,7 +545,7 @@
 		]
 	},
 	"ikunagae": {
-		"level": 80,
+		"level": 78,
 		"sets": [
 			{
 				"role": "Fast Support",
@@ -579,7 +579,7 @@
 		]
 	},
 	"kisume": {
-		"level": 80,
+		"level": 77,
 		"sets": [
 			{
 				"role": "Setup Sweeper",
@@ -607,7 +607,7 @@
 		]
 	},
 	"parseemizuhashi": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -618,7 +618,7 @@
 		]
 	},
 	"yuugihoshiguma": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "AV Pivot",
@@ -641,7 +641,7 @@
 		]
 	},
 	"satorikomeiji": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -708,7 +708,7 @@
 		]
 	},
 	"kogasatatara": {
-		"level": 80,
+		"level": 78,
 		"sets": [
 			{
 				"role": "Setup Sweeper",
@@ -725,7 +725,7 @@
 		]
 	},
 	"ichirinkumoi": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Bulky Setup",
@@ -736,7 +736,7 @@
 		]
 	},
 	"minamitsumurasa": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -747,7 +747,7 @@
 		]
 	},
 	"shoutoramaru": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Wallbreaker",
@@ -758,7 +758,7 @@
 		]
 	},
 	"byakurenhijiri": {
-		"level": 80,
+		"level": 77,
 		"sets": [
 			{
 				"role": "Setup Sweeper",
@@ -769,7 +769,7 @@
 		]
 	},
 	"nuehoujuu": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -781,7 +781,7 @@
 		]
 	},
 	"kyoukokasodani": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -792,7 +792,7 @@
 		]
 	},
 	"yoshikamiyako": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Bulky Setup",
@@ -803,7 +803,7 @@
 		]
 	},
 	"seigakaku": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Fast Support",
@@ -814,7 +814,7 @@
 		]
 	},
 	"soganotojiko": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -831,7 +831,7 @@
 		]
 	},
 	"mononobenofuto": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -865,7 +865,7 @@
 		]
 	},
 	"hatanokokoro": {
-		"level": 80,
+		"level": 77,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -899,7 +899,7 @@
 		]
 	},
 	"wakasagihime": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Bulky Setup",
@@ -949,7 +949,7 @@
 		]
 	},
 	"benbentsukumo": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -960,7 +960,7 @@
 		]
 	},
 	"seijakijin": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -993,7 +993,7 @@
 		]
 	},
 	"shizuhaaki": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -1004,7 +1004,7 @@
 		]
 	},
 	"minorikoaki": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -1015,7 +1015,7 @@
 		]
 	},
 	"hinakagiyama": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -1026,7 +1026,7 @@
 		]
 	},
 	"nitorikawashiro": {
-		"level": 80,
+		"level": 77,
 		"sets": [
 			{
 				"role": "Bulky Attacker",
@@ -1043,7 +1043,7 @@
 		]
 	},
 	"momijiinubashiri": {
-		"level": 80,
+		"level": 77,
 		"sets": [
 			{
 				"role": "Setup Sweeper",
@@ -1060,7 +1060,7 @@
 		]
 	},
 	"sanaekochiya": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -1077,7 +1077,7 @@
 		]
 	},
 	"kanakoyasaka": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -1088,7 +1088,7 @@
 		]
 	},
 	"suwakomoriya": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "AV Pivot",
@@ -1105,7 +1105,7 @@
 		]
 	},
 	"sumirekousami": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Wallbreaker",
@@ -1133,7 +1133,7 @@
 		]
 	},
 	"sunnymilk": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -1144,7 +1144,7 @@
 		]
 	},
 	"lunachild": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Fast Bulky Setup",
@@ -1178,7 +1178,7 @@
 		]
 	},
 	"seiran": {
-		"level": 80,
+		"level": 77,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -1195,7 +1195,7 @@
 		]
 	},
 	"ringo": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Bulky Setup",
@@ -1206,7 +1206,7 @@
 		]
 	},
 	"doremysweet": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -1217,7 +1217,7 @@
 		]
 	},
 	"sagumekishin": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -1239,7 +1239,7 @@
 		]
 	},
 	"junko": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Bulky Setup",
@@ -1279,7 +1279,7 @@
 		]
 	},
 	"joonyorigami": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Bulky Setup",
@@ -1290,7 +1290,7 @@
 		]
 	},
 	"shionyorigami": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "AV Pivot",
@@ -1307,18 +1307,19 @@
 		]
 	},
 	"eternitylarva": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
 				"movepool": ["Bug Buzz", "Hurricane", "Heat Wave", "Clanging Scales", "Quiver Dance"],
 				"abilities": ["Flash Fire", "Regenerator"],
+				"teraTypes": ["Stellar"],
 				"items": ["Heavy-Duty Boots", "Life Orb"]
 			}
 		]
 	},
 	"nemunosakata": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -1335,7 +1336,7 @@
 		]
 	},
 	"aunnkomano": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Bulky Setup",
@@ -1346,7 +1347,7 @@
 		]
 	},
 	"narumiyatadera": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -1357,7 +1358,7 @@
 		]
 	},
 	"maiteireida": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -1368,7 +1369,7 @@
 		]
 	},
 	"satononishida": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -1390,7 +1391,7 @@
 		]
 	},
 	"eikaebisu": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -1418,7 +1419,7 @@
 		]
 	},
 	"kutakaniwatari": {
-		"level": 80,
+		"level": 77,
 		"sets": [
 			{
 				"role": "Setup Sweeper",
@@ -1429,7 +1430,7 @@
 		]
 	},
 	"yachiekicchou": {
-		"level": 80,
+		"level": 78,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -1468,7 +1469,7 @@
 		]
 	},
 	"sakikurokuma": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Wallbreaker",
@@ -1479,7 +1480,7 @@
 		]
 	},
 	"yuumatoutetsu": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Bulky Setup",
@@ -1490,7 +1491,7 @@
 		]
 	},
 	"mikegotoukuji": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Wallbreaker",
@@ -1507,7 +1508,7 @@
 		]
 	},
 	"takaneyamashiro": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -1518,7 +1519,7 @@
 		]
 	},
 	"sannyokomakusa": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -1535,7 +1536,7 @@
 		]
 	},
 	"misumarutamatsukuri": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Wallbreaker",
@@ -1546,7 +1547,7 @@
 		]
 	},
 	"tsukasakudamaki": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -1557,7 +1558,7 @@
 		]
 	},
 	"megumuiizunamaru": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -1574,7 +1575,7 @@
 		]
 	},
 	"chimatatenkyuu": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Support",
@@ -1591,7 +1592,7 @@
 		]
 	},
 	"momoyohimemushi": {
-		"level": 80,
+		"level": 77,
 		"sets": [
 			{
 				"role": "Setup Sweeper",
@@ -1602,7 +1603,7 @@
 		]
 	},
 	"sonbiten": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -1613,7 +1614,7 @@
 		]
 	},
 	"enokomitsugashira": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Bulky Attacker",
@@ -1630,7 +1631,7 @@
 		]
 	},
 	"chiyaritenkajin": {
-		"level": 80,
+		"level": 77,
 		"sets": [
 			{
 				"role": "Bulky Setup",
@@ -1647,18 +1648,18 @@
 		]
 	},
 	"hisamiyomotsu": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Bulky Setup",
 				"movepool": ["Strength Sap", "Calm Mind", "Shadow Ball", "Giga Drain"],
-				"abilities": ["stickyholdpoisonpoint"],
+				"abilities": ["Sticky Hold", "Poison Point"],
 				"items": ["Leftovers"]
 			}
 		]
 	},
 	"zanmunippaku": {
-		"level": 80,
+		"level": 77,
 		"sets": [
 			{
 				"role": "Wallbreaker",
@@ -1675,7 +1676,7 @@
 		]
 	},
 	"ubamechirizuka": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "AV Pivot",
@@ -1692,7 +1693,7 @@
 		]
 	},
 	"chimihoujuu": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",
@@ -1714,7 +1715,7 @@
 		]
 	},
 	"yuimanasama": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Bulky Attacker",
@@ -1731,7 +1732,7 @@
 		]
 	},
 	"watatsukinoyorihime": {
-		"level": 80,
+		"level": 77,
 		"sets": [
 			{
 				"role": "Setup Sweeper",
@@ -1759,7 +1760,7 @@
 		]
 	},
 	"ariyaiwanaga": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Attacker",
@@ -1776,7 +1777,7 @@
 		]
 	},
 	"ninawatari": {
-		"level": 80,
+		"level": 81,
 		"sets": [
 			{
 				"role": "Bulky Attacker",
@@ -1793,7 +1794,7 @@
 		]
 	},
 	"vivit": {
-		"level": 80,
+		"level": 79,
 		"sets": [
 			{
 				"role": "Fast Attacker",

@@ -20,4 +20,17 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 			pokemon.m.hasDynamaxed = true;
 		},
 	},
+	cirno: {
+		name: 'Cirno',
+		onBattleStart(pokemon) {
+			if (pokemon.item !== 'summerbackdoor') return;
+			const ct = this.dex.species.get('Cirno-Tanned');
+			const species = pokemon.setSpecies(ct);
+			if (!species) return; // should never happen
+			pokemon.baseSpecies = ct;
+			pokemon.details = pokemon.getUpdatedDetails();
+			pokemon.setAbility(species.abilities['0'], null, null, true);
+			pokemon.baseAbility = pokemon.ability;
+		},
+	},
 };

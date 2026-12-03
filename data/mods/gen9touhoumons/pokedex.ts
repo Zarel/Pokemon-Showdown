@@ -1,6 +1,6 @@
 export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable = {
 	reimuhakurei: {
-		num: 1,
+		num: -1,
 		name: "Reimu Hakurei",
 		types: ["Flying", "Fighting"],
 		gender: "F",
@@ -10,7 +10,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	marisakirisame: {
-		num: 2,
+		num: -2,
 		name: "Marisa Kirisame",
 		types: ["Fire", "Normal"],
 		gender: "F",
@@ -20,7 +20,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	rumia: {
-		num: 3,
+		num: -3,
 		name: "Rumia",
 		types: ["Dark"],
 		gender: "F",
@@ -30,7 +30,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	daiyousei: {
-		num: 4,
+		num: -4,
 		name: "Daiyousei",
 		types: ["Fairy"],
 		gender: "F",
@@ -40,7 +40,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	cirno: {
-		num: 5,
+		num: -5,
 		name: "Cirno",
 		types: ["Ice", "Fairy"],
 		gender: "F",
@@ -50,7 +50,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	cirnotanned: {
-		num: 6,
+		num: -6,
 		name: "Cirno-Tanned",
 		baseSpecies: "Cirno",
 		forme: "Tanned",
@@ -63,7 +63,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	hongmeiling: {
-		num: 7,
+		num: -7,
 		name: "Hong Meiling",
 		types: ["Fighting", "Dragon"],
 		gender: "F",
@@ -73,7 +73,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	koakuma: {
-		num: 8,
+		num: -8,
 		name: "Koakuma",
 		types: ["Dark"],
 		gender: "F",
@@ -83,7 +83,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	patchouliknowledge: {
-		num: 9,
+		num: -9,
 		name: "Patchouli Knowledge",
 		types: ["Psychic"],
 		gender: "F",
@@ -93,7 +93,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	sakuyaizayoi: {
-		num: 10,
+		num: -10,
 		name: "Sakuya Izayoi",
 		types: ["Steel"],
 		gender: "F",
@@ -103,7 +103,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	remiliascarlet: {
-		num: 11,
+		num: -11,
 		name: "Remilia Scarlet",
 		types: ["Dark", "Flying"],
 		gender: "F",
@@ -113,7 +113,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	flandrescarlet: {
-		num: 12,
+		num: -12,
 		name: "Flandre Scarlet",
 		types: ["Dark", "Fire"],
 		gender: "F",
@@ -123,7 +123,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	lettywhiterock: {
-		num: 13,
+		num: -13,
 		name: "Letty Whiterock",
 		types: ["Ice"],
 		gender: "F",
@@ -133,7 +133,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	chen: {
-		num: 14,
+		num: -14,
 		name: "Chen",
 		types: ["Normal"],
 		gender: "F",
@@ -143,7 +143,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	alicemargatroid: {
-		num: 15,
+		num: -15,
 		name: "Alice Margatroid",
 		types: ["Steel", "Psychic"],
 		gender: "F",
@@ -153,7 +153,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	lilywhite: {
-		num: 16,
+		num: -16,
 		name: "Lily White",
 		types: ["Fairy", "Grass"],
 		gender: "F",
@@ -163,7 +163,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	lunasaprismriver: {
-		num: 17,
+		num: -17,
 		name: "Lunasa Prismriver",
 		types: ["Ghost"],
 		gender: "F",
@@ -173,7 +173,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	merlinprismriver: {
-		num: 18,
+		num: -18,
 		name: "Merlin Prismriver",
 		types: ["Ghost"],
 		gender: "F",
@@ -183,7 +183,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	lyricaprismriver: {
-		num: 19,
+		num: -19,
 		name: "Lyrica Prismriver",
 		types: ["Ghost"],
 		gender: "F",
@@ -193,7 +193,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	youmukonpaku: {
-		num: 20,
+		num: -20,
 		name: "Youmu Konpaku",
 		types: ["Fighting", "Ghost"],
 		gender: "F",
@@ -203,7 +203,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	yuyukosaigyouji: {
-		num: 21,
+		num: -21,
 		name: "Yuyuko Saigyouji",
 		types: ["Ghost", "Fairy"],
 		gender: "F",
@@ -213,7 +213,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	ranyakumo: {
-		num: 22,
+		num: -22,
 		name: "Ran Yakumo",
 		types: ["Psychic"],
 		gender: "F",
@@ -223,7 +223,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	yukariyakumo: {
-		num: 23,
+		num: -23,
 		name: "Yukari Yakumo",
 		types: ["Psychic", "Dark"],
 		gender: "F",
@@ -233,7 +233,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	suikaibuki: {
-		num: 24,
+		num: -24,
 		name: "Suika Ibuki",
 		types: ["Ground", "Fighting"],
 		gender: "F",
@@ -243,7 +243,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	wrigglenightbug: {
-		num: 25,
+		num: -25,
 		name: "Wriggle Nightbug",
 		types: ["Bug"],
 		gender: "F",
@@ -253,7 +253,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	mystialorelei: {
-		num: 26,
+		num: -26,
 		name: "Mystia Lorelei",
 		types: ["Dark", "Flying"],
 		gender: "F",
@@ -263,7 +263,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	keine: {
-		num: 27,
+		num: -27,
 		name: "Keine",
 		types: ["Steel", "Normal"],
 		gender: "F",
@@ -273,7 +273,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	keinehakutaku: {
-		num: 28,
+		num: -28,
 		name: "Keine-Hakutaku",
 		baseSpecies: "Keine",
 		forme: "Hakutaku",
@@ -285,7 +285,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	tewiinaba: {
-		num: 29,
+		num: -29,
 		name: "Tewi Inaba",
 		types: ["Normal", "Fairy"],
 		gender: "F",
@@ -295,7 +295,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	reiseninaba: {
-		num: 30,
+		num: -30,
 		name: "Reisen Inaba",
 		types: ["Psychic", "Electric"],
 		gender: "F",
@@ -305,7 +305,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	eirinyagokoro: {
-		num: 31,
+		num: -31,
 		name: "Eirin Yagokoro",
 		types: ["Poison", "Psychic"],
 		gender: "F",
@@ -315,7 +315,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	kaguyahouraisan: {
-		num: 32,
+		num: -32,
 		name: "Kaguya Houraisan",
 		types: ["Fairy"],
 		gender: "F",
@@ -325,7 +325,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	fujiwaranomokou: {
-		num: 33,
+		num: -33,
 		name: "Fujiwara no Mokou",
 		types: ["Fire", "Fighting"],
 		gender: "F",
@@ -335,7 +335,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	ayashameimaru: {
-		num: 34,
+		num: -34,
 		name: "Aya Shameimaru",
 		types: ["Flying"],
 		gender: "F",
@@ -345,7 +345,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	medicinemelancholy: {
-		num: 35,
+		num: -35,
 		name: "Medicine Melancholy",
 		types: ["Poison"],
 		gender: "F",
@@ -355,7 +355,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	yuukakazami: {
-		num: 36,
+		num: -36,
 		name: "Yuuka Kazami",
 		types: ["Grass"],
 		gender: "F",
@@ -365,7 +365,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	komachionozuka: {
-		num: 37,
+		num: -37,
 		name: "Komachi Onozuka",
 		types: ["Water", "Ghost"],
 		gender: "F",
@@ -375,7 +375,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	eikishiki: {
-		num: 38,
+		num: -38,
 		name: "Eiki Shiki",
 		types: ["Normal"],
 		gender: "F",
@@ -385,7 +385,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	shizuhaaki: {
-		num: 39,
+		num: -39,
 		name: "Shizuha Aki",
 		types: ["Grass"],
 		gender: "F",
@@ -395,7 +395,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	minorikoaki: {
-		num: 40,
+		num: -40,
 		name: "Minoriko Aki",
 		types: ["Grass", "Ground"],
 		gender: "F",
@@ -405,7 +405,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	hinakagiyama: {
-		num: 41,
+		num: -41,
 		name: "Hina Kagiyama",
 		types: ["Poison", "Dark"],
 		gender: "F",
@@ -415,7 +415,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	nitorikawashiro: {
-		num: 42,
+		num: -42,
 		name: "Nitori Kawashiro",
 		types: ["Water", "Steel"],
 		gender: "F",
@@ -425,7 +425,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	momijiinubashiri: {
-		num: 43,
+		num: -43,
 		name: "Momiji Inubashiri",
 		types: ["Steel", "Fighting"],
 		gender: "F",
@@ -435,7 +435,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	sanaekochiya: {
-		num: 44,
+		num: -44,
 		name: "Sanae Kochiya",
 		types: ["Flying", "Water"],
 		gender: "F",
@@ -445,7 +445,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	kanakoyasaka: {
-		num: 45,
+		num: -45,
 		name: "Kanako Yasaka",
 		types: ["Ground", "Flying"],
 		gender: "F",
@@ -455,7 +455,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	suwakomoriya: {
-		num: 46,
+		num: -46,
 		name: "Suwako Moriya",
 		types: ["Water", "Ground"],
 		gender: "F",
@@ -465,7 +465,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	ikunagae: {
-		num: 47,
+		num: -47,
 		name: "Iku Nagae",
 		types: ["Dragon", "Electric"],
 		gender: "F",
@@ -475,7 +475,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	tenshihinanawi: {
-		num: 48,
+		num: -48,
 		name: "Tenshi Hinanawi",
 		types: ["Ground", "Rock"],
 		gender: "F",
@@ -485,7 +485,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	kisume: {
-		num: 49,
+		num: -49,
 		name: "Kisume",
 		types: ["Rock", "Dark"],
 		gender: "F",
@@ -495,7 +495,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	yamamekurodani: {
-		num: 50,
+		num: -50,
 		name: "Yamame Kurodani",
 		types: ["Poison", "Bug"],
 		gender: "F",
@@ -505,7 +505,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	parseemizuhashi: {
-		num: 51,
+		num: -51,
 		name: "Parsee Mizuhashi",
 		types: ["Dark"],
 		gender: "F",
@@ -515,7 +515,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	yuugihoshiguma: {
-		num: 52,
+		num: -52,
 		name: "Yuugi Hoshiguma",
 		types: ["Fighting", "Rock"],
 		gender: "F",
@@ -525,7 +525,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	satorikomeiji: {
-		num: 53,
+		num: -53,
 		name: "Satori Komeiji",
 		types: ["Psychic"],
 		gender: "F",
@@ -535,7 +535,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	rinkaenbyou: {
-		num: 54,
+		num: -54,
 		name: "Rin Kaenbyou",
 		types: ["Fire", "Ghost"],
 		gender: "F",
@@ -545,7 +545,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	utsuhoreiuji: {
-		num: 55,
+		num: -55,
 		name: "Utsuho Reiuji",
 		types: ["Fire", "Flying"],
 		gender: "F",
@@ -555,7 +555,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	koishikomeiji: {
-		num: 56,
+		num: -56,
 		name: "Koishi Komeiji",
 		types: ["Psychic", "Normal"],
 		gender: "F",
@@ -565,7 +565,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	nazrin: {
-		num: 57,
+		num: -57,
 		name: "Nazrin",
 		types: ["Ground", "Steel"],
 		gender: "F",
@@ -575,7 +575,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	kogasatatara: {
-		num: 58,
+		num: -58,
 		name: "Kogasa Tatara",
 		types: ["Water", "Fairy"],
 		gender: "F",
@@ -585,7 +585,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	ichirinkumoi: {
-		num: 59,
+		num: -59,
 		name: "Ichirin Kumoi",
 		types: ["Fighting"],
 		gender: "F",
@@ -595,7 +595,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	ichirinandunzan: {
-		num: 60,
+		num: -60,
 		name: "Ichirin and Unzan",
 		baseSpecies: "Ichirin Kumoi",
 		forme: "Unzan",
@@ -606,7 +606,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	minamitsumurasa: {
-		num: 61,
+		num: -61,
 		name: "Minamitsu Murasa",
 		types: ["Water", "Ghost"],
 		gender: "F",
@@ -616,7 +616,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	shoutoramaru: {
-		num: 62,
+		num: -62,
 		name: "Shou Toramaru",
 		types: ["Fairy", "Electric"],
 		gender: "F",
@@ -626,7 +626,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	byakurenhijiri: {
-		num: 63,
+		num: -63,
 		name: "Byakuren Hijiri",
 		types: ["Fighting", "Psychic"],
 		gender: "F",
@@ -636,7 +636,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	nuehoujuu: {
-		num: 64,
+		num: -64,
 		name: "Nue Houjuu",
 		types: ["Dark", "Ghost"],
 		gender: "F",
@@ -646,7 +646,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	hatatehimekaidou: {
-		num: 65,
+		num: -65,
 		name: "Hatate Himekaidou",
 		types: ["Psychic", "Flying"],
 		gender: "F",
@@ -656,7 +656,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	sunnymilk: {
-		num: 66,
+		num: -66,
 		name: "Sunny Milk",
 		types: ["Fire", "Fairy"],
 		gender: "F",
@@ -666,7 +666,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	lunachild: {
-		num: 67,
+		num: -67,
 		name: "Luna Child",
 		types: ["Dark", "Fairy"],
 		gender: "F",
@@ -676,7 +676,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	starsapphire: {
-		num: 68,
+		num: -68,
 		name: "Star Sapphire",
 		types: ["Psychic", "Fairy"],
 		gender: "F",
@@ -686,7 +686,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	kyoukokasodani: {
-		num: 69,
+		num: -69,
 		name: "Kyouko Kasodani",
 		types: ["Normal"],
 		gender: "F",
@@ -696,7 +696,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	yoshikamiyako: {
-		num: 70,
+		num: -70,
 		name: "Yoshika Miyako",
 		types: ["Poison", "Ghost"],
 		gender: "F",
@@ -706,7 +706,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	seigakaku: {
-		num: 71,
+		num: -71,
 		name: "Seiga Kaku",
 		types: ["Dark"],
 		gender: "F",
@@ -716,7 +716,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	soganotojiko: {
-		num: 72,
+		num: -72,
 		name: "Soga no Tojiko",
 		types: ["Electric", "Ghost"],
 		gender: "F",
@@ -726,7 +726,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	mononobenofuto: {
-		num: 73,
+		num: -73,
 		name: "Mononobe no Futo",
 		types: ["Water", "Fire"],
 		gender: "F",
@@ -736,7 +736,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	toyosatomiminomiko: {
-		num: 74,
+		num: -74,
 		name: "Toyosatomimi no Miko",
 		types: ["Fighting", "Fairy"],
 		gender: "F",
@@ -746,7 +746,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	mamizoufutatsuiwa: {
-		num: 75,
+		num: -75,
 		name: "Mamizou Futatsuiwa",
 		types: ["Grass", "Normal"],
 		gender: "F",
@@ -756,7 +756,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	kasenibaraki: {
-		num: 76,
+		num: -76,
 		name: "Kasen Ibaraki",
 		types: ["Grass", "Fighting"],
 		gender: "F",
@@ -766,7 +766,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	hatanokokoro: {
-		num: 77,
+		num: -77,
 		name: "Hata no Kokoro",
 		types: ["Psychic", "Ghost"],
 		gender: "F",
@@ -776,7 +776,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	wakasagihime: {
-		num: 78,
+		num: -78,
 		name: "Wakasagihime",
 		types: ["Water"],
 		gender: "F",
@@ -786,7 +786,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	sekibanki: {
-		num: 79,
+		num: -79,
 		name: "Sekibanki",
 		types: ["Ghost"],
 		gender: "F",
@@ -796,7 +796,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	kagerouimaizumi: {
-		num: 80,
+		num: -80,
 		name: "Kagerou Imaizumi",
 		types: ["Dark", "Normal"],
 		gender: "F",
@@ -806,7 +806,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	benbentsukumo: {
-		num: 81,
+		num: -81,
 		name: "Benben Tsukumo",
 		types: ["Normal", "Electric"],
 		gender: "F",
@@ -816,7 +816,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	yatsuhashitsukumo: {
-		num: 82,
+		num: -82,
 		name: "Yatsuhashi Tsukumo",
 		types: ["Normal", "Electric"],
 		gender: "F",
@@ -826,7 +826,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	seijakijin: {
-		num: 83,
+		num: -83,
 		name: "Seija Kijin",
 		types: ["Dark"],
 		gender: "F",
@@ -836,7 +836,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	shinmyoumarusukuna: {
-		num: 84,
+		num: -84,
 		name: "Shinmyoumaru Sukuna",
 		types: ["Steel", "Fairy"],
 		gender: "F",
@@ -846,7 +846,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	raikohorikawa: {
-		num: 85,
+		num: -85,
 		name: "Raiko Horikawa",
 		types: ["Electric"],
 		gender: "F",
@@ -856,7 +856,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	sumirekousami: {
-		num: 86,
+		num: -86,
 		name: "Sumireko Usami",
 		types: ["Psychic"],
 		gender: "F",
@@ -866,7 +866,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	seiran: {
-		num: 87,
+		num: -87,
 		name: "Seiran",
 		types: ["Steel", "Psychic"],
 		gender: "F",
@@ -876,7 +876,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	ringo: {
-		num: 88,
+		num: -88,
 		name: "Ringo",
 		types: ["Grass"],
 		gender: "F",
@@ -886,7 +886,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	doremysweet: {
-		num: 89,
+		num: -89,
 		name: "Doremy Sweet",
 		types: ["Psychic"],
 		gender: "F",
@@ -896,7 +896,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	sagumekishin: {
-		num: 90,
+		num: -90,
 		name: "Sagume Kishin",
 		types: ["Poison", "Flying"],
 		gender: "F",
@@ -906,7 +906,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	clownpiece: {
-		num: 91,
+		num: -91,
 		name: "Clownpiece",
 		types: ["Fairy", "Fire"],
 		gender: "F",
@@ -916,7 +916,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	junko: {
-		num: 92,
+		num: -92,
 		name: "Junko",
 		types: ["Normal"],
 		gender: "F",
@@ -926,7 +926,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	hecatiaotherworld: {
-		num: 93,
+		num: -93,
 		name: "Hecatia-Otherworld",
 		types: ["Dark", "Ghost"],
 		gender: "F",
@@ -936,7 +936,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	hecatiaearth: {
-		num: 94,
+		num: -94,
 		name: "Hecatia-Earth",
 		baseSpecies: "Hecatia-Otherworld",
 		forme: "Earth",
@@ -948,7 +948,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	hecatiamoon: {
-		num: 95,
+		num: -95,
 		name: "Hecatia-Moon",
 		baseSpecies: "Hecatia-Otherworld",
 		forme: "Moon",
@@ -960,7 +960,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	joonyorigami: {
-		num: 96,
+		num: -96,
 		name: "Joon Yorigami",
 		types: ["Steel", "Poison"],
 		gender: "F",
@@ -970,7 +970,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	shionyorigami: {
-		num: 97,
+		num: -97,
 		name: "Shion Yorigami",
 		types: ["Poison", "Ghost"],
 		gender: "F",
@@ -980,7 +980,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	eternitylarva: {
-		num: 98,
+		num: -98,
 		name: "Eternity Larva",
 		types: ["Bug", "Flying"],
 		gender: "F",
@@ -990,7 +990,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	nemunosakata: {
-		num: 99,
+		num: -99,
 		name: "Nemuno Sakata",
 		types: ["Grass", "Rock"],
 		gender: "F",
@@ -1000,7 +1000,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	aunnkomano: {
-		num: 100,
+		num: -100,
 		name: "Aunn Komano",
 		types: ["Rock", "Fairy"],
 		gender: "F",
@@ -1010,7 +1010,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	narumiyatadera: {
-		num: 101,
+		num: -101,
 		name: "Narumi Yatadera",
 		types: ["Ice", "Rock"],
 		gender: "F",
@@ -1020,7 +1020,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	maiteireida: {
-		num: 102,
+		num: -102,
 		name: "Mai Teireida",
 		types: ["Fighting"],
 		gender: "F",
@@ -1030,7 +1030,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	satononishida: {
-		num: 103,
+		num: -103,
 		name: "Satono Nishida",
 		types: ["Fighting"],
 		gender: "F",
@@ -1040,7 +1040,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	okinamatara: {
-		num: 104,
+		num: -104,
 		name: "Okina Matara",
 		types: ["Normal", "Dark"],
 		gender: "F",
@@ -1050,7 +1050,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	okinamataraspring: {
-		num: 104,
+		num: -104,
 		name: "Okina Matara-Spring",
 		baseSpecies: "Okina Matara",
 		forme: "Spring",
@@ -1064,7 +1064,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	okinamatarasummer: {
-		num: 104,
+		num: -104,
 		name: "Okina Matara-Summer",
 		baseSpecies: "Okina Matara",
 		forme: "Summer",
@@ -1078,7 +1078,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	okinamataraautumn: {
-		num: 104,
+		num: -104,
 		name: "Okina Matara-Autumn",
 		baseSpecies: "Okina Matara",
 		forme: "Autumn",
@@ -1092,7 +1092,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	okinamatarawinter: {
-		num: 104,
+		num: -104,
 		name: "Okina Matara-Winter",
 		baseSpecies: "Okina Matara",
 		forme: "Winter",
@@ -1106,7 +1106,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	eikaebisu: {
-		num: 105,
+		num: -105,
 		name: "Eika Ebisu",
 		types: ["Ghost", "Rock"],
 		gender: "F",
@@ -1116,7 +1116,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	urumiushizaki: {
-		num: 106,
+		num: -106,
 		name: "Urumi Ushizaki",
 		types: ["Water", "Rock"],
 		gender: "F",
@@ -1126,7 +1126,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	kutakaniwatari: {
-		num: 107,
+		num: -107,
 		name: "Kutaka Niwatari",
 		types: ["Water", "Flying"],
 		gender: "F",
@@ -1136,7 +1136,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	yachiekicchou: {
-		num: 108,
+		num: -108,
 		name: "Yachie Kicchou",
 		types: ["Dragon", "Dark"],
 		gender: "F",
@@ -1146,7 +1146,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	mayumijoutouguu: {
-		num: 109,
+		num: -109,
 		name: "Mayumi Joutouguu",
 		types: ["Ground", "Steel"],
 		gender: "F",
@@ -1156,7 +1156,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	keikihaniyasushin: {
-		num: 110,
+		num: -110,
 		name: "Keiki Haniyasushin",
 		types: ["Ground", "Electric"],
 		gender: "F",
@@ -1166,7 +1166,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	sakikurokuma: {
-		num: 111,
+		num: -111,
 		name: "Saki Kurokuma",
 		types: ["Fighting", "Flying"],
 		gender: "F",
@@ -1176,7 +1176,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	yuumatoutetsu: {
-		num: 112,
+		num: -112,
 		name: "Yuuma Toutetsu",
 		types: ["Water", "Dark"],
 		gender: "F",
@@ -1186,7 +1186,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	mikegotoukuji: {
-		num: 113,
+		num: -113,
 		name: "Mike Gotoukuji",
 		types: ["Steel"],
 		gender: "F",
@@ -1196,7 +1196,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	takaneyamashiro: {
-		num: 114,
+		num: -114,
 		name: "Takane Yamashiro",
 		types: ["Grass", "Water"],
 		gender: "F",
@@ -1206,7 +1206,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	sannyokomakusa: {
-		num: 115,
+		num: -115,
 		name: "Sannyo Komakusa",
 		types: ["Fire", "Dragon"],
 		gender: "F",
@@ -1216,7 +1216,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	misumarutamatsukuri: {
-		num: 116,
+		num: -116,
 		name: "Misumaru Tamatsukuri",
 		types: ["Rock"],
 		gender: "F",
@@ -1226,7 +1226,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	tsukasakudamaki: {
-		num: 117,
+		num: -117,
 		name: "Tsukasa Kudamaki",
 		types: ["Ghost", "Normal"],
 		gender: "F",
@@ -1236,7 +1236,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	megumuiizunamaru: {
-		num: 118,
+		num: -118,
 		name: "Megumu Iizunamaru",
 		types: ["Flying", "Psychic"],
 		gender: "F",
@@ -1246,7 +1246,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	chimatatenkyuu: {
-		num: 119,
+		num: -119,
 		name: "Chimata Tenkyuu",
 		types: ["Steel", "Flying"],
 		gender: "F",
@@ -1256,7 +1256,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	momoyohimemushi: {
-		num: 120,
+		num: -120,
 		name: "Momoyo Himemushi",
 		types: ["Bug", "Rock"],
 		gender: "F",
@@ -1266,7 +1266,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	sonbiten: {
-		num: 121,
+		num: -121,
 		name: "Son Biten",
 		types: ["Fighting"],
 		gender: "F",
@@ -1276,7 +1276,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	enokomitsugashira: {
-		num: 122,
+		num: -122,
 		name: "Enoko Mitsugashira",
 		types: ["Steel", "Dark"],
 		gender: "F",
@@ -1286,7 +1286,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	chiyaritenkajin: {
-		num: 123,
+		num: -123,
 		name: "Chiyari Tenkajin",
 		types: ["Fire", "Ghost"],
 		gender: "F",
@@ -1296,7 +1296,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	hisamiyomotsu: {
-		num: 124,
+		num: -124,
 		name: "Hisami Yomotsu",
 		types: ["Grass", "Ghost"],
 		gender: "F",
@@ -1306,7 +1306,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	zanmunippaku: {
-		num: 125,
+		num: -125,
 		name: "Zanmu Nippaku",
 		types: ["Dark"],
 		gender: "F",
@@ -1316,7 +1316,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	vivit: {
-		num: 126,
+		num: -126,
 		name: "VIVIT",
 		types: ["Steel", "Electric"],
 		gender: "F",
@@ -1326,7 +1326,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	ubamechirizuka: {
-		num: 127,
+		num: -127,
 		name: "Ubame Chirizuka",
 		types: ["Ground"],
 		gender: "F",
@@ -1336,7 +1336,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	chimihoujuu: {
-		num: 128,
+		num: -128,
 		name: "Chimi Houjuu",
 		types: ["Grass", "Dark"],
 		gender: "F",
@@ -1346,7 +1346,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	narekomichigami: {
-		num: 129,
+		num: -129,
 		name: "Nareko Michigami",
 		types: ["Ground", "Psychic"],
 		gender: "F",
@@ -1356,7 +1356,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	yuimanasama: {
-		num: 130,
+		num: -130,
 		name: "Yuiman Asama",
 		types: ["Ghost"],
 		gender: "F",
@@ -1366,7 +1366,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	watatsukinotoyohime: {
-		num: 131,
+		num: -131,
 		name: "Watatsuki no Toyohime",
 		types: ["Water"],
 		gender: "F",
@@ -1376,7 +1376,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	watatsukinoyorihime: {
-		num: 132,
+		num: -132,
 		name: "Watatsuki no Yorihime",
 		types: ["Fighting"],
 		gender: "F",
@@ -1386,7 +1386,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	ariyaiwanaga: {
-		num: 133,
+		num: -133,
 		name: "Ariya Iwanaga",
 		types: ["Rock"],
 		gender: "F",
@@ -1396,7 +1396,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		weightkg: 1,
 	},
 	ninawatari: {
-		num: 134,
+		num: -134,
 		name: "Nina Watari",
 		types: ["Water", "Electric"],
 		gender: "F",
