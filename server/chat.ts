@@ -1925,9 +1925,12 @@ export const Chat = new class {
 		for (const file of FS(dir).readdirSync()) {
 			const path = pathModule.join(dir, file);
 			if (FS(path).isDirectorySync()) {
-				depth++;
-				if (depth > MAX_PLUGIN_LOADING_DEPTH) continue;
-				this.loadPluginDirectory(path, depth);
+				if (depth + 1 > MAX_PLUGIN_LOADING_DEPTH) {
+					const reportedPath = path.includes('private') ? `private code` : path;
+					Monitor.error(`Maximum chat plugin loading depth exceeded when loading ${reportedPath}`);
+					continue;
+				}
+				this.loadPluginDirectory(path, depth + 1);
 			} else {
 				try {
 					this.loadPluginFile(path);
