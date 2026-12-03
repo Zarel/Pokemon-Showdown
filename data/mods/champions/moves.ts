@@ -705,6 +705,25 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		inherit: true,
 		isNonstandard: null,
 	},
+	orderup: {
+		inherit: true,
+		onAfterMoveSecondarySelf(pokemon, target, move) {
+			if (!pokemon.volatiles['commanded']) return;
+			const tatsugiri = pokemon.volatiles['commanded'].source;
+			if (!tatsugiri.isActive || tatsugiri.baseSpecies.baseSpecies !== 'Tatsugiri') return;
+			switch (tatsugiri.baseSpecies.forme) {
+			case 'Droopy':
+				this.boost({ def: 1 }, pokemon, pokemon);
+				break;
+			case 'Stretchy':
+				this.boost({ spe: 1 }, pokemon, pokemon);
+				break;
+			default:
+				this.boost({ atk: 1 }, pokemon, pokemon);
+				break;
+			}
+		},
+	},
 	originpulse: {
 		inherit: true,
 		isNonstandard: "Past",

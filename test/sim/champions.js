@@ -840,6 +840,30 @@ describe('Champions moves', () => {
 		});
 	});
 
+	describe('Order Up', () => {
+		it(`should not boost the user's stats if the commanding Pokémon has fainted`, () => {
+			battle = createChampionsBattle({ gameType: 'doubles' }, [[
+				{ species: 'Dondozo', moves: ['orderup', 'sleeptalk'] },
+				{ species: 'Tatsugiri', ability: 'commander', item: 'toxicorb', moves: ['sleeptalk'] },
+			], [
+				{ species: 'Wynaut', moves: ['sleeptalk'] },
+				{ species: 'Wobbuffet', moves: ['sleeptalk'] },
+			]]);
+
+			const [dondozo, tatsugiri] = battle.p1.active;
+			const wynaut = battle.p2.active[0];
+			tatsugiri.hp = 1;
+			battle.makeChoices('move orderup 2, pass', 'auto');
+			assert.statStage(dondozo, 'atk', 3);
+			battle.makeChoices('move sleeptalk, pass', 'auto');
+			assert.fainted(tatsugiri);
+
+			battle.makeChoices('move orderup 1', 'auto');
+			assert.false.fullHP(wynaut);
+			assert.statStage(dondozo, 'atk', 3);
+		});
+	});
+
 	describe('Rage Fist', () => {
 		it(`should reset its hit counter when the user switches out`, () => {
 			battle = createChampionsBattle([[
