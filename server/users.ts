@@ -390,7 +390,7 @@ export class User extends Chat.MessageContext {
 	isSysop: boolean;
 	isStaff: boolean;
 	isPublicBot: boolean;
-	isUserBot: boolean;
+	isUserBot: boolean | string;
 	lastDisconnected: number;
 	lastConnected: number;
 	foodfight?: { generatedTeam: string[], dish: string, ingredients: string[], timestamp: number };
@@ -842,7 +842,7 @@ export class User extends Chat.MessageContext {
 				this.disconnectAll();
 			} else if (userType === '10') {
 				this.autoconfirmed = userid;
-				this.isUserBot = true;
+				this.isUserBot = userid;
 				this.settings.allowLadderBots = true;
 			}
 		}
@@ -1020,7 +1020,7 @@ export class User extends Chat.MessageContext {
 			this.locked = oldUser.locked;
 		}
 		if (oldUser.autoconfirmed) this.autoconfirmed = oldUser.autoconfirmed;
-		if (oldUser.isUserBot) this.isUserBot = true;
+		if (oldUser.isUserBot) this.isUserBot = oldUser.isUserBot;
 
 		this.updateGroup(this.registered, true);
 		if (oldLocked !== this.locked || oldSemilocked !== this.semilocked) this.updateIdentity();
