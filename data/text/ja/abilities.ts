@@ -140,6 +140,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		name: null, // NEEDS TRANSLATION
 		shortDesc: null, // NEEDS TRANSLATION
 	},
+	specialorder: {
+		name: null, // NEEDS TRANSLATION
+		shortDesc: null, // NEEDS TRANSLATION
+	},
 	baddreams: {
 		name: "ナイトメア",
 		// Official flavor text: "ねむり状態の 相手に ダメージを あたえる。"
@@ -2259,6 +2263,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		// Official flavor text: "どく状態に なったとき 物理技の 威力が 上がる。"
 		desc: null, // NEEDS TRANSLATION
 		shortDesc: null, // NEEDS TRANSLATION
+		champions: {
+			desc: null, // NEEDS TRANSLATION
+			shortDesc: null, // NEEDS TRANSLATION
+		},
 	},
 	toxicchain: {
 		name: "どくのくさり",
