@@ -468,7 +468,7 @@ export interface RoomBattlePlayerOptions {
 	rating?: number;
 	inviteOnly?: boolean;
 	hidden?: boolean;
-	isBot?: boolean;
+	isBot?: boolean | string;
 	isAllowingBots?: boolean;
 }
 
@@ -897,7 +897,7 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 			p1, p2, p1score, this.room
 		);
 		for (const [i, rating] of ratings.entries()) {
-			if (rating) rating.isBot = playerIsBot[i];
+			if (rating) rating.isBot = !!playerIsBot[i];
 		}
 		void this.logBattle(score, ...ratings);
 		Chat.runHandlers('onBattleRanked', this, winnerid, ratings, [p1, p2].map(toID));

@@ -17,7 +17,7 @@ export class BattleReady {
 	readonly challengeType: ChallengeType;
 	readonly time: number;
 	readonly custom?: 'suspect';
-	readonly isBot: boolean;
+	readonly isBot: boolean | string | undefined;
 	readonly allowBots: boolean;
 	constructor(
 		userid: ID,
@@ -26,7 +26,7 @@ export class BattleReady {
 		rating = 0,
 		challengeType: ChallengeType = 'challenge',
 		custom?: 'suspect',
-		isBot = false,
+		isBot: string | boolean | undefined = false,
 		allowBots = false,
 	) {
 		this.userid = userid;
