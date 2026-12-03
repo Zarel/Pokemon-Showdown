@@ -1,4 +1,8 @@
 export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTable = {
+	auraguard: {
+		inherit: true,
+		isNonstandard: "Future",
+	},
 	flashfire: {
 		inherit: true,
 		onEnd(pokemon) {
@@ -19,6 +23,10 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 				}
 			},
 		},
+	},
+	specialorder: {
+		inherit: true,
+		isNonstandard: "Future",
 	},
 	stalwart: {
 		inherit: true,
