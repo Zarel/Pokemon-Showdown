@@ -1,6 +1,6 @@
 import { RandomTeams } from '../gen9/teams';
 
-export class RandomReset extends RandomTeams {
+export class RandomTouhou extends RandomTeams {
 	override randomSet(
 		s: string | Species,
 		teamDetails: RandomTeamsTypes.TeamDetails = {},
@@ -135,7 +135,7 @@ export class RandomReset extends RandomTeams {
 
 	override randomSets: { [species: string]: RandomTeamsTypes.RandomSpeciesData } = require('./random-sets.json');
 
-	randomResetTeam() {
+	randomTouhouTeam() {
 		this.enforceNoDirectCustomBanlistChanges();
 
 		const seed = this.prng.getSeed();
@@ -172,12 +172,6 @@ export class RandomReset extends RandomTeams {
 
 			// Limit to one of each species (Species Clause)
 			if (baseFormes[species.baseSpecies]) continue;
-
-			// Treat Ogerpon formes and Terapagos like the Tera Blast user role; reject if team has one already
-			if (['ogerpon', 'ogerponhearthflame', 'terapagos'].includes(species.id) && teamDetails.teraBlast) continue;
-
-			// Illusion shouldn't be on the last slot
-			if (species.baseSpecies === 'Entophasm' && pokemon.length >= (this.maxTeamSize - 1)) continue;
 
 			const types = species.types;
 			const typeCombo = types.slice().sort().join();
@@ -234,4 +228,4 @@ export class RandomReset extends RandomTeams {
 	};
 }
 
-export default RandomReset;
+export default RandomTouhou;
