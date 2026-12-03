@@ -842,7 +842,7 @@ export class User extends Chat.MessageContext {
 				this.disconnectAll();
 			} else if (userType === '10') {
 				this.autoconfirmed = userid;
-				this.isUserBot = userid;
+				this.isUserBot = `#${userid}`;
 				this.settings.allowLadderBots = true;
 			}
 		}
