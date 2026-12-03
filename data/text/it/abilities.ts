@@ -1925,6 +1925,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: null, // NEEDS TRANSLATION
 		shortDesc: null, // NEEDS TRANSLATION
 	},
+	specialorder: {
+		name: null, // NEEDS TRANSLATION
+		shortDesc: null, // NEEDS TRANSLATION
+	},
 	spicyspray: {
 		name: "Spargipiccante",
 		shortDesc: null, // NEEDS TRANSLATION
@@ -2234,6 +2238,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		// Official flavor text: "Se il Pokémon è avvelenato, la potenza delle sue mosse fisiche aumenta."
 		desc: null, // NEEDS TRANSLATION
 		shortDesc: null, // NEEDS TRANSLATION
+		champions: {
+			desc: null, // NEEDS TRANSLATION
+			shortDesc: null, // NEEDS TRANSLATION
+		},
 	},
 	toxicchain: {
 		name: "Catena Tossica",

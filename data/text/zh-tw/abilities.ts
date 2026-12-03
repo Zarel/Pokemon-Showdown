@@ -1935,6 +1935,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: null, // NEEDS TRANSLATION
 		shortDesc: null, // NEEDS TRANSLATION
 	},
+	specialorder: {
+		name: null, // NEEDS TRANSLATION
+		shortDesc: null, // NEEDS TRANSLATION
+	},
 	spicyspray: {
 		name: "辣椒噴發",
 		shortDesc: null, // NEEDS TRANSLATION
@@ -2244,6 +2248,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		// Official flavor text: "陷入中毒狀態時， 物理招式的威力會提高。"
 		desc: null, // NEEDS TRANSLATION
 		shortDesc: null, // NEEDS TRANSLATION
+		champions: {
+			desc: null, // NEEDS TRANSLATION
+			shortDesc: null, // NEEDS TRANSLATION
+		},
 	},
 	toxicchain: {
 		name: "毒鎖鏈",

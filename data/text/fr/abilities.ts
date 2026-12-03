@@ -1937,6 +1937,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: null, // NEEDS TRANSLATION
 		shortDesc: null, // NEEDS TRANSLATION
 	},
+	specialorder: {
+		name: null, // NEEDS TRANSLATION
+		shortDesc: null, // NEEDS TRANSLATION
+	},
 	spicyspray: {
 		name: "Habanéruption",
 		shortDesc: null, // NEEDS TRANSLATION
@@ -2249,6 +2253,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		// Official flavor text: "Augmente la puissance des capacités physiques quand le Pokémon est empoisonné."
 		desc: null, // NEEDS TRANSLATION
 		shortDesc: null, // NEEDS TRANSLATION
+		champions: {
+			desc: null, // NEEDS TRANSLATION
+			shortDesc: null, // NEEDS TRANSLATION
+		},
 	},
 	toxicchain: {
 		name: "Chaîne Toxique",
