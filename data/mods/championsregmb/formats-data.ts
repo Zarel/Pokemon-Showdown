@@ -299,7 +299,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	wigglytuff: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	zubat: {
@@ -378,15 +378,15 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	persian: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	persianalola: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	perrserker: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	psyduck: {
@@ -561,7 +561,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	farfetchd: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	farfetchdgalar: {
@@ -569,7 +569,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	sirfetchd: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	doduo: {
@@ -812,7 +812,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	mrmime: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	mrmimegalar: {
@@ -951,7 +951,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	porygonz: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	omanyte: {
@@ -1772,7 +1772,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	swalot: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	carvanha: {
@@ -1811,7 +1811,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	grumpig: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	spinda: {
@@ -1827,7 +1827,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	flygon: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	cacnea: {
@@ -1849,11 +1849,11 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "UU",
 	},
 	zangoose: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	seviper: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	lunatone: {
@@ -1921,7 +1921,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 	castformsnowy: {
 	},
 	kecleon: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	shuppet: {
@@ -1967,7 +1967,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "RU",
 	},
 	absolmegaz: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	snorunt: {
@@ -2027,11 +2027,11 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	salamence: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	salamencemega: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	beldum: {
@@ -2049,31 +2049,31 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "OU",
 	},
 	regirock: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	regice: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	registeel: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	latias: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	latiasmega: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	latios: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	latiosmega: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	kyogre: {
@@ -2331,7 +2331,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "(OU)",
 	},
 	garchompmegaz: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	riolu: {
@@ -2345,7 +2345,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Uber",
 	},
 	lucariomegaz: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	hippopotas: {
@@ -2439,7 +2439,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	heatran: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	heatranmega: {
@@ -2447,7 +2447,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	regigigas: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	giratina: {
@@ -3073,7 +3073,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "RU",
 	},
 	cryogonal: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	shelmet: {
@@ -3171,15 +3171,15 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "OU",
 	},
 	cobalion: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	terrakion: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	virizion: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	tornadus: {
@@ -3301,7 +3301,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	greninjabond: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	greninjamega: {
@@ -3368,7 +3368,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	gogoat: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	pancham: {
@@ -3837,7 +3837,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	golisopod: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	golisopodmega: {
@@ -4130,7 +4130,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	rillaboom: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	rillaboomgmax: {
@@ -4146,7 +4146,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	cinderace: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	cinderacegmax: {
@@ -4162,7 +4162,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	inteleon: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	inteleongmax: {
@@ -4213,7 +4213,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	thievul: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	gossifleur: {
@@ -4318,11 +4318,11 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	toxtricity: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	toxtricitylowkey: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 	},
 	toxtricitygmax: {
 		isNonstandard: "Past",
@@ -4347,7 +4347,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	grapploct: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	sinistea: {
@@ -4408,7 +4408,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "RU",
 	},
 	pincurchin: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	snom: {
@@ -4428,11 +4428,11 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	indeedee: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	indeedeef: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	morpeko: {
@@ -4537,11 +4537,11 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		isNonstandard: "Past",
 	},
 	regieleki: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	regidrago: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	glastrier: {
@@ -4664,7 +4664,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	dondozo: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	veluza: {
@@ -4687,7 +4687,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	arboliva: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	capsakid: {
@@ -4742,7 +4742,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	baxcalibur: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	baxcaliburmega: {
@@ -4750,14 +4750,14 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	tatsugiri: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	tatsugiridroopy: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 	},
 	tatsugiristretchy: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 	},
 	tatsugiricurlymega: {
 		isNonstandard: "Future",
@@ -4784,7 +4784,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	pawmot: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	wattrel: {
@@ -4800,20 +4800,20 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	squawkabilly: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	squawkabillyblue: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 	},
 	squawkabillyyellow: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 	},
 	squawkabillywhite: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 	},
 	flamigo: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	klawf: {
@@ -4846,7 +4846,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	grafaiai: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	fidough: {
@@ -4862,7 +4862,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "Illegal",
 	},
 	mabosstiff: {
-		isNonstandard: "Past",
+		isNonstandard: "Future",
 		tier: "Illegal",
 	},
 	bramblin: {

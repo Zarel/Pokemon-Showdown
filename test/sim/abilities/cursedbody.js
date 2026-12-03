@@ -17,6 +17,6 @@ describe(`Cursed Body`, () => {
 			{ species: 'kommoo', item: 'kommoniumz', moves: ['clangingscales', 'sleeptalk'] },
 		]]);
 		battle.makeChoices('move sleeptalk', 'move clangingscales zmove');
-		assert(battle.log.some(line => line.includes('Cursed Body')));
+		assert.log(battle, 'Cursed Body');
 	});
 });

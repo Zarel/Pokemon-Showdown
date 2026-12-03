@@ -34,7 +34,7 @@ describe(`Baton Pass`, () => {
 			{ species: 'pichu', moves: ['swordsdance'] },
 		]]);
 		battle.makeChoices();
-		assert(battle.log.some(line => line.startsWith('|-fail')));
+		assert.log(battle, '|-fail');
 
 		battle = common.createBattle({ gameType: 'doubles' }, [[
 			{ species: 'wynaut', moves: ['batonpass'] },
@@ -44,6 +44,6 @@ describe(`Baton Pass`, () => {
 			{ species: 'pichu', moves: ['swordsdance'] },
 		]]);
 		battle.makeChoices();
-		assert(battle.log.some(line => line.startsWith('|-fail')));
+		assert.log(battle, '|-fail');
 	});
 });

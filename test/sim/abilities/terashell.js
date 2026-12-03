@@ -54,7 +54,7 @@ describe('Tera Shell', () => {
 		battle.makeChoices();
 		assert.bounded(terapagos.maxhp - terapagos.hp, [36, 42]);
 
-		assert(!battle.getDebugLog().includes('Tera Shell'), `Tera Shell should not have activated`);
+		assert.false.log(battle, 'Tera Shell', `Tera Shell should not have activated`);
 	});
 
 	// kinda confirmed here: https://youtu.be/-nerhfXrmCM?si=hLzfrfzVDdfNFMbv&t=314

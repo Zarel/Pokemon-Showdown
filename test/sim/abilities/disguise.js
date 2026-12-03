@@ -97,7 +97,7 @@ describe('Disguise', () => {
 			{ species: 'Cryogonal', ability: 'noguard', moves: ['frostbreath'] },
 		]]);
 		battle.makeChoices();
-		assert(battle.log.every(line => !line.startsWith('|-crit')));
+		assert.false.log(battle, '|-crit');
 	});
 
 	it(`should not work while Transformed`, () => {

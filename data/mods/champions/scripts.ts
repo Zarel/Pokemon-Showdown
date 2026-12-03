@@ -41,6 +41,97 @@ export const Scripts: ModdedBattleScriptsData = {
 	calculatePP(move, ppUps) {
 		return move.noPPBoosts ? move.pp : (move.pp / 5 + 1) * 4;
 	},
+	// Redirect moves that target a commanding Pokemon
+	getTarget(pokemon: Pokemon, move: string | Move, targetLoc: number, originalTarget?: Pokemon) {
+		move = this.dex.moves.get(move);
+
+		let tracksTarget = move.tracksTarget;
+		// Stalwart sets trackTarget in ModifyMove, but ModifyMove happens after getTarget, so
+		// we need to manually check for Stalwart here
+		if (pokemon.hasAbility(['stalwart', 'propellertail'])) tracksTarget = true;
+		if (tracksTarget && originalTarget && originalTarget.isActive && !originalTarget.volatiles['commanding']) {
+			// smart-tracking move's original target is on the field: target it
+			return originalTarget;
+		}
+
+		// banning Dragon Darts from directly targeting itself is done in side.ts, but
+		// Dragon Darts can target itself if Ally Switch is used afterwards
+		if (move.smartTarget) {
+			const curTarget = pokemon.getAtLoc(targetLoc);
+			return curTarget && !curTarget.fainted && !curTarget.volatiles['commanding'] ?
+				curTarget : this.getRandomTarget(pokemon, move);
+		}
+
+		// Fails if the target is the user and the move can't target its own position
+		const selfLoc = pokemon.getLocOf(pokemon);
+		if (
+			['adjacentAlly', 'any', 'normal'].includes(move.target) && targetLoc === selfLoc &&
+			!pokemon.volatiles['twoturnmove'] && !pokemon.volatiles['iceball'] && !pokemon.volatiles['rollout']
+		) {
+			return move.flags['futuremove'] ? pokemon : null;
+		}
+		if (move.target !== 'randomNormal' && this.validTargetLoc(targetLoc, pokemon, move.target)) {
+			const target = pokemon.getAtLoc(targetLoc);
+			if (target?.fainted || target?.volatiles['commanding']) {
+				if (this.gameType === 'freeforall') {
+					// Target is a fainted opponent in a free-for-all battle; attack shouldn't retarget
+					return target;
+				}
+				if (target.isAlly(pokemon)) {
+					if (move.target === 'adjacentAllyOrSelf' && this.gen !== 5) {
+						return pokemon;
+					}
+					// Target is a fainted ally: attack shouldn't retarget
+					return target;
+				}
+			}
+			if (target && !target.fainted && !target.volatiles['commanding']) {
+				// Target is unfainted: use selected target location
+				return target;
+			}
+
+			// Chosen target not valid,
+			// retarget randomly with getRandomTarget
+		}
+		return this.getRandomTarget(pokemon, move);
+	},
+	// Redirect moves that target a commanding Pokemon
+	getRandomTarget(pokemon: Pokemon, move: string | Move) {
+		// A move was used without a chosen target
+
+		// For instance: Metronome chooses Ice Beam. Since the user didn't
+		// choose a target when choosing Metronome, Ice Beam's target must
+		// be chosen randomly.
+
+		// The target is chosen randomly from possible targets, EXCEPT that
+		// moves that can target either allies or foes will only target foes
+		// when used without an explicit target.
+
+		move = this.dex.moves.get(move);
+		if (['self', 'all', 'allySide', 'allyTeam', 'adjacentAllyOrSelf'].includes(move.target)) {
+			return pokemon;
+		} else if (move.target === 'adjacentAlly') {
+			if (this.gameType === 'singles') return null;
+			const adjacentAllies = pokemon.adjacentAllies();
+			return adjacentAllies.length ? this.sample(adjacentAllies) : null;
+		}
+		if (this.gameType === 'singles') return pokemon.side.foe.active[0];
+
+		if (this.activePerHalf > 2) {
+			if (move.target === 'adjacentFoe' || move.target === 'normal' || move.target === 'randomNormal') {
+				// even if a move can target an ally, auto-resolution will never make it target an ally
+				// i.e. if both your opponents faint before you use Flamethrower, it will fail instead of targeting your ally
+				const adjacentFoes = pokemon.adjacentFoes().filter(foe => !foe.volatiles['commanding']);
+				if (adjacentFoes.length) return this.sample(adjacentFoes);
+				// no valid target at all, return slot directly across for any possible redirection
+				return pokemon.side.foe.active[pokemon.side.foe.active.length - 1 - pokemon.position];
+			}
+		}
+
+		const foes = pokemon.side.foes();
+		if (!foes.length) return pokemon.side.foe.active[0];
+		return this.sample(foes.filter(foe => !foe.volatiles['commanding']));
+	},
 	pokemon: {
 		// Remove Trick Room underflow
 		getActionSpeed() {

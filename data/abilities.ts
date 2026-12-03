@@ -4464,6 +4464,16 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		rating: 4.5,
 		num: 3,
 	},
+	specialorder: {
+		isNonstandard: "Future",
+		onStart(pokemon) {
+			this.boost({ spa: 1 }, pokemon);
+		},
+		flags: {},
+		name: "Special Order",
+		rating: 4,
+		num: 320,
+	},
 	spicyspray: {
 		isNonstandard: "Future",
 		onDamagingHit(damage, target, source, move) {

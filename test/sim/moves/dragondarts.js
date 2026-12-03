@@ -54,7 +54,7 @@ describe('Dragon Darts', () => {
 		});
 
 		battle.makeChoices();
-		assert.false(battle.log.includes('|-miss|p1a: Ninjask|p2a: Mew'));
+		assert.false.log(battle, '|-miss|p1a: Ninjask|p2a: Mew');
 		assert.statStage(ninjask, 'spe', 2);
 		assert.statStage(wynaut, 'def', 0);
 		assert.statStage(mew, 'def', 0);
@@ -222,6 +222,6 @@ describe('Dragon Darts', () => {
 		battle.p2.active[1].faint();
 		battle.makeChoices('move dragondarts 1, move celebrate', 'move celebrate, move celebrate');
 
-		assert(battle.log.includes(`|-fail|p1a: Dragapult`));
+		assert.log(battle, `|-fail|p1a: Dragapult`);
 	});
 });

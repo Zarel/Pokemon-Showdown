@@ -20,7 +20,7 @@ describe('Illusion', () => {
 
 		battle.makeChoices('move sleeptalk', 'auto');
 		battle.makeChoices('switch 2', 'auto');
-		assert(battle.log.every(line => !line.includes('|-end|p1a: Zoroark|Illusion')));
+		assert.false.log(battle, '|-end|p1a: Zoroark|Illusion');
 	});
 
 	for (const disguised of [true, false]) {
@@ -46,11 +46,11 @@ describe('Illusion', () => {
 			assert.equal(pokemon.details, 'Kyogre');
 			assert.false(pokemon.formeRegression);
 			if (disguised) {
-				assert(battle.log.includes('|faint|p1a: Carnivine'));
-				assert(battle.log.every(line => !line.includes('Secret')));
+				assert.log(battle, '|faint|p1a: Carnivine');
+				assert.false.log(battle, 'Secret');
 				assert(battle.log.every(line => !line.startsWith('|detailschange|') || !line.endsWith('|[silent]')));
 			} else {
-				assert(battle.log.includes('|detailschange|p1: Secret|Kyogre|[silent]'));
+				assert.log(battle, '|detailschange|p1: Secret|Kyogre|[silent]');
 			}
 		});
 	}
@@ -64,7 +64,7 @@ describe('Illusion', () => {
 		]]);
 
 		battle.makeChoices('move sleeptalk dynamax', 'auto');
-		assert(battle.log.every(line => !line.includes('|-end|p1a: Zoroark|Illusion')));
+		assert.false.log(battle, '|-end|p1a: Zoroark|Illusion');
 	});
 
 	it(`should prevent the user from Dynamaxed when Illusioning as a Pokemon that cannot Dynamax`, () => {
@@ -87,7 +87,7 @@ describe('Illusion', () => {
 		]]);
 
 		battle.makeChoices('move machpunch dynamax', 'auto');
-		assert(battle.log.some(line => line.includes('|-end|p1a: Zoroark|Illusion')));
+		assert.log(battle, '|-end|p1a: Zoroark|Illusion');
 	});
 
 	it(`should Illusion as the regular Dynamax version of G-Max Pokemon while Dynamaxed`, () => {
@@ -99,7 +99,7 @@ describe('Illusion', () => {
 		]]);
 
 		battle.makeChoices('move sleeptalk dynamax', 'auto');
-		assert(battle.log.every(line => !line.includes('Gmax')));
+		assert.false.log(battle, 'Gmax');
 	});
 
 	it(`should instantly wear off before using a Z-move`, () => {
@@ -111,6 +111,6 @@ describe('Illusion', () => {
 		]]);
 
 		battle.makeChoices('move machpunch zmove', 'auto');
-		assert(battle.log.some(line => line.includes('|-end|p1a: Zoroark|Illusion')));
+		assert.log(battle, '|-end|p1a: Zoroark|Illusion');
 	});
 });

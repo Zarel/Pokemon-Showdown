@@ -31,7 +31,7 @@ describe('Protean', () => {
 
 		battle.makeChoices();
 		const wynaut = battle.p1.active[0];
-		assert(battle.log.every(line => !line.includes('|Normal|')), `It should not temporarily become Normal-type`);
+		assert.false.log(battle, '|Normal|', `It should not temporarily become Normal-type`);
 		assert(wynaut.hasType('Fire'));
 	});
 

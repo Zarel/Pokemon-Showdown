@@ -1925,6 +1925,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: null, // NEEDS TRANSLATION
 		shortDesc: null, // NEEDS TRANSLATION
 	},
+	specialorder: {
+		name: null, // NEEDS TRANSLATION
+		shortDesc: null, // NEEDS TRANSLATION
+	},
 	spicyspray: {
 		name: "하바네로분출",
 		shortDesc: null, // NEEDS TRANSLATION
@@ -2234,6 +2238,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		// Official flavor text: "독 상태가 되었을 때 물리 기술의 위력이 올라간다."
 		desc: null, // NEEDS TRANSLATION
 		shortDesc: null, // NEEDS TRANSLATION
+		champions: {
+			desc: null, // NEEDS TRANSLATION
+			shortDesc: null, // NEEDS TRANSLATION
+		},
 	},
 	toxicchain: {
 		name: "독사슬",

@@ -168,7 +168,7 @@ describe('Neutralizing Gas', () => {
 		]]);
 
 		battle.makeChoices('auto', 'switch 2');
-		assert(battle.log.some(line => line.includes('|-end|p1a: Zoroark|Illusion')));
+		assert.log(battle, '|-end|p1a: Zoroark|Illusion');
 	});
 
 	it(`should cause Slow Start to instantly wear off/restart when Neutralizing Gas leaves/enters the field`, () => {
@@ -261,7 +261,7 @@ describe('Neutralizing Gas', () => {
 		]]);
 
 		battle.makeChoices('move sleeptalk', 'switch 2');
-		assert(battle.log.every(line => !line.startsWith('|-end')));
+		assert.false.log(battle, '|-end');
 		assert.statStage(battle.p2.active[0], 'atk', 0);
 	});
 
@@ -418,11 +418,10 @@ describe('Neutralizing Gas', () => {
 
 			battle.makeChoices('auto', 'move sleeptalk, switch 3');
 
-			const log = battle.getDebugLog();
-			const pressureIndex = log.indexOf('|-ability|p1b: Eternatus|Pressure');
-			const unnerveIndex = log.indexOf('|-ability|p2a: Rookidee|Unnerve');
-			assert(unnerveIndex > 0, 'Unnerve should have an activation message');
-			assert(pressureIndex < unnerveIndex, 'Faster Pressure should activate before slower Unnerve');
+			assert.logOrder(battle, [
+				'|-ability|p1b: Eternatus|Pressure',
+				'|-ability|p2a: Rookidee|Unnerve',
+			]);
 		});
 	});
 });

@@ -175,9 +175,7 @@ describe('Transform', () => {
 			{ species: 'roggenrola', ability: 'sturdy', moves: ['sleeptalk'] },
 		]]);
 		battle.makeChoices();
-		const log = battle.getDebugLog();
-		const abilityAnnounceIndex = log.indexOf('|-endability|');
-		assert.equal(abilityAnnounceIndex, -1, `It should not announce the user's ability was suppressed.`);
+		assert.false.log(battle, '|-endability|', `It should not announce the user's ability was suppressed.`);
 	});
 
 	describe('[Gen 9]', () => {
@@ -321,7 +319,7 @@ describe('Transform', () => {
 			]]);
 			battle.makeChoices('move transform', 'move lick');
 
-			assert(battle.log.every(line => !line.startsWith('|-endability|')));
+			assert.false.log(battle, '|-endability|');
 		});
 
 		it(`should copy the target's boosted stats`, () => {
@@ -433,7 +431,7 @@ describe('Transform', () => {
 			battle.p2.active[0].modifiedStats.spe += 1; // Make Poliwag act first
 			battle.makeChoices('move fight', 'move fireblast');
 			// Mew uses Transform while the opponent expects it to use Ice Beam
-			assert(battle.log.some(line => line.includes('Desync Clause Mod activated')));
+			assert.log(battle, 'Desync Clause Mod activated');
 			assert(battle.log.slice(-5).some(line => line.includes('|move|p1a: Mew|Transform|p2a: Poliwag')));
 		});
 	});

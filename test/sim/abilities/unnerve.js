@@ -59,8 +59,7 @@ describe(`Unnerve`, () => {
 			battle.makeChoices(); // "KO" Wynaut
 			battle.choose('p1', 'switch aggron');
 			battle.makeChoices('switch wynaut', 'move quickattack');
-			const dazzlingIndex = battle.getDebugLog().indexOf('ability: Dazzling');
-			assert(dazzlingIndex > 0, `Undead Dazzling should have still blocked Quick Attack`);
+			assert.log(battle, 'ability: Dazzling', `Undead Dazzling should have still blocked Quick Attack`);
 		});
 
 		it(`should allow the undead Pokemon to choose to switch, but the turn will be skipped`, () => {

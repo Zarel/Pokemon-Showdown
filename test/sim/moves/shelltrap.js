@@ -40,7 +40,7 @@ describe('Shell Trap', () => {
 			{ species: 'Magikarp', item: 'normaliumz', moves: ['flail'] },
 		]]);
 		battle.makeChoices('move shelltrap', 'move flail zmove');
-		assert(battle.log.some(line => line.includes('|Shell Trap|')));
+		assert.log(battle, '|Shell Trap|');
 	});
 
 	it('should not Max if hit by a Max move', () => {
@@ -50,6 +50,6 @@ describe('Shell Trap', () => {
 			{ species: 'Magikarp', moves: ['flail'] },
 		]]);
 		battle.makeChoices('move shelltrap', 'move flail dynamax');
-		assert(battle.log.some(line => line.includes('|Shell Trap|')));
+		assert.log(battle, '|Shell Trap|');
 	});
 });

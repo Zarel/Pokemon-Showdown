@@ -73,7 +73,7 @@ describe('Healing Wish', () => {
 			{ species: 'pichu', moves: ['swordsdance'] },
 		]]);
 		battle.makeChoices();
-		assert(battle.log.some(line => line.startsWith('|-fail')));
+		assert.log(battle, '|-fail');
 		assert.false.fainted(battle.p1.active[0]);
 
 		battle = common.createBattle({ gameType: 'doubles' }, [[
@@ -84,7 +84,7 @@ describe('Healing Wish', () => {
 			{ species: 'pichu', moves: ['swordsdance'] },
 		]]);
 		battle.makeChoices();
-		assert(battle.log.some(line => line.startsWith('|-fail')));
+		assert.log(battle, '|-fail');
 		assert.false.fainted(battle.p1.active[0]);
 	});
 
@@ -99,7 +99,7 @@ describe('Healing Wish', () => {
 		const wynaut = battle.p1.active[1];
 		battle.makeChoices();
 		battle.makeChoices('move swordsdance, move allyswitch', 'move swordsdance, move swordsdance');
-		assert(battle.log.some(line => line.startsWith('|-fail')));
+		assert.log(battle, '|-fail');
 		assert.false.fullHP(wynaut);
 	});
 

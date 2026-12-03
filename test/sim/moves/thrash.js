@@ -21,7 +21,7 @@ describe('Thrash [Gen 1]', () => {
 		assert.equal(nidoking.volatiles['lockedmove'].time, 2);
 		battle.makeChoices();
 		battle.makeChoices();
-		assert(battle.log.includes('|-start|p1a: Nidoking|confusion|[silent]'));
+		assert.log(battle, '|-start|p1a: Nidoking|confusion|[silent]');
 		assert(!nidoking.volatiles['lockedmove']);
 		assert(nidoking.volatiles['confusion']);
 	});
@@ -38,7 +38,7 @@ describe('Thrash [Gen 1]', () => {
 		battle.makeChoices();
 		battle.makeChoices();
 		battle.makeChoices();
-		assert(battle.log.includes('|-start|p1a: Nidoking|confusion|[silent]'));
+		assert.log(battle, '|-start|p1a: Nidoking|confusion|[silent]');
 		assert(!nidoking.volatiles['lockedmove']);
 		assert(nidoking.volatiles['confusion']);
 	});
@@ -116,6 +116,6 @@ describe('Thrash [Gen 1]', () => {
 		assert.equal(nidoking.volatiles['lockedmove'].accuracy, 168);
 		battle.makeChoices();
 		assert.equal(nidoking.volatiles['lockedmove'].accuracy, 84);
-		assert(battle.log.some(line => line.includes('-miss|p1a: Nidoking')));
+		assert.log(battle, '-miss|p1a: Nidoking');
 	});
 });

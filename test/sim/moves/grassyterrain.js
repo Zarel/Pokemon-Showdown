@@ -103,12 +103,11 @@ describe('Grassy Terrain', () => {
 		]]);
 
 		battle.makeChoices();
-		const log = battle.getDebugLog();
-		const zamGrassyIndex = log.indexOf('|-heal|p2a: Alakazam|166/251|[from] Grassy Terrain');
-		const rillaGrassyIndex = log.indexOf('|-heal|p1a: Rillaboom|262/341|[from] Grassy Terrain');
-		const rillaLeftoversIndex = log.indexOf('|-heal|p1a: Rillaboom|283/341|[from] item: Leftovers');
-		assert(zamGrassyIndex < rillaGrassyIndex, 'Alakazam should heal from Grassy Terrain before Rillaboom');
-		assert(rillaGrassyIndex < rillaLeftoversIndex, 'Rillaboom should heal from Grassy Terrain before Leftovers');
+		assert.logOrder(battle, [
+			'|-heal|p2a: Alakazam|166/251|[from] Grassy Terrain',
+			'|-heal|p1a: Rillaboom|262/341|[from] Grassy Terrain',
+			'|-heal|p1a: Rillaboom|283/341|[from] item: Leftovers',
+		]);
 	});
 
 	it(`should only decrement turn count when being set before it would decrement in the end-of-turn effects`, () => {

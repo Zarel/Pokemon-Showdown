@@ -79,7 +79,7 @@ describe('Dancer', () => {
 		assert.holdsItem(wynaut, `Persim Berry should not be consumed, because Dancer did not activate`);
 
 		battle.makeChoices('auto', 'move teeterdance, move sleeptalk');
-		assert(battle.log.some(line => line.includes('Dancer')));
+		assert.log(battle, 'Dancer');
 	});
 
 	it(`should not copy a Dance move that failed for other reasons`, () => {
@@ -116,7 +116,7 @@ describe('Dancer', () => {
 
 		battle.makeChoices(); // miss on initial use
 		battle.makeChoices(); // miss into semi-invulnerability
-		assert.false(battle.log.some(line => line.includes('Dancer')));
+		assert.false.log(battle, 'Dancer');
 	});
 
 	it('should copy a move that hit, but did 0 damage', () => {
@@ -137,7 +137,7 @@ describe('Dancer', () => {
 			{ species: 'oricorio', ability: 'dancer', level: 1, moves: ['sleeptalk'] },
 		]]);
 		battle.makeChoices();
-		assert(!battle.log.includes('|-activate|p2: Oricorio|ability: Dancer'));
+		assert.false.log(battle, '|-activate|p2: Oricorio|ability: Dancer');
 	});
 
 	it('should target the user of a Dance move unless it was an ally attacking an opponent', () => {
