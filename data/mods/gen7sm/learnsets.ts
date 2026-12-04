@@ -37463,6 +37463,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			whirlpool: ["4M"],
 		},
 	},
+	gastrodoneast: {},
 	drifloon: {
 		inherit: true,
 		learnset: {
@@ -55361,6 +55362,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			worryseed: ["7L11", "6T", "6L11"],
 		},
 	},
+	pumpkaboosuper: {},
 	gourgeist: {
 		inherit: true,
 		learnset: {
@@ -55429,6 +55431,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			worryseed: ["7L11", "6T", "6L11"],
 		},
 	},
+	gourgeistsuper: {},
 	bergmite: {
 		inherit: true,
 		learnset: {

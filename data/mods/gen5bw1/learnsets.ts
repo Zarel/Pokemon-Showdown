@@ -32851,10 +32851,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			whirlpool: ["4M"],
 		},
 	},
-	gastrodoneast: {
-		inherit: true,
-		learnset: {},
-	},
+	gastrodoneast: {},
 	drifloon: {
 		inherit: true,
 		learnset: {

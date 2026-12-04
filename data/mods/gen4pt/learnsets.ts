@@ -29433,10 +29433,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			waterpulse: ["4M", "4L1"],
 		},
 	},
-	gastrodoneast: {
-		inherit: true,
-		learnset: {},
-	},
+	gastrodoneast: {},
 	drifloon: {
 		inherit: true,
 		learnset: {

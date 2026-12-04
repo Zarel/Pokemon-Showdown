@@ -13571,6 +13571,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			willowisp: ["9M"],
 		},
 	},
+	gourgeistsuper: {},
 	bergmite: {
 		learnset: {
 			bite: ["9L21"],
