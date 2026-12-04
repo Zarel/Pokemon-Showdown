@@ -28,7 +28,7 @@ describe('Imprison', () => {
 		battle.makeChoices('auto', 'switch 2');
 		battle.makeChoices('auto', 'move calmmind');
 		// Imprison should cause Struggle if all moves match
-		assert(battle.log.some(line => line === '|-activate|p2a: Kadabra|move: Struggle'));
+		assert.log(battle, '|-activate|p2a: Kadabra|move: Struggle');
 
 		// Imprison is not passed by Baton Pass
 		battle.makeChoices('move batonpass', 'auto');
@@ -143,7 +143,7 @@ describe('Maybe locked and maybe disabled', () => {
 			assert(request.maybeLocked);
 			assert(request.moves.every(move => !move.disabled));
 			battle.makeChoices('auto', 'move sleeptalk');
-			assert(battle.log.some(line => line === '|-activate|p2a: Abra|move: Struggle'));
+			assert.log(battle, '|-activate|p2a: Abra|move: Struggle');
 		});
 
 		it(`should not allow the user to cancel a move`, () => {
@@ -271,7 +271,7 @@ describe('Maybe locked and maybe disabled', () => {
 			assert(battle.p2.choice.cantUndo);
 			assert.cantUndo(() => battle.undoChoice('p2'));
 			battle.choose('p1', 'auto');
-			assert(battle.log.some(line => line === '|-activate|p2b: Abra|move: Struggle'));
+			assert.log(battle, '|-activate|p2b: Abra|move: Struggle');
 		});
 
 		it(`should allow the user to cancel a non-disabled move`, () => {
@@ -317,7 +317,7 @@ describe('Maybe locked and maybe disabled', () => {
 			assert(battle.p2.choice.cantUndo);
 			assert.cantUndo(() => battle.undoChoice('p2'));
 			battle.choose('p1', 'auto');
-			assert(battle.log.some(line => line === '|-activate|p2b: Abra|move: Struggle'));
+			assert.log(battle, '|-activate|p2b: Abra|move: Struggle');
 		});
 
 		it(`Test Fight should reveal disabled moves`, () => {

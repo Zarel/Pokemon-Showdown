@@ -37,14 +37,14 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	flatrules: {
 		effectType: 'ValidatorRule',
 		name: 'Flat Rules',
-		desc: "The in-game Flat Rules: Adjust Level Down 50, Species Clause, Item Clause = 1, -Mythical, -Restricted Legendary, Bring 6 Pick 3-6 depending on game type.",
+		desc: "Enforces in-game Flat Rules: Adjust Level Down 50, Species Clause, Item Clause = 1, -Mythical, -Restricted Legendary, Bring 6 Pick 3-6 depending on game type",
 		ruleset: ['Obtainable', 'Team Preview', 'Species Clause', 'Nickname Clause', 'Item Clause = 1', 'Adjust Level Down = 50', 'Picked Team Size = Auto', 'Cancel Mod'],
 		banlist: ['Mythical', 'Restricted Legendary', 'Greninja-Bond'],
 	},
 	limittworestricted: {
 		effectType: 'ValidatorRule',
 		name: 'Limit Two Restricted',
-		desc: "Limit two restricted Pokémon (flagged with * in the rules list)",
+		desc: "Allows a team to have up to two Restricted Legendary Pokemon",
 		onValidateTeam(team) {
 			const restrictedSpecies = [];
 			for (const set of team) {
@@ -52,14 +52,14 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				if (this.ruleTable.isRestrictedSpecies(species)) restrictedSpecies.push(species.name);
 			}
 			if (restrictedSpecies.length > 2) {
-				return [`You can only use up to two restricted Pok\u00E9mon (you have: ${restrictedSpecies.join(', ')})`];
+				return [`You can only use up to two restricted Pokemon (you have: ${restrictedSpecies.join(', ')})`];
 			}
 		},
 	},
 	limitonerestricted: {
 		effectType: 'ValidatorRule',
 		name: 'Limit One Restricted',
-		desc: "Limit one restricted Pokémon (flagged with * in the rules list)",
+		desc: "Allows a team to have one Restricted Legendary Pokemon",
 		onValidateTeam(team) {
 			const restrictedSpecies = [];
 			for (const set of team) {
@@ -67,7 +67,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				if (this.ruleTable.isRestrictedSpecies(species)) restrictedSpecies.push(species.name);
 			}
 			if (restrictedSpecies.length > 1) {
-				return [`You can only use one restricted Pok\u00E9mon (you have: ${restrictedSpecies.join(', ')})`];
+				return [`You can only use one restricted Pokemon (you have: ${restrictedSpecies.join(', ')})`];
 			}
 		},
 	},
@@ -166,7 +166,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	obtainable: {
 		effectType: 'ValidatorRule',
 		name: 'Obtainable',
-		desc: "Makes sure the team is possible to obtain in-game.",
+		desc: "Makes sure the team is possible to obtain in-game",
 		ruleset: ['Obtainable Moves', 'Obtainable Abilities', 'Obtainable Formes', 'EV Limit = Auto', 'Obtainable Misc'],
 		banlist: ['Unreleased', 'Unobtainable', 'Nonexistent'],
 		// Mostly hardcoded in team-validator.ts
@@ -219,25 +219,25 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	obtainablemoves: {
 		effectType: 'ValidatorRule',
 		name: 'Obtainable Moves',
-		desc: "Makes sure moves are learnable by the species.",
+		desc: "Makes sure moves are learnable by the species",
 		// Hardcoded in team-validator.ts
 	},
 	obtainableabilities: {
 		effectType: 'ValidatorRule',
 		name: 'Obtainable Abilities',
-		desc: "Makes sure abilities match the species.",
+		desc: "Makes sure abilities match the species",
 		// Hardcoded in team-validator.ts
 	},
 	obtainableformes: {
 		effectType: 'ValidatorRule',
 		name: 'Obtainable Formes',
-		desc: "Makes sure in-battle formes only appear in-battle.",
+		desc: "Makes sure in-battle formes only appear in-battle",
 		// Hardcoded in team-validator.ts
 	},
 	obtainablemisc: {
 		effectType: 'ValidatorRule',
 		name: 'Obtainable Misc',
-		desc: "Validate all obtainability things that aren't moves/abilities (Hidden Power type, gender, IVs, events, duplicate moves).",
+		desc: "Validate all obtainability things that aren't moves/abilities (Hidden Power type, gender, IVs, events, duplicate moves)",
 		// Mostly hardcoded in team-validator.ts
 		onChangeSet(set) {
 			const species = this.dex.species.get(set.species);
@@ -258,7 +258,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	hoennpokedex: {
 		effectType: 'ValidatorRule',
 		name: 'Hoenn Pokedex',
-		desc: "Only allows Pok&eacute;mon native to the Hoenn region (OR/AS)",
+		desc: "Only allows Pokemon native to the Hoenn region (Omega Ruby/Alpha Sapphire)",
 		onValidateSet(set, format) {
 			const hoennDex = [
 				"Abra", "Absol", "Aggron", "Alakazam", "Altaria", "Anorith", "Armaldo", "Aron", "Azumarill", "Azurill", "Bagon", "Baltoy", "Banette", "Barboach", "Beautifly", "Beldum", "Bellossom", "Blaziken", "Breloom", "Budew", "Cacnea", "Cacturne", "Camerupt", "Carvanha", "Cascoon", "Castform", "Chimecho", "Chinchou", "Chingling", "Clamperl", "Claydol", "Combusken", "Corphish", "Corsola", "Cradily", "Crawdaunt", "Crobat", "Delcatty", "Dodrio", "Doduo", "Donphan", "Dusclops", "Dusknoir", "Duskull", "Dustox", "Electrike", "Electrode", "Exploud", "Feebas", "Flygon", "Froslass", "Gallade", "Gardevoir", "Geodude", "Girafarig", "Glalie", "Gloom", "Golbat", "Goldeen", "Golduck", "Golem", "Gorebyss", "Graveler", "Grimer", "Grovyle", "Grumpig", "Gulpin", "Gyarados", "Hariyama", "Heracross", "Horsea", "Huntail", "Igglybuff", "Illumise", "Jigglypuff", "Kadabra", "Kecleon", "Kingdra", "Kirlia", "Koffing", "Lairon", "Lanturn", "Latias", "Latios", "Lileep", "Linoone", "Lombre", "Lotad", "Loudred", "Ludicolo", "Lunatone", "Luvdisc", "Machamp", "Machoke", "Machop", "Magcargo", "Magikarp", "Magnemite", "Magneton", "Magnezone", "Makuhita", "Manectric", "Marill", "Marshtomp", "Masquerain", "Mawile", "Medicham", "Meditite", "Metagross", "Metang", "Mightyena", "Milotic", "Minun", "Mudkip", "Muk", "Natu", "Nincada", "Ninetales", "Ninjask", "Nosepass", "Numel", "Nuzleaf", "Oddish", "Pelipper", "Phanpy", "Pichu", "Pikachu", "Pinsir", "Plusle", "Poochyena", "Probopass", "Psyduck", "Raichu", "Ralts", "Regice", "Regirock", "Registeel", "Relicanth", "Rhydon", "Rhyhorn", "Rhyperior", "Roselia", "Roserade", "Sableye", "Salamence", "Sandshrew", "Sandslash", "Sceptile", "Seadra", "Seaking", "Sealeo", "Seedot", "Seviper", "Sharpedo", "Shedinja", "Shelgon", "Shiftry", "Shroomish", "Shuppet", "Silcoon", "Skarmory", "Skitty", "Slaking", "Slakoth", "Slugma", "Snorunt", "Solrock", "Spheal", "Spinda", "Spoink", "Starmie", "Staryu", "Surskit", "Swablu", "Swalot", "Swampert", "Swellow", "Taillow", "Tentacool", "Tentacruel", "Torchic", "Torkoal", "Trapinch", "Treecko", "Tropius", "Vibrava", "Vigoroth", "Vileplume", "Volbeat", "Voltorb", "Vulpix", "Wailmer", "Wailord", "Walrein", "Weezing", "Whiscash", "Whismur", "Wigglytuff", "Wingull", "Wobbuffet", "Wurmple", "Wynaut", "Xatu", "Zangoose", "Zigzagoon", "Zubat",
@@ -272,7 +272,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	sinnohpokedex: {
 		effectType: 'ValidatorRule',
 		name: 'Sinnoh Pokedex',
-		desc: "Only allows Pok&eacute;mon native to the Sinnoh region (Platinum)",
+		desc: "Only allows Pokemon native to the Sinnoh region (Platinum)",
 		onValidateSet(set, format) {
 			const sinnohDex = [
 				"Turtwig", "Grotle", "Torterra", "Chimchar", "Monferno", "Infernape", "Piplup", "Prinplup", "Empoleon", "Starly", "Staravia", "Staraptor", "Bidoof", "Bibarel", "Kricketot", "Kricketune", "Shinx", "Luxio", "Luxray", "Abra", "Kadabra", "Alakazam", "Magikarp", "Gyarados", "Budew", "Roselia", "Roserade", "Zubat", "Golbat", "Crobat", "Geodude", "Graveler", "Golem", "Onix", "Steelix", "Cranidos", "Rampardos", "Shieldon", "Bastiodon", "Machop", "Machoke", "Machamp", "Psyduck", "Golduck", "Burmy", "Wormadam", "Mothim", "Wurmple", "Silcoon", "Beautifly", "Cascoon", "Dustox", "Combee", "Vespiquen", "Pachirisu", "Buizel", "Floatzel", "Cherubi", "Cherrim", "Shellos", "Gastrodon", "Heracross", "Aipom", "Ambipom", "Drifloon", "Drifblim", "Buneary", "Lopunny", "Gastly", "Haunter", "Gengar", "Misdreavus", "Mismagius", "Murkrow", "Honchkrow", "Glameow", "Purugly", "Goldeen", "Seaking", "Barboach", "Whiscash", "Chingling", "Chimecho", "Stunky", "Skuntank", "Meditite", "Medicham", "Bronzor", "Bronzong", "Ponyta", "Rapidash", "Bonsly", "Sudowoodo", "Mime Jr.", "Mr. Mime", "Happiny", "Chansey", "Blissey", "Cleffa", "Clefairy", "Clefable", "Chatot", "Pichu", "Pikachu", "Raichu", "Hoothoot", "Noctowl", "Spiritomb", "Gible", "Gabite", "Garchomp", "Munchlax", "Snorlax", "Unown", "Riolu", "Lucario", "Wooper", "Quagsire", "Wingull", "Pelipper", "Girafarig", "Hippopotas", "Hippowdon", "Azurill", "Marill", "Azumarill", "Skorupi", "Drapion", "Croagunk", "Toxicroak", "Carnivine", "Remoraid", "Octillery", "Finneon", "Lumineon", "Tentacool", "Tentacruel", "Feebas", "Milotic", "Mantyke", "Mantine", "Snover", "Abomasnow", "Sneasel", "Weavile", "Uxie", "Mesprit", "Azelf", "Dialga", "Palkia", "Manaphy", "Rotom", "Gligar", "Gliscor", "Nosepass", "Probopass", "Ralts", "Kirlia", "Gardevoir", "Gallade", "Lickitung", "Lickilicky", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Espeon", "Umbreon", "Leafeon", "Glaceon", "Swablu", "Altaria", "Togepi", "Togetic", "Togekiss", "Houndour", "Houndoom", "Magnemite", "Magneton", "Magnezone", "Tangela", "Tangrowth", "Yanma", "Yanmega", "Tropius", "Rhyhorn", "Rhydon", "Rhyperior", "Duskull", "Dusclops", "Dusknoir", "Porygon", "Porygon2", "Porygon-Z", "Scyther", "Scizor", "Elekid", "Electabuzz", "Electivire", "Magby", "Magmar", "Magmortar", "Swinub", "Piloswine", "Mamoswine", "Snorunt", "Glalie", "Froslass", "Absol", "Giratina",
@@ -286,7 +286,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	oldunovapokedex: {
 		effectType: 'ValidatorRule',
 		name: 'Old Unova Pokedex',
-		desc: "Only allows Pok&eacute;mon native to the Unova region as of the original Black/White games",
+		desc: "Only allows Pokemon native to the Unova region (Black/White)",
 		onValidateSet(set, format) {
 			const species = this.dex.species.get(set.species || set.name);
 			const isUnova = (species.num >= 494 && species.num <= 649) &&
@@ -299,7 +299,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	newunovapokedex: {
 		effectType: 'ValidatorRule',
 		name: 'New Unova Pokedex',
-		desc: "Only allows Pok&eacute;mon native to the Unova region as of the Black 2/White 2 games",
+		desc: "Only allows Pokemon native to the Unova region (Black 2/White 2)",
 		onValidateSet(set, format) {
 			const unovaDex = [
 				"Victini", "Snivy", "Servine", "Serperior", "Tepig", "Pignite", "Emboar", "Oshawott", "Dewott", "Samurott", "Patrat", "Watchog", "Purrloin", "Liepard", "Pidove", "Tranquill", "Unfezant", "Sewaddle", "Swadloon", "Leavanny", "Sunkern", "Sunflora", "Lillipup", "Herdier", "Stoutland", "Mareep", "Flaaffy", "Ampharos", "Psyduck", "Golduck", "Azurill", "Marill", "Azumarill", "Riolu", "Lucario", "Dunsparce", "Audino", "Pansage", "Simisage", "Pansear", "Simisear", "Panpour", "Simipour", "Venipede", "Whirlipede", "Scolipede", "Koffing", "Weezing", "Magnemite", "Magneton", "Magnezone", "Growlithe", "Arcanine", "Magby", "Magmar", "Magmortar", "Elekid", "Electabuzz", "Electivire", "Rattata", "Raticate", "Zubat", "Golbat", "Crobat", "Grimer", "Muk", "Woobat", "Swoobat", "Roggenrola", "Boldore", "Gigalith", "Onix", "Steelix", "Timburr", "Gurdurr", "Conkeldurr", "Drilbur", "Excadrill", "Skitty", "Delcatty", "Buneary", "Lopunny", "Cottonee", "Whimsicott", "Petilil", "Lilligant", "Munna", "Musharna", "Cleffa", "Clefairy", "Clefable", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Espeon", "Umbreon", "Leafeon", "Glaceon", "Sandile", "Krokorok", "Krookodile", "Darumaka", "Darmanitan", "Basculin", "Trubbish", "Garbodor", "Minccino", "Cinccino", "Rufflet", "Braviary", "Vullaby", "Mandibuzz", "Sandshrew", "Sandslash", "Dwebble", "Crustle", "Scraggy", "Scrafty", "Maractus", "Sigilyph", "Trapinch", "Vibrava", "Flygon", "Yamask", "Cofagrigus", "Tirtouga", "Carracosta", "Archen", "Archeops", "Klink", "Klang", "Klinklang", "Budew", "Roselia", "Roserade", "Gothita", "Gothorita", "Gothitelle", "Solosis", "Duosion", "Reuniclus", "Combee", "Vespiquen", "Emolga", "Heracross", "Pinsir", "Blitzle", "Zebstrika", "Buizel", "Floatzel", "Zorua", "Zoroark", "Ducklett", "Swanna", "Karrablast", "Escavalier", "Shelmet", "Accelgor", "Deerling", "Sawsbuck", "Foongus", "Amoonguss", "Castform", "Nosepass", "Probopass", "Aron", "Lairon", "Aggron", "Baltoy", "Claydol", "Larvesta", "Volcarona", "Joltik", "Galvantula", "Ferroseed", "Ferrothorn", "Tynamo", "Eelektrik", "Eelektross", "Frillish", "Jellicent", "Alomomola", "Axew", "Fraxure", "Haxorus", "Zangoose", "Seviper", "Elgyem", "Beheeyem", "Litwick", "Lampent", "Chandelure", "Heatmor", "Durant", "Cubchoo", "Beartic", "Cryogonal", "Tornadus", "Thundurus", "Landorus", "Skorupi", "Drapion", "Skarmory", "Numel", "Camerupt", "Spoink", "Grumpig", "Drifloon", "Drifblim", "Shuppet", "Banette", "Wingull", "Pelipper", "Lunatone", "Solrock", "Absol", "Tangela", "Tangrowth", "Mienfoo", "Mienshao", "Gligar", "Gliscor", "Pawniard", "Bisharp", "Cobalion", "Terrakion", "Virizion", "Tympole", "Palpitoad", "Seismitoad", "Stunfisk", "Shuckle", "Mantyke", "Mantine", "Remoraid", "Octillery", "Corsola", "Staryu", "Starmie", "Wailmer", "Wailord", "Lapras", "Spheal", "Sealeo", "Walrein", "Swablu", "Altaria", "Vulpix", "Ninetales", "Bronzor", "Bronzong", "Sneasel", "Weavile", "Delibird", "Vanillite", "Vanillish", "Vanilluxe", "Swinub", "Piloswine", "Mamoswine", "Ditto", "Beldum", "Metang", "Metagross", "Seel", "Dewgong", "Throh", "Sawk", "Bouffalant", "Druddigon", "Golett", "Golurk", "Deino", "Zweilous", "Hydreigon", "Slakoth", "Vigoroth", "Slaking", "Corphish", "Crawdaunt", "Igglybuff", "Jigglypuff", "Wigglytuff", "Lickitung", "Lickilicky", "Yanma", "Yanmega", "Tropius", "Carnivine", "Croagunk", "Toxicroak", "Larvitar", "Pupitar", "Tyranitar", "Reshiram", "Zekrom", "Kyurem", "Keldeo", "Meloetta", "Genesect",
@@ -314,7 +314,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	kalospokedex: {
 		effectType: 'ValidatorRule',
 		name: 'Kalos Pokedex',
-		desc: "Only allows Pok&eacute;mon native to the Kalos region (XY)",
+		desc: "Only allows Pokemon native to the Kalos region (X/Y)",
 		onValidateSet(set, format) {
 			const kalosDex = [
 				"Chespin", "Quilladin", "Chesnaught", "Fennekin", "Braixen", "Delphox", "Froakie", "Frogadier", "Greninja", "Bunnelby", "Diggersby", "Zigzagoon", "Linoone", "Fletchling", "Fletchinder", "Talonflame", "Pidgey", "Pidgeotto", "Pidgeot", "Scatterbug", "Spewpa", "Vivillon", "Caterpie", "Metapod", "Butterfree", "Weedle", "Kakuna", "Beedrill", "Pansage", "Simisage", "Pansear", "Simisear", "Panpour", "Simipour", "Pichu", "Pikachu", "Raichu", "Bidoof", "Bibarel", "Dunsparce", "Azurill", "Marill", "Azumarill", "Burmy", "Wormadam", "Mothim", "Surskit", "Masquerain", "Magikarp", "Gyarados", "Corphish", "Crawdaunt", "Goldeen", "Seaking", "Carvanha", "Sharpedo", "Litleo", "Pyroar", "Psyduck", "Golduck", "Farfetch\u2019d", "Riolu", "Lucario", "Ralts", "Kirlia", "Gardevoir", "Gallade", "Flabe\u0301be\u0301", "Floette", "Florges", "Budew", "Roselia", "Roserade", "Ledyba", "Ledian", "Combee", "Vespiquen", "Skitty", "Delcatty", "Bulbasaur", "Ivysaur", "Venusaur", "Charmander", "Charmeleon", "Charizard", "Squirtle", "Wartortle", "Blastoise", "Skiddo", "Gogoat", "Pancham", "Pangoro", "Furfrou", "Doduo", "Dodrio", "Plusle", "Minun", "Gulpin", "Swalot", "Scraggy", "Scrafty", "Abra", "Kadabra", "Alakazam", "Oddish", "Gloom", "Vileplume", "Bellossom", "Sentret", "Furret", "Nincada", "Ninjask", "Shedinja", "Espurr", "Meowstic", "Kecleon", "Honedge", "Doublade", "Aegislash", "Venipede", "Whirlipede", "Scolipede", "Audino", "Smeargle", "Croagunk", "Toxicroak", "Ducklett", "Swanna", "Spritzee", "Aromatisse", "Swirlix", "Slurpuff", "Volbeat", "Illumise", "Hoppip", "Skiploom", "Jumpluff", "Munchlax", "Snorlax", "Whismur", "Loudred", "Exploud", "Meditite", "Medicham", "Zubat", "Golbat", "Crobat", "Axew", "Fraxure", "Haxorus", "Diancie", "Hoopa", "Volcanion",
@@ -330,8 +330,8 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	oldalolapokedex: {
 		effectType: 'ValidatorRule',
 		name: 'Old Alola Pokedex',
-		desc: "Only allows Pok&eacute;mon native to the Alola region (SUMO)",
-		banlist: ['Pikachu-Partner', 'Marowak-Alola-Totem', 'Ribombee-Totem', 'Araquanid-Totem', 'Lycanroc-Dusk', 'Necrozma-Dusk-Mane', 'Necrozma-Dawn-Wings'],
+		desc: "Only allows Pokemon native to the Alola region (Sun/Moon)",
+		banlist: ['Pikachu-Partner', 'Marowak-Alola-Totem', 'Ribombee-Totem', 'Araquanid-Totem', 'Togedemaru-Totem', 'Rockruff-Dusk', 'Lycanroc-Dusk', 'Necrozma-Dusk-Mane', 'Necrozma-Dawn-Wings'],
 		onValidateSet(set, format) {
 			const alolaDex = [
 				"Rowlet", "Dartrix", "Decidueye", "Litten", "Torracat", "Incineroar", "Popplio", "Brionne", "Primarina", "Pikipek", "Trumbeak", "Toucannon", "Yungoos", "Gumshoos", "Rattata-Alola", "Raticate-Alola", "Caterpie", "Metapod", "Butterfree", "Ledyba", "Ledian", "Spinarak", "Ariados", "Pichu", "Pikachu", "Raichu-Alola", "Grubbin", "Charjabug", "Vikavolt", "Bonsly", "Sudowoodo", "Happiny", "Chansey", "Blissey", "Munchlax", "Snorlax", "Slowpoke", "Slowbro", "Slowking", "Wingull", "Pelipper", "Abra", "Kadabra", "Alakazam", "Meowth-Alola", "Persian-Alola", "Magnemite", "Magneton", "Magnezone", "Grimer-Alola", "Muk-Alola", "Growlithe", "Arcanine", "Drowzee", "Hypno", "Makuhita", "Hariyama", "Smeargle", "Crabrawler", "Crabominable", "Gastly", "Haunter", "Gengar", "Drifloon", "Drifblim", "Misdreavus", "Mismagius", "Zubat", "Golbat", "Crobat", "Diglett-Alola", "Dugtrio-Alola", "Spearow", "Fearow", "Rufflet", "Braviary", "Vullaby", "Mandibuzz", "Mankey", "Primeape", "Delibird", "Oricorio", "Cutiefly", "Ribombee", "Petilil", "Lilligant", "Cottonee", "Whimsicott", "Psyduck", "Golduck", "Magikarp", "Gyarados", "Barboach", "Whiscash", "Machop", "Machoke", "Machamp", "Roggenrola", "Boldore", "Gigalith", "Carbink", "Sableye", "Rockruff", "Lycanroc", "Spinda", "Tentacool", "Tentacruel", "Finneon", "Lumineon", "Wishiwashi", "Luvdisc", "Corsola", "Mareanie", "Toxapex", "Shellder", "Cloyster", "Bagon", "Shelgon", "Salamence", "Lillipup", "Herdier", "Stoutland", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Espeon", "Umbreon", "Leafeon", "Glaceon", "Sylveon", "Mudbray", "Mudsdale", "Igglybuff", "Jigglypuff", "Wigglytuff", "Tauros", "Miltank", "Surskit", "Masquerain", "Dewpider", "Araquanid", "Fomantis", "Lurantis", "Morelull", "Shiinotic", "Paras", "Parasect", "Poliwag", "Poliwhirl", "Poliwrath", "Politoed", "Goldeen", "Seaking", "Feebas", "Milotic", "Alomomola", "Fletchling", "Fletchinder", "Talonflame", "Salandit", "Salazzle", "Cubone", "Marowak-Alola", "Kangaskhan", "Magby", "Magmar", "Magmortar", "Stufful", "Bewear", "Bounsweet", "Steenee", "Tsareena", "Comfey", "Pinsir", "Oranguru", "Passimian", "Goomy", "Sliggoo", "Goodra", "Castform", "Wimpod", "Golisopod", "Staryu", "Starmie", "Sandygast", "Palossand", "Cranidos", "Rampardos", "Shieldon", "Bastiodon", "Archen", "Archeops", "Tirtouga", "Carracosta", "Phantump", "Trevenant", "Nosepass", "Probopass", "Pyukumuku", "Chinchou", "Lanturn", "Type: Null", "Silvally", "Zygarde", "Trubbish", "Garbodor", "Skarmory", "Ditto", "Cleffa", "Clefairy", "Clefable", "Minior", "Beldum", "Metang", "Metagross", "Porygon", "Porygon2", "Porygon-Z", "Pancham", "Pangoro", "Komala", "Torkoal", "Turtonator", "Togedemaru", "Elekid", "Electabuzz", "Electivire", "Geodude-Alola", "Graveler-Alola", "Golem-Alola", "Sandile", "Krokorok", "Krookodile", "Trapinch", "Vibrava", "Flygon", "Gible", "Gabite", "Garchomp", "Klefki", "Mimikyu", "Bruxish", "Drampa", "Absol", "Snorunt", "Glalie", "Froslass", "Sneasel", "Weavile", "Sandshrew-Alola", "Sandslash-Alola", "Vulpix-Alola", "Ninetales-Alola", "Vanillite", "Vanillish", "Vanilluxe", "Snubbull", "Granbull", "Shellos", "Gastrodon", "Relicanth", "Dhelmise", "Carvanha", "Sharpedo", "Wailmer", "Wailord", "Lapras", "Exeggcute", "Exeggutor-Alola", "Jangmo-o", "Hakamo-o", "Kommo-o", "Emolga", "Scyther", "Scizor", "Murkrow", "Honchkrow", "Riolu", "Lucario", "Dratini", "Dragonair", "Dragonite", "Aerodactyl", "Tapu Koko", "Tapu Lele", "Tapu Bulu", "Tapu Fini", "Cosmog", "Cosmoem", "Solgaleo", "Lunala", "Nihilego", "Buzzwole", "Pheromosa", "Xurkitree", "Celesteela", "Kartana", "Guzzlord", "Necrozma", "Magearna", "Marshadow",
@@ -346,7 +346,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	newalolapokedex: {
 		effectType: 'ValidatorRule',
 		name: 'New Alola Pokedex',
-		desc: "Only allows Pok&eacute;mon native to the Alola region (US/UM)",
+		desc: "Only allows Pokemon native to the Alola region (Ultra Sun/Ultra Moon)",
 		onValidateSet(set, format) {
 			const alolaDex = [
 				"Rowlet", "Dartrix", "Decidueye", "Litten", "Torracat", "Incineroar", "Popplio", "Brionne", "Primarina", "Pikipek", "Trumbeak", "Toucannon", "Yungoos", "Gumshoos", "Rattata-Alola", "Raticate-Alola", "Caterpie", "Metapod", "Butterfree", "Ledyba", "Ledian", "Spinarak", "Ariados", "Buneary", "Lopunny", "Inkay", "Malamar", "Zorua", "Zoroark", "Furfrou", "Pichu", "Pikachu", "Raichu-Alola", "Grubbin", "Charjabug", "Vikavolt", "Bonsly", "Sudowoodo", "Happiny", "Chansey", "Blissey", "Munchlax", "Snorlax", "Slowpoke", "Slowbro", "Slowking", "Wingull", "Pelipper", "Abra", "Kadabra", "Alakazam", "Meowth-Alola", "Persian-Alola", "Magnemite", "Magneton", "Magnezone", "Grimer-Alola", "Muk-Alola", "Mime Jr.", "Mr. Mime", "Ekans", "Arbok", "Dunsparce", "Growlithe", "Arcanine", "Drowzee", "Hypno", "Makuhita", "Hariyama", "Smeargle", "Crabrawler", "Crabominable", "Gastly", "Haunter", "Gengar", "Drifloon", "Drifblim", "Murkrow", "Honchkrow", "Zubat", "Golbat", "Crobat", "Noibat", "Noivern", "Diglett-Alola", "Dugtrio-Alola", "Spearow", "Fearow", "Rufflet", "Braviary", "Vullaby", "Mandibuzz", "Mankey", "Primeape", "Delibird", "Hawlucha", "Oricorio", "Cutiefly", "Ribombee", "Flabe\u0301be\u0301", "Floette", "Florges", "Petilil", "Lilligant", "Cottonee", "Whimsicott", "Psyduck", "Golduck", "Smoochum", "Jynx", "Magikarp", "Gyarados", "Barboach", "Whiscash", "Seel", "Dewgong", "Machop", "Machoke", "Machamp", "Roggenrola", "Boldore", "Gigalith", "Carbink", "Sableye", "Mawile", "Rockruff", "Lycanroc", "Spinda", "Tentacool", "Tentacruel", "Finneon", "Lumineon", "Wishiwashi", "Luvdisc", "Corsola", "Mareanie", "Toxapex", "Shellder", "Cloyster", "Clamperl", "Huntail", "Gorebyss", "Remoraid", "Octillery", "Mantyke", "Mantine", "Bagon", "Shelgon", "Salamence", "Lillipup", "Herdier", "Stoutland", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Espeon", "Umbreon", "Leafeon", "Glaceon", "Sylveon", "Mareep", "Flaaffy", "Ampharos", "Mudbray", "Mudsdale", "Igglybuff", "Jigglypuff", "Wigglytuff", "Tauros", "Miltank", "Surskit", "Masquerain", "Dewpider", "Araquanid", "Fomantis", "Lurantis", "Morelull", "Shiinotic", "Paras", "Parasect", "Poliwag", "Poliwhirl", "Poliwrath", "Politoed", "Goldeen", "Seaking", "Basculin", "Feebas", "Milotic", "Alomomola", "Fletchling", "Fletchinder", "Talonflame", "Salandit", "Salazzle", "Cubone", "Marowak-Alola", "Kangaskhan", "Magby", "Magmar", "Magmortar", "Larvesta", "Volcarona", "Stufful", "Bewear", "Bounsweet", "Steenee", "Tsareena", "Comfey", "Pinsir", "Hoothoot", "Noctowl", "Kecleon", "Oranguru", "Passimian", "Goomy", "Sliggoo", "Goodra", "Castform", "Wimpod", "Golisopod", "Staryu", "Starmie", "Sandygast", "Palossand", "Omanyte", "Omastar", "Kabuto", "Kabutops", "Lileep", "Cradily", "Anorith", "Armaldo", "Cranidos", "Rampardos", "Shieldon", "Bastiodon", "Tirtouga", "Carracosta", "Archen", "Archeops", "Tyrunt", "Tyrantrum", "Amaura", "Aurorus", "Pupitar", "Larvitar", "Tyranitar", "Phantump", "Trevenant", "Natu", "Xatu", "Nosepass", "Probopass", "Pyukumuku", "Chinchou", "Lanturn", "Type: Null", "Silvally", "Poipole", "Naganadel", "Zygarde", "Trubbish", "Garbodor", "Minccino", "Cinccino", "Pineco", "Forretress", "Skarmory", "Ditto", "Cleffa", "Clefairy", "Clefable", "Elgyem", "Beheeyem", "Minior", "Beldum", "Metang", "Metagross", "Porygon", "Porygon2", "Porygon-Z", "Pancham", "Pangoro", "Komala", "Torkoal", "Turtonator", "Houndour", "Houndoom", "Dedenne", "Togedemaru", "Electrike", "Manectric", "Elekid", "Electabuzz", "Electivire", "Geodude-Alola", "Graveler-Alola", "Golem-Alola", "Sandile", "Krokorok", "Krookodile", "Trapinch", "Vibrava", "Flygon", "Gible", "Gabite", "Garchomp", "Baltoy", "Claydol", "Golett", "Golurk", "Klefki", "Mimikyu", "Shuppet", "Banette", "Frillish", "Jellicent", "Bruxish", "Drampa", "Absol", "Snorunt", "Glalie", "Froslass", "Sneasel", "Weavile", "Sandshrew-Alola", "Sandslash-Alola", "Vulpix-Alola", "Ninetales-Alola", "Vanillite", "Vanillish", "Vanilluxe", "Scraggy", "Scrafty", "Pawniard", "Bisharp", "Snubbull", "Granbull", "Shellos", "Gastrodon", "Relicanth", "Dhelmise", "Carvanha", "Sharpedo", "Skrelp", "Dragalge", "Clauncher", "Clawitzer", "Wailmer", "Wailord", "Lapras", "Tropius", "Exeggcute", "Exeggutor-Alola", "Corphish", "Crawdaunt", "Mienfoo", "Mienshao", "Jangmo-o", "Hakamo-o", "Kommo-o", "Emolga", "Scyther", "Scizor", "Heracross", "Aipom", "Ambipom", "Litleo", "Pyroar", "Misdreavus", "Mismagius", "Druddigon", "Lickitung", "Lickilicky", "Riolu", "Lucario", "Dratini", "Dragonair", "Dragonite", "Aerodactyl", "Tapu Koko", "Tapu Lele", "Tapu Bulu", "Tapu Fini", "Cosmog", "Cosmoem", "Solgaleo", "Lunala", "Nihilego", "Stakataka", "Blacephalon", "Buzzwole", "Pheromosa", "Xurkitree", "Celesteela", "Kartana", "Guzzlord", "Necrozma", "Magearna", "Marshadow", "Zeraora",
@@ -361,7 +361,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	galarpokedex: {
 		effectType: 'ValidatorRule',
 		name: 'Galar Pokedex',
-		desc: "Only allows Pok&eacute;mon native to the Galar region (Sw/Sh)",
+		desc: "Only allows Pokemon native to the Galar region (Sword/Shield)",
 		banlist: ['Raichu-Alola', 'Weezing-Base'],
 		onValidateSet(set, format) {
 			const galarDex = [
@@ -377,10 +377,10 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	isleofarmorpokedex: {
 		effectType: 'ValidatorRule',
 		name: 'Isle of Armor Pokedex',
-		desc: "Only allows Pok&eacute;mon native to the Isle of Armor in the Galar Region (Sw/Sh DLC1)",
+		desc: "Only allows Pokemon native to the Galar region's Isle of Armor (Sword/Shield DLC1)",
 		onValidateSet(set, format) {
 			const ioaDex = [
-				"Slowpoke", "Slowbro", "Slowking", "Buneary", "Lopunny", "Happiny", "Chansey", "Blissey", "Skwovet", "Greedent", "Igglybuff", "Jigglypuff", "Wigglytuff", "Blipbug", "Dottler", "Fomantis", "Lurantis", "Applin", "Flapple", "Appletun", "Fletchling", "Fletchinder", "Talonflame", "Shinx", "Luxio", "Luxray", "Klefki", "Pawniard", "Bisharp", "Abra", "Kadabra", "Alakazam", "Ralts", "Kirlia", "Gardevoir", "Gallade", "Krabby", "Kingler", "Tentacool", "Tentacruel", "Magikarp", "Gyarados", "Remoraid", "Octillery", "Mantyke", "Mantine", "Wingull", "Pelipper", "Skorupi", "Drapion", "Dunsparce", "Bouffalant", "Lickitung", "Lickilicky", "Chewtle", "Drednaw", "Wooper", "Quagsire", "Goomy", "Sliggoo", "Goodra", "Druddigon", "Shelmet", "Accelgor", "Karrablast", "Escavalier", "Bulbasaur", "Ivysaur", "Venusaur", "Squirtle", "Wartortle", "Blastoise", "Venipede", "Whirlipede", "Scolipede", "Foongus", "Amoonguss", "Comfey", "Tangela", "Tangrowth", "Croagunk", "Toxicroak", "Pichu", "Pikachu", "Raichu", "Zorua", "Zoroark", "Oranguru", "Passimian", "Corphish", "Crawdaunt", "Cramorant", "Goldeen", "Seaking", "Arrokuda", "Barraskewda", "Staryu", "Starmie", "Kubfu", "Urshifu", "Emolga", "Dedenne", "Morpeko", "Magnemite", "Magneton", "Magnezone", "Inkay", "Malamar", "Wishiwashi", "Carvanha", "Sharpedo", "Lillipup", "Herdier", "Stoutland", "Tauros", "Miltank", "Scyther", "Scizor", "Pinsir", "Heracross", "Dwebble", "Crustle", "Wimpod", "Golisopod", "Pincurchin", "Mareanie", "Toxapex", "Clobbopus", "Grapploct", "Shellder", "Cloyster", "Sandygast", "Palossand", "Drifloon", "Drifblim", "Barboach", "Whiscash", "Azurill", "Marill", "Azumarill", "Poliwag", "Poliwhirl", "Poliwrath", "Politoed", "Psyduck", "Golduck", "Whismur", "Loudred", "Exploud", "Woobat", "Swoobat", "Skarmory", "Roggenrola", "Boldore", "Gigalith", "Rockruff", "Lycanroc", "Salandit", "Salazzle", "Scraggy", "Scrafty", "Mienfoo", "Mienshao", "Jangmo-o", "Hakamo-o", "Kommo-o", "Sandshrew", "Sandslash", "Cubone", "Marowak", "Kangaskhan", "Torkoal", "Silicobra", "Sandaconda", "Sandile", "Krokorok", "Krookodile", "Rufflet", "Braviary", "Vullaby", "Mandibuzz", "Rhyhorn", "Rhydon", "Rhyperior", "Larvesta", "Volcarona", "Chinchou", "Lanturn", "Wailmer", "Wailord", "Frillish", "Jellicent", "Skrelp", "Dragalge", "Clauncher", "Clawitzer", "Horsea", "Seadra", "Kingdra", "Petilil", "Lilligant", "Combee", "Vespiquen", "Exeggcute", "Exeggutor", "Ditto", "Porygon", "Porygon2", "Porygon-Z",
+				"Slowpoke", "Slowbro", "Slowking", "Buneary", "Lopunny", "Happiny", "Chansey", "Blissey", "Skwovet", "Greedent", "Igglybuff", "Jigglypuff", "Wigglytuff", "Blipbug", "Dottler", "Orbeetle", "Fomantis", "Lurantis", "Applin", "Flapple", "Appletun", "Fletchling", "Fletchinder", "Talonflame", "Shinx", "Luxio", "Luxray", "Klefki", "Pawniard", "Bisharp", "Abra", "Kadabra", "Alakazam", "Ralts", "Kirlia", "Gardevoir", "Gallade", "Krabby", "Kingler", "Tentacool", "Tentacruel", "Magikarp", "Gyarados", "Remoraid", "Octillery", "Mantyke", "Mantine", "Wingull", "Pelipper", "Skorupi", "Drapion", "Dunsparce", "Bouffalant", "Lickitung", "Lickilicky", "Chewtle", "Drednaw", "Wooper", "Quagsire", "Goomy", "Sliggoo", "Goodra", "Druddigon", "Shelmet", "Accelgor", "Karrablast", "Escavalier", "Bulbasaur", "Ivysaur", "Venusaur", "Squirtle", "Wartortle", "Blastoise", "Venipede", "Whirlipede", "Scolipede", "Foongus", "Amoonguss", "Comfey", "Tangela", "Tangrowth", "Croagunk", "Toxicroak", "Pichu", "Pikachu", "Raichu", "Zorua", "Zoroark", "Oranguru", "Passimian", "Corphish", "Crawdaunt", "Cramorant", "Goldeen", "Seaking", "Arrokuda", "Barraskewda", "Staryu", "Starmie", "Kubfu", "Urshifu", "Emolga", "Dedenne", "Morpeko", "Magnemite", "Magneton", "Magnezone", "Inkay", "Malamar", "Wishiwashi", "Carvanha", "Sharpedo", "Lillipup", "Herdier", "Stoutland", "Tauros", "Miltank", "Scyther", "Scizor", "Pinsir", "Heracross", "Dwebble", "Crustle", "Wimpod", "Golisopod", "Pincurchin", "Mareanie", "Toxapex", "Clobbopus", "Grapploct", "Shellder", "Cloyster", "Sandygast", "Palossand", "Drifloon", "Drifblim", "Barboach", "Whiscash", "Azurill", "Marill", "Azumarill", "Poliwag", "Poliwhirl", "Poliwrath", "Politoed", "Psyduck", "Golduck", "Whismur", "Loudred", "Exploud", "Woobat", "Swoobat", "Skarmory", "Roggenrola", "Boldore", "Gigalith", "Rockruff", "Lycanroc", "Salandit", "Salazzle", "Scraggy", "Scrafty", "Mienfoo", "Mienshao", "Jangmo-o", "Hakamo-o", "Kommo-o", "Sandshrew", "Sandslash", "Cubone", "Marowak", "Kangaskhan", "Torkoal", "Silicobra", "Sandaconda", "Sandile", "Krokorok", "Krookodile", "Rufflet", "Braviary", "Vullaby", "Mandibuzz", "Rhyhorn", "Rhydon", "Rhyperior", "Larvesta", "Volcarona", "Chinchou", "Lanturn", "Wailmer", "Wailord", "Frillish", "Jellicent", "Skrelp", "Dragalge", "Clauncher", "Clawitzer", "Horsea", "Seadra", "Kingdra", "Petilil", "Lilligant", "Combee", "Vespiquen", "Exeggcute", "Exeggutor", "Ditto", "Porygon", "Porygon2", "Porygon-Z",
 			];
 			const species = this.dex.species.get(set.species || set.name);
 			if (!ioaDex.includes(species.baseSpecies) && !ioaDex.includes(species.name) &&
@@ -392,10 +392,10 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	crowntundrapokedex: {
 		effectType: 'ValidatorRule',
 		name: 'Crown Tundra Pokedex',
-		desc: "Only allows Pok&eacute;mon native to the Crown Tundra in the Galar Region (Sw/Sh DLC2)",
+		desc: "Only allows Pokemon native to the Galar region's Crown Tundra (Sword/Shield DLC2)",
 		onValidateSet(set, format) {
 			const tundraDex = [
-				"Nidoran-F", "Nidorina", "Nidoqueen", "Nidoran-M", "Nidorino", "Nidoking", "Clefairy", "Clefable", "Zubat", "Golbat", "Ponyta", "Rapidash", "Mr. Mime", "Jynx", "Electabuzz", "Magmar", "Magikarp", "Gyarados", "Lapras", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Omanyte", "Omastar", "Kabuto", "Kabutops", "Aerodactyl", "Snorlax", "Articuno", "Zapdos", "Moltres", "Dratini", "Dragonair", "Dragonite", "Crobat", "Cleffa", "Espeon", "Umbreon", "Shuckle", "Sneasel", "Swinub", "Piloswine", "Delibird", "Smoochum", "Elekid", "Magby", "Larvitar", "Pupitar", "Tyranitar", "Zigzagoon", "Linoone", "Sableye", "Mawile", "Aron", "Lairon", "Aggron", "Swablu", "Altaria", "Barboach", "Whiscash", "Baltoy", "Claydol", "Lileep", "Cradily", "Anorith", "Armaldo", "Feebas", "Milotic", "Absol", "Snorunt", "Glalie", "Spheal", "Sealeo", "Walrein", "Relicanth", "Bagon", "Shelgon", "Salamence", "Beldum", "Metang", "Metagross", "Regirock", "Regice", "Registeel", "Bronzor", "Bronzong", "Spiritomb", "Gible", "Gabite", "Garchomp", "Munchlax", "Riolu", "Lucario", "Snover", "Abomasnow", "Weavile", "Electivire", "Magmortar", "Leafeon", "Glaceon", "Mamoswine", "Froslass", "Audino", "Timburr", "Gurdurr", "Conkeldurr", "Cottonee", "Whimsicott", "Basculin", "Darumaka", "Darmanitan", "Tirtouga", "Carracosta", "Archen", "Archeops", "Gothita", "Gothorita", "Gothitelle", "Solosis", "Duosion", "Reuniclus", "Vanillite", "Vanillish", "Vanilluxe", "Karrablast", "Escavalier", "Joltik", "Galvantula", "Ferroseed", "Ferrothorn", "Litwick", "Lampent", "Chandelure", "Cubchoo", "Beartic", "Cryogonal", "Shelmet", "Accelgor", "Druddigon", "Golett", "Golurk", "Heatmor", "Durant", "Deino", "Zweilous", "Hydreigon", "Cobalion", "Terrakion", "Virizion", "Tyrunt", "Tyrantrum", "Amaura", "Aurorus", "Sylveon", "Carbink", "Phantump", "Trevenant", "Bergmite", "Avalugg", "Noibat", "Noivern", "Dewpider", "Araquanid", "Mimikyu", "Dhelmise", "Skwovet", "Greedent", "Rookidee", "Corvisquire", "Corviknight", "Gossifleur", "Eldegoss", "Wooloo", "Dubwool", "Yamper", "Boltund", "Rolycoly", "Carkol", "Coalossal", "Sizzlipede", "Centiskorch", "Sinistea", "Polteageist", "Hatenna", "Hattrem", "Hatterene", "Impidimp", "Morgrem", "Grimmsnarl", "Obstagoon", "Mr. Rime", "Pincurchin", "Snom", "Frosmoth", "Stonjourner", "Eiscue", "Indeedee", "Morpeko", "Cufant", "Copperajah", "Dreepy", "Drakloak", "Dragapult", "Regieleki", "Regidrago", "Glastrier", "Spectrier",
+				"Nidoran-F", "Nidorina", "Nidoqueen", "Nidoran-M", "Nidorino", "Nidoking", "Clefairy", "Clefable", "Zubat", "Golbat", "Ponyta", "Rapidash", "Mr. Mime", "Jynx", "Electabuzz", "Magmar", "Magikarp", "Gyarados", "Lapras", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Omanyte", "Omastar", "Kabuto", "Kabutops", "Aerodactyl", "Snorlax", "Articuno", "Zapdos", "Moltres", "Dratini", "Dragonair", "Dragonite", "Crobat", "Cleffa", "Espeon", "Umbreon", "Shuckle", "Sneasel", "Swinub", "Piloswine", "Delibird", "Smoochum", "Elekid", "Magby", "Larvitar", "Pupitar", "Tyranitar", "Zigzagoon", "Linoone", "Sableye", "Mawile", "Aron", "Lairon", "Aggron", "Swablu", "Altaria", "Barboach", "Whiscash", "Baltoy", "Claydol", "Lileep", "Cradily", "Anorith", "Armaldo", "Feebas", "Milotic", "Absol", "Snorunt", "Glalie", "Spheal", "Sealeo", "Walrein", "Relicanth", "Bagon", "Shelgon", "Salamence", "Beldum", "Metang", "Metagross", "Regirock", "Regice", "Registeel", "Bronzor", "Bronzong", "Mime Jr.", "Spiritomb", "Gible", "Gabite", "Garchomp", "Munchlax", "Riolu", "Lucario", "Snover", "Abomasnow", "Weavile", "Electivire", "Magmortar", "Leafeon", "Glaceon", "Mamoswine", "Froslass", "Audino", "Timburr", "Gurdurr", "Conkeldurr", "Cottonee", "Whimsicott", "Basculin", "Darumaka", "Darmanitan", "Tirtouga", "Carracosta", "Archen", "Archeops", "Gothita", "Gothorita", "Gothitelle", "Solosis", "Duosion", "Reuniclus", "Vanillite", "Vanillish", "Vanilluxe", "Karrablast", "Escavalier", "Joltik", "Galvantula", "Ferroseed", "Ferrothorn", "Litwick", "Lampent", "Chandelure", "Cubchoo", "Beartic", "Cryogonal", "Shelmet", "Accelgor", "Druddigon", "Golett", "Golurk", "Heatmor", "Durant", "Deino", "Zweilous", "Hydreigon", "Cobalion", "Terrakion", "Virizion", "Tyrunt", "Tyrantrum", "Amaura", "Aurorus", "Sylveon", "Carbink", "Phantump", "Trevenant", "Bergmite", "Avalugg", "Noibat", "Noivern", "Dewpider", "Araquanid", "Mimikyu", "Dhelmise", "Skwovet", "Greedent", "Rookidee", "Corvisquire", "Corviknight", "Gossifleur", "Eldegoss", "Wooloo", "Dubwool", "Yamper", "Boltund", "Rolycoly", "Carkol", "Coalossal", "Sizzlipede", "Centiskorch", "Sinistea", "Polteageist", "Hatenna", "Hattrem", "Hatterene", "Impidimp", "Morgrem", "Grimmsnarl", "Obstagoon", "Mr. Rime", "Pincurchin", "Snom", "Frosmoth", "Stonjourner", "Eiscue", "Indeedee", "Morpeko", "Cufant", "Copperajah", "Dreepy", "Drakloak", "Dragapult", "Regieleki", "Regidrago", "Glastrier", "Spectrier",
 			];
 			const species = this.dex.species.get(set.species || set.name);
 			if (!tundraDex.includes(species.baseSpecies) && !tundraDex.includes(species.name)) {
@@ -406,7 +406,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	galarexpansionpokedex: {
 		effectType: 'ValidatorRule',
 		name: 'Galar Expansion Pokedex',
-		desc: "Only allows Pok&eacute;mon native to the Galar region, Isle of Armor, or Crown Tundra (Sw/Sh + Expansion Pass)",
+		desc: "Only allows Pokemon native to the Galar region, Isle of Armor, or Crown Tundra (Sword/Shield + Expansion Pass)",
 		onValidateSet(set, format) {
 			const galarDex = [
 				"Grookey", "Thwackey", "Rillaboom", "Scorbunny", "Raboot", "Cinderace", "Sobble", "Drizzile", "Inteleon", "Blipbug", "Dottler", "Orbeetle", "Caterpie", "Metapod", "Butterfree", "Grubbin", "Charjabug", "Vikavolt", "Hoothoot", "Noctowl", "Rookidee", "Corvisquire", "Corviknight", "Skwovet", "Greedent", "Pidove", "Tranquill", "Unfezant", "Nickit", "Thievul", "Zigzagoon", "Linoone", "Obstagoon", "Wooloo", "Dubwool", "Lotad", "Lombre", "Ludicolo", "Seedot", "Nuzleaf", "Shiftry", "Chewtle", "Drednaw", "Purrloin", "Liepard", "Yamper", "Boltund", "Bunnelby", "Diggersby", "Minccino", "Cinccino", "Bounsweet", "Steenee", "Tsareena", "Oddish", "Gloom", "Vileplume", "Bellossom", "Budew", "Roselia", "Roserade", "Wingull", "Pelipper", "Joltik", "Galvantula", "Electrike", "Manectric", "Vulpix", "Ninetales", "Growlithe", "Arcanine", "Vanillite", "Vanillish", "Vanilluxe", "Swinub", "Piloswine", "Mamoswine", "Delibird", "Snorunt", "Glalie", "Froslass", "Baltoy", "Claydol", "Mudbray", "Mudsdale", "Dwebble", "Crustle", "Golett", "Golurk", "Munna", "Musharna", "Natu", "Xatu", "Stufful", "Bewear", "Snover", "Abomasnow", "Krabby", "Kingler", "Wooper", "Quagsire", "Corphish", "Crawdaunt", "Nincada", "Ninjask", "Shedinja", "Tyrogue", "Hitmonlee", "Hitmonchan", "Hitmontop", "Pancham", "Pangoro", "Klink", "Klang", "Klinklang", "Combee", "Vespiquen", "Bronzor", "Bronzong", "Ralts", "Kirlia", "Gardevoir", "Gallade", "Drifloon", "Drifblim", "Gossifleur", "Eldegoss", "Cherubi", "Cherrim", "Stunky", "Skuntank", "Tympole", "Palpitoad", "Seismitoad", "Duskull", "Dusclops", "Dusknoir", "Machop", "Machoke", "Machamp", "Gastly", "Haunter", "Gengar", "Magikarp", "Gyarados", "Goldeen", "Seaking", "Remoraid", "Octillery", "Shellder", "Cloyster", "Feebas", "Milotic", "Basculin", "Wishiwashi", "Pyukumuku", "Trubbish", "Garbodor", "Sizzlipede", "Centiskorch", "Rolycoly", "Carkol", "Coalossal", "Diglett", "Dugtrio", "Drilbur", "Excadrill", "Roggenrola", "Boldore", "Gigalith", "Timburr", "Gurdurr", "Conkeldurr", "Woobat", "Swoobat", "Noibat", "Noivern", "Onix", "Steelix", "Arrokuda", "Barraskewda", "Meowth", "Perrserker", "Persian", "Milcery", "Alcremie", "Cutiefly", "Ribombee", "Ferroseed", "Ferrothorn", "Pumpkaboo", "Gourgeist", "Pichu", "Pikachu", "Raichu", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Espeon", "Umbreon", "Leafeon", "Glaceon", "Sylveon", "Applin", "Flapple", "Appletun", "Espurr", "Meowstic", "Swirlix", "Slurpuff", "Spritzee", "Aromatisse", "Dewpider", "Araquanid", "Wynaut", "Wobbuffet", "Farfetch\u2019d", "Sirfetch\u2019d", "Chinchou", "Lanturn", "Croagunk", "Toxicroak", "Scraggy", "Scrafty", "Stunfisk", "Shuckle", "Barboach", "Whiscash", "Shellos", "Gastrodon", "Wimpod", "Golisopod", "Binacle", "Barbaracle", "Corsola", "Cursola", "Impidimp", "Morgrem", "Grimmsnarl", "Hatenna", "Hattrem", "Hatterene", "Salandit", "Salazzle", "Pawniard", "Bisharp", "Throh", "Sawk", "Koffing", "Weezing", "Bonsly", "Sudowoodo", "Cleffa", "Clefairy", "Clefable", "Togepi", "Togetic", "Togekiss", "Munchlax", "Snorlax", "Cottonee", "Whimsicott", "Rhyhorn", "Rhydon", "Rhyperior", "Gothita", "Gothorita", "Gothitelle", "Solosis", "Duosion", "Reuniclus", "Karrablast", "Escavalier", "Shelmet", "Accelgor", "Elgyem", "Beheeyem", "Cubchoo", "Beartic", "Rufflet", "Braviary", "Vullaby", "Mandibuzz", "Skorupi", "Drapion", "Litwick", "Lampent", "Chandelure", "Inkay", "Malamar", "Sneasel", "Weavile", "Sableye", "Mawile", "Maractus", "Sigilyph", "Riolu", "Lucario", "Torkoal", "Mimikyu", "Cufant", "Copperajah", "Qwilfish", "Frillish", "Jellicent", "Mareanie", "Toxapex", "Cramorant", "Toxel", "Toxtricity", "Toxtricity-Low-Key", "Silicobra", "Sandaconda", "Hippopotas", "Hippowdon", "Durant", "Heatmor", "Helioptile", "Heliolisk", "Hawlucha", "Trapinch", "Vibrava", "Flygon", "Axew", "Fraxure", "Haxorus", "Yamask", "Runerigus", "Cofagrigus", "Honedge", "Doublade", "Aegislash", "Ponyta", "Rapidash", "Sinistea", "Polteageist", "Indeedee", "Phantump", "Trevenant", "Morelull", "Shiinotic", "Oranguru", "Passimian", "Morpeko", "Falinks", "Drampa", "Turtonator", "Togedemaru", "Snom", "Frosmoth", "Clobbopus", "Grapploct", "Pincurchin", "Mantyke", "Mantine", "Wailmer", "Wailord", "Bergmite", "Avalugg", "Dhelmise", "Lapras", "Lunatone", "Solrock", "Mime Jr.", "Mr. Mime", "Mr. Rime", "Darumaka", "Darmanitan", "Stonjourner", "Eiscue", "Duraludon", "Rotom", "Ditto", "Dracozolt", "Arctozolt", "Dracovish", "Arctovish", "Charmander", "Charmeleon", "Charizard", "Type: Null", "Silvally", "Larvitar", "Pupitar", "Tyranitar", "Deino", "Zweilous", "Hydreigon", "Goomy", "Sliggoo", "Goodra", "Jangmo-o", "Hakamo-o", "Kommo-o", "Dreepy", "Drakloak", "Dragapult",
@@ -422,7 +422,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	paldeapokedex: {
 		effectType: 'ValidatorRule',
 		name: 'Paldea Pokedex',
-		desc: "Only allows Pok&eacute;mon native to the Paldea region (SV)",
+		desc: "Only allows Pokemon native to the Paldea region (Scarlet/Violet)",
 		banlist: [
 			'Arcanine-Hisui', 'Avalugg-Hisui', 'Basculin-White-Striped', 'Braviary-Hisui', 'Diglett-Alola', 'Dugtrio-Alola', 'Electrode-Hisui', 'Gimmighoul-Roaming',
 			'Goodra-Hisui', 'Grimer-Alola', 'Growlithe-Hisui', 'Lilligant-Hisui', 'Meowth-Alola', 'Meowth-Galar', 'Muk-Alola', 'Persian-Alola', 'Qwilfish-Hisui',
@@ -443,7 +443,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	kitakamipokedex: {
 		effectType: 'ValidatorRule',
 		name: 'Kitakami Pokedex',
-		desc: "Only allows Pok&eacute;mon native to the Kitakami region (SV DLC1)",
+		desc: "Only allows Pokemon native to the land of Kitakami (Scarlet/Violet DLC1)",
 		banlist: [
 			'Wooper-Paldea', 'Raichu-Alola', 'Vulpix-Alola', 'Ninetales-Alola', 'Growlithe-Hisui', 'Arcanine-Hisui',
 			'Geodude-Alola', 'Graveler-Alola', 'Golem-Alola', 'Sandshrew-Alola', 'Sandslash-Alola', 'Weezing-Galar',
@@ -463,7 +463,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	blueberrypokedex: {
 		effectType: 'ValidatorRule',
 		name: 'Blueberry Pokedex',
-		desc: "Only allows Pok&eacute;mon native to the Blueberry Academy (SV DLC2)",
+		desc: "Only allows Pokemon native to the Blueberry Academy (Scarlet/Violet DLC2)",
 		banlist: [
 			'Diglett-Base', 'Dugtrio-Base', 'Grimer-Base', 'Muk-Base', 'Slowpoke-Base', 'Slowbro-Base', 'Slowking-Base',
 			'Geodude-Base', 'Graveler-Base', 'Golem-Base', 'Qwilfish-Base', 'Sandshrew-Base', 'Sandslash-Base',
@@ -483,10 +483,10 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	potd: {
 		effectType: 'Rule',
 		name: 'PotD',
-		desc: "Forces the Pokemon of the Day onto every random team.",
+		desc: "Forces the Pokemon of the Day onto every random team",
 		onBegin() {
 			if (global.Config?.potd) {
-				this.add('rule', "Pokemon of the Day: " + this.dex.species.get(Config.potd).name);
+				this.add('rule', "Pokemon of the Day: " + this.dex.species.get(global.Config.potd).name);
 			}
 		},
 	},
@@ -506,7 +506,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				throw new Error(`Invalid type "${type.name}" in Generation ${this.dex.gen}`);
 			}
 			if (type.name === 'Stellar') {
-				throw new Error(`There are no Stellar-type Pok\u00e9mon.`);
+				throw new Error(`There are no Stellar-type Pokemon.`);
 			}
 			return type.name;
 		},
@@ -521,7 +521,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	forcemonocolor: {
 		effectType: 'ValidatorRule',
 		name: 'Force Monocolor',
-		desc: `Forces all teams to have Pok&eacute;mon of the same color. Usage: Force Monocolor = [Color], e.g. "Force Monocolor = Blue"`,
+		desc: `Forces all teams to have Pokemon of the same color. Usage: Force Monocolor = [Color], e.g. "Force Monocolor = Blue"`,
 		hasValue: true,
 		onValidateRule(value) {
 			const validColors = ["Black", "Blue", "Brown", "Gray", "Green", "Pink", "Purple", "Red", "White", "Yellow"];
@@ -544,7 +544,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	forceteratype: {
 		effectType: 'ValidatorRule',
 		name: 'Force Tera Type',
-		desc: `Forces all Pok&eacute;mon to have the same Tera Type. Usage: Force Tera Type = [Type], e.g. "Force Tera Type = Dragon"`,
+		desc: `Forces all Pokemon to have the same Tera Type. Usage: Force Tera Type = [Type], e.g. "Force Tera Type = Dragon"`,
 		hasValue: true,
 		onValidateRule(value) {
 			if (this.dex.gen !== 9) {
@@ -569,6 +569,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 		desc: `Forces a Pokemon to be on the team and selected at Team Preview. Usage: Force Select = [Pokemon], e.g. "Force Select = Magikarp"`,
 		hasValue: true,
 		onValidateRule(value) {
+			if (this.format.team) throw new Error(`Randomized formats do not currently support Force Select.`);
 			if (!this.dex.species.get(value).exists) throw new Error(`Misspelled Pokemon "${value}"`);
 		},
 		onValidateTeam(team) {
@@ -595,7 +596,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	evlimits: {
 		effectType: 'ValidatorRule',
 		name: 'EV Limits',
-		desc: "Require EVs to be in specific ranges, such as: \"EV Limits = Atk 0-124 / Def 100-252\"",
+		desc: "Requires EVs to be in specific ranges, such as: \"EV Limits = Atk 0-124 / Def 100-252\"",
 		hasValue: true,
 		onValidateRule(value) {
 			if (!value) throw new Error(`To remove EV limits, use "! EV Limits"`);
@@ -634,7 +635,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	teampreview: {
 		effectType: 'Rule',
 		name: 'Team Preview',
-		desc: "Allows each player to see the Pok&eacute;mon on their opponent's team before they choose their lead Pok&eacute;mon",
+		desc: "Allows players to see the Pokemon on their opponent's team before selecting their lead Pokemon",
 		onBegin() {
 			if (this.ruleTable.has(`teratypepreview`)) {
 				this.add('rule', 'Tera Type Preview: Tera Types are shown at Team Preview');
@@ -667,7 +668,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	teratypepreview: {
 		effectType: 'Rule',
 		name: 'Tera Type Preview',
-		desc: "Allows each player to see the Tera Type of the Pok&eacute;mon on their opponent's team before they choose their lead Pok&eacute;mon",
+		desc: "Allows players to see the Tera Types of each Pokemon on their opponent's team before selecting their lead Pokemon",
 		onValidateRule() {
 			if (!this.ruleTable.has('teampreview')) {
 				throw new Error(`The "Tera Type Preview" rule${this.ruleTable.blame('teratypepreview')} requires Team Preview.`);
@@ -678,19 +679,19 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	onevsone: {
 		effectType: 'Rule',
 		name: 'One vs One',
-		desc: "Only allows one Pok&eacute;mon in battle",
+		desc: "Only allows one Pokemon in battle",
 		ruleset: ['Picked Team Size = 1'],
 	},
 	twovstwo: {
 		effectType: 'Rule',
 		name: 'Two vs Two',
-		desc: "Only allows two Pok&eacute;mon in battle",
+		desc: "Only allows two Pokemon in battle",
 		ruleset: ['Picked Team Size = 2'],
 	},
 	littlecup: {
 		effectType: 'ValidatorRule',
 		name: 'Little Cup',
-		desc: "Only allows Pok&eacute;mon that can evolve and don't have any prior evolutions",
+		desc: "Only allows Pokemon that can evolve and don't have any prior evolutions",
 		ruleset: ['Max Level = 5'],
 		onValidateSet(set) {
 			const species = this.dex.species.get(set.species || set.name);
@@ -724,7 +725,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	timergrace: {
 		effectType: 'Rule',
 		name: 'Timer Grace',
-		desc: "Grace period between timer activation and when total time starts ticking down.",
+		desc: "Grace period between timer activation and when total time starts ticking down",
 		hasValue: 'positive-integer',
 		// hardcoded in server/room-battle.ts
 	},
@@ -766,7 +767,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 		name: 'Blitz',
 		// THIS 100% INTENTIONALLY SAYS TEN SECONDS PER TURN
 		// IGNORE Max Per Turn. Add Per Turn IS 5, TRANSLATING TO AN INCREMENT OF 10.
-		desc: "Super-fast 'Blitz' timer giving 30 second Team Preview and 10 seconds per turn.",
+		desc: "Super-fast 'Blitz' timer giving 30 second Team Preview and 10 seconds per turn",
 		onBegin() {
 			this.add('rule', 'Blitz: Super-fast timer');
 		},
@@ -788,16 +789,16 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	speciesclause: {
 		effectType: 'ValidatorRule',
 		name: 'Species Clause',
-		desc: "Prevents teams from having more than one Pok&eacute;mon from the same species",
+		desc: "Prevents teams from having more than one Pokemon from the same species",
 		onBegin() {
-			this.add('rule', 'Species Clause: Limit one of each Pokémon');
+			this.add('rule', 'Species Clause: Limit one of each Pokemon');
 		},
 		onValidateTeam(team, format) {
 			const speciesTable = new Set<number>();
 			for (const set of team) {
 				const species = this.dex.species.get(set.species);
 				if (speciesTable.has(species.num)) {
-					return [`You are limited to one of each Pokémon by Species Clause.`, `(You have more than one ${species.baseSpecies})`];
+					return [`You are limited to one of each Pokemon by Species Clause.`, `(You have more than one ${species.baseSpecies})`];
 				}
 				speciesTable.add(species.num);
 			}
@@ -806,7 +807,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	nicknameclause: {
 		effectType: 'ValidatorRule',
 		name: 'Nickname Clause',
-		desc: "Prevents teams from having more than one Pok&eacute;mon with the same nickname",
+		desc: "Prevents teams from having more than one Pokemon with the same nickname",
 		onValidateTeam(team, format) {
 			const nameTable = new Set<string>();
 			for (const set of team) {
@@ -814,7 +815,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				if (name) {
 					if (name === this.dex.species.get(set.species).baseSpecies) continue;
 					if (nameTable.has(name)) {
-						return [`Your Pokémon must have different nicknames.`, `(You have more than one ${name})`];
+						return [`Your Pokemon must have different nicknames.`, `(You have more than one ${name})`];
 					}
 					nameTable.add(name);
 				}
@@ -826,7 +827,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	beatupnicknamesmod: {
 		effectType: 'Rule',
 		name: 'Beat Up Nicknames Mod',
-		desc: "Prevents Beat Up from revealing any party members, enforcing gameplay that assumes optimal Pok&eacute;mon nicknaming strategies.",
+		desc: "Prevents Beat Up from revealing the names of party members",
 		onBegin() {
 			if (this.gen <= 4) {
 				this.add('rule', `Beat Up Nicknames Mod: Beat Up will not reveal any party members`);
@@ -838,7 +839,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	itemclause: {
 		effectType: 'ValidatorRule',
 		name: 'Item Clause',
-		desc: "Prevents teams from having more than one Pok&eacute;mon with the same item",
+		desc: "Prevents teams from having more than one Pokemon with the same item",
 		hasValue: 'positive-integer',
 		onBegin() {
 			this.add('rule', `Item Clause: Limit ${this.ruleTable.valueRules.get('itemclause') || 1} of each item`);
@@ -870,10 +871,10 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	abilityclause: {
 		effectType: 'ValidatorRule',
 		name: 'Ability Clause',
-		desc: "Prevents teams from having Pok&eacute;mon with the same ability than allowed",
+		desc: "Prevents teams from having more Pokemon with the same Ability than allowed",
 		hasValue: 'positive-integer',
 		onBegin() {
-			const num = this.ruleTable.valueRules.get('abilityclause');
+			const num = this.ruleTable.valueRules.get('abilityclause')!;
 			this.add('rule', `${num} Ability Clause: Limit ${num} of each ability`);
 		},
 		onValidateRule(value) {
@@ -921,25 +922,16 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	ohkoclause: {
 		effectType: 'ValidatorRule',
 		name: 'OHKO Clause',
-		desc: "Bans all OHKO moves, such as Fissure",
+		desc: "Bans all OHKO moves",
+		banlist: ['Fissure', 'Guillotine', 'Horn Drill', 'Sheer Cold'],
 		onBegin() {
 			this.add('rule', 'OHKO Clause: OHKO moves are banned');
-		},
-		onValidateSet(set) {
-			const problems: string[] = [];
-			if (set.moves) {
-				for (const moveId of set.moves) {
-					const move = this.dex.moves.get(moveId);
-					if (move.ohko) problems.push(move.name + ' is banned by OHKO Clause.');
-				}
-			}
-			return problems;
 		},
 	},
 	evasionclause: {
 		effectType: 'ValidatorRule',
 		name: 'Evasion Clause',
-		desc: "Bans abilities, items, and moves that boost Evasion",
+		desc: "Bans Abilities, items, and moves that boost evasiveness",
 		ruleset: ['Evasion Abilities Clause', 'Evasion Items Clause', 'Evasion Moves Clause'],
 		onBegin() {
 			this.add('rule', 'Evasion Clause: Evasion abilities, items, and moves are banned');
@@ -948,7 +940,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	evasionabilitiesclause: {
 		effectType: 'ValidatorRule',
 		name: 'Evasion Abilities Clause',
-		desc: "Bans abilities that boost Evasion under certain weather conditions",
+		desc: "Bans Abilities that boost evasiveness under certain weather conditions",
 		banlist: ['Sand Veil', 'Snow Cloak'],
 		onBegin() {
 			this.add('rule', 'Evasion Abilities Clause: Evasion abilities are banned');
@@ -957,7 +949,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	evasionitemsclause: {
 		effectType: 'ValidatorRule',
 		name: 'Evasion Items Clause',
-		desc: "Bans items that lower the accuracy of moves used against the user",
+		desc: "Bans items that lower the accuracy of moves used against the holder",
 		banlist: ['Bright Powder', 'Lax Incense'],
 		onBegin() {
 			this.add('rule', 'Evasion Items Clause: Evasion items are banned');
@@ -966,7 +958,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	evasionmovesclause: {
 		effectType: 'ValidatorRule',
 		name: 'Evasion Moves Clause',
-		desc: "Bans moves that consistently raise the user's evasion when used",
+		desc: "Bans moves that can raise the user's evasiveness",
 		banlist: ['Acupressure', 'Minimize', 'Double Team'],
 		onBegin() {
 			this.add('rule', 'Evasion Moves Clause: Evasion moves are banned');
@@ -986,7 +978,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	accuracytrapclause: {
 		effectType: 'ValidatorRule',
 		name: 'Accuracy Trap Clause',
-		desc: "Bans guaranteed accuracy-dropping moves when used with a trapping move/ability on the same Pok&eacute;mon",
+		desc: "Bans guaranteed accuracy-dropping moves on Pokemon that also have a trapping move or Ability",
 		onValidateSet(set, format, setHas, teamHas) {
 			const trapping = [
 				'arenatrap', 'magnetpull', 'shadowtag', 'block', 'meanlook', 'spiderweb', 'anchorshot', 'jawlock', 'octolock', 'spiritshackle', 'thousandwaves',
@@ -1007,26 +999,16 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	sleepmovesclause: {
 		effectType: 'ValidatorRule',
 		name: 'Sleep Moves Clause',
-		desc: "Bans all moves that induce sleep, such as Hypnosis",
-		banlist: ['Yawn'],
+		desc: "Bans Status moves that induce drowsiness or sleep",
+		banlist: ['Dark Void', 'Grass Whistle', 'Hypnosis', 'Lovely Kiss', 'Sing', 'Sleep Powder', 'Spore', 'Yawn'],
 		onBegin() {
 			this.add('rule', 'Sleep Moves Clause: Sleep-inducing moves are banned');
-		},
-		onValidateSet(set) {
-			const problems = [];
-			if (set.moves) {
-				for (const id of set.moves) {
-					const move = this.dex.moves.get(id);
-					if (move.status === 'slp') problems.push(move.name + ' is banned by Sleep Moves Clause.');
-				}
-			}
-			return problems;
 		},
 	},
 	gravitysleepclause: {
 		effectType: 'ValidatorRule',
 		name: 'Gravity Sleep Clause',
-		desc: "Bans sleep moves below 100% accuracy, in conjunction with Gravity or Gigantamax Orbeetle",
+		desc: "Bans teams with any sleep move below 100% accuracy along with Gravity or Gigantamax Orbeetle",
 		banlist: [
 			'Gravity ++ Dark Void', 'Gravity ++ Grass Whistle', 'Gravity ++ Hypnosis', 'Gravity ++ Lovely Kiss', 'Gravity ++ Sing', 'Gravity ++ Sleep Powder',
 		],
@@ -1050,7 +1032,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				}
 			}
 			if (hasOrbeetle && hasSleepMove) {
-				return [`The combination of Gravity and Gigantamax Orbeetle on the same team is banned.`];
+				return [`The combination of inaccurate sleep move and Gigantamax Orbeetle on the same team is banned.`];
 			}
 		},
 		onBegin() {
@@ -1069,14 +1051,14 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	drypassclause: {
 		effectType: 'ValidatorRule',
 		name: 'DryPass Clause',
-		desc: "Stops teams from bringing Pok&eacute;mon with Baton Pass + any form of trapping, residual recovery, boosting, or Substitute.",
+		desc: "Stops teams from bringing Pokemon with Baton Pass + any form of trapping, residual recovery, boosting, or Substitute",
 		ruleset: ['Baton Pass Stat Clause', 'Baton Pass Stat Trap Clause'],
 		banlist: ['Baton Pass + Substitute', 'Baton Pass + Ingrain', 'Baton Pass + Aqua Ring', 'Baton Pass + Block', 'Baton Pass + Mean Look', 'Baton Pass + Spider Web', 'Baton Pass + Jaw Lock'],
 	},
 	batonpassclause: {
 		effectType: 'ValidatorRule',
 		name: 'Baton Pass Clause',
-		desc: "Stops teams from having more than one Pok&eacute;mon with Baton Pass, and no Pok&eacute;mon may be capable of passing boosts to both Speed and another stat",
+		desc: "Stops teams from having more than one Pokemon with Baton Pass, and no Pokemon may be capable of passing boosts to both Speed and another stat",
 		banlist: ["Baton Pass > 1"],
 		onBegin() {
 			this.add('rule', 'Baton Pass Clause: Limit one Baton Passer, can\'t pass Spe and other stats simultaneously');
@@ -1147,7 +1129,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	onebatonpassclause: {
 		effectType: 'ValidatorRule',
 		name: 'One Baton Pass Clause',
-		desc: "Stops teams from having more than one Pok&eacute;mon with Baton Pass",
+		desc: "Stops teams from having more than one Pokemon with Baton Pass",
 		banlist: ["Baton Pass > 1"],
 		onBegin() {
 			this.add('rule', 'One Baton Pass Clause: Limit one Baton Passer');
@@ -1156,7 +1138,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	oneboostpasserclause: {
 		effectType: 'ValidatorRule',
 		name: 'One Boost Passer Clause',
-		desc: "Stops teams from having a Pok&eacute;mon with Baton Pass that has multiple ways to boost its stats, and no more than one Baton Passer may be able to boost its stats",
+		desc: "Stops teams from having a Pokemon with Baton Pass that has multiple ways to boost its stats, and no more than one Baton Passer may be able to boost its stats",
 		onBegin() {
 			this.add('rule', 'One Boost Passer Clause: Limit one Baton Passer that has a way to boost its stats');
 		},
@@ -1164,7 +1146,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			const boostingEffects = [
 				'acidarmor', 'agility', 'amnesia', 'apicotberry', 'barrier', 'bellydrum', 'bulkup', 'calmmind', 'cosmicpower', 'curse',
 				'defensecurl', 'dragondance', 'ganlonberry', 'growth', 'harden', 'howl', 'irondefense', 'liechiberry', 'meditate',
-				'petayaberry', 'salacberry', 'sharpen', 'speedboost', 'starfberry', 'swordsdance', 'tailglow', 'withdraw',
+				'petayaberry', 'recycle', 'salacberry', 'sharpen', 'speedboost', 'starfberry', 'swordsdance', 'tailglow', 'withdraw',
 			];
 			let passers = 0;
 			for (const set of team) {
@@ -1194,7 +1176,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	batonpassstatclause: {
 		effectType: 'ValidatorRule',
 		name: 'Baton Pass Stat Clause',
-		desc: "Stops teams from having a Pok&eacute;mon with Baton Pass that has any way to boost its stats",
+		desc: "Stops teams from having a Pokemon with Baton Pass that has any way to boost its stats",
 		onBegin() {
 			this.add('rule', 'Baton Pass Stat Clause: No Baton Passer may have a way to boost its stats');
 		},
@@ -1232,7 +1214,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	speedpassclause: {
 		effectType: 'ValidatorRule',
 		name: 'Speed Pass Clause',
-		desc: "Stops teams from having a Pok&eacute;mon with Baton Pass that can boost its Speed",
+		desc: "Stops teams from having a Pokemon with Baton Pass that can boost its Speed",
 		onBegin() {
 			this.add('rule', 'Baton Pass Stat Clause: No Baton Passer may have a way to boost its Speed');
 		},
@@ -1263,7 +1245,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	batonpasstrapclause: {
 		effectType: 'ValidatorRule',
 		name: 'Baton Pass Trap Clause',
-		desc: "Stops teams from having a Pok&eacute;mon with Baton Pass that has any way to trap Pok&eacute;mon.",
+		desc: "Stops teams from having a Pokemon with Baton Pass that has any way to trap Pokemon",
 		onValidateTeam(team, format, teamHas) {
 			const trappingMoves = ['block', 'fairylock', 'meanlook', 'octolock', 'spiderweb'];
 			for (const set of team) {
@@ -1277,16 +1259,17 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	batonpassstattrapclause: {
 		effectType: 'ValidatorRule',
 		name: 'Baton Pass Stat Trap Clause',
-		desc: "Stops teams from having a Pok&eacute;mon with Baton Pass that has any way to boost its stats or trap Pok&eacute;mon.",
+		desc: "Stops teams from having a Pokemon with Baton Pass that has any way to boost its stats or trap Pokemon",
 		onBegin() {
-			this.add('rule', 'Baton Pass Stat Trap Clause: No Baton Passer may have a way to boost stats or trap Pok\u00e9mon');
+			this.add('rule', 'Baton Pass Stat Trap Clause: No Baton Passer may have a way to boost stats or trap Pokemon');
 		},
 		onValidateTeam(team) {
 			const statBoostOrTrapping = [
 				'Acid Armor', 'Acupressure', 'Agility', 'Amnesia', 'Ancient Power', 'Assist', 'Barrier', 'Belly Drum', 'Block', 'Bulk Up', 'Calm Mind', 'Charge',
 				'Charge Beam', 'Cosmic Power', 'Curse', 'Defend Order', 'Defense Curl', 'Dragon Dance', 'Growth', 'Guard Swap', 'Harden', 'Heart Swap', 'Howl',
 				'Iron Defense', 'Ingrain', 'Mean Look', 'Meteor Mash', 'Meditate', 'Metal Claw', 'Nasty Plot', 'Ominous Wind', 'Power Trick', 'Psych Up', 'Rage',
-				'Rock Polish', 'Sharpen', 'Silver Wind', 'Skull Bash', 'Spider Web', 'Steel Wing', 'Stockpile', 'Swords Dance', 'Tail Glow', 'Withdraw', 'Speed Boost',
+				'Recycle', 'Rock Polish', 'Sharpen', 'Silver Wind', 'Skull Bash', 'Spider Web', 'Steel Wing', 'Stockpile', 'Swords Dance', 'Tail Glow', 'Withdraw',
+				'Speed Boost',
 				'Apicot Berry', 'Ganlon Berry', 'Liechi Berry', 'Petaya Berry', 'Salac Berry', 'Starf Berry', 'Kee Berry', 'Maranga Berry', 'Weakness Policy',
 				'Blunder Policy', 'Luminiscent Moss', 'Snowball', 'Throat Spray', 'Mirror Herb', 'Adrenaline Orb',
 			].map(this.toID);
@@ -1329,7 +1312,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	zmoveclause: {
 		effectType: 'ValidatorRule',
 		name: 'Z-Move Clause',
-		desc: "Bans Pok&eacute;mon from holding Z-Crystals",
+		desc: "Bans Pokemon from holding Z-Crystals",
 		onValidateSet(set) {
 			const item = this.dex.items.get(set.item);
 			if (item.zMove) return [`${set.name || set.species}'s item ${item.name} is banned by Z-Move Clause.`];
@@ -1341,7 +1324,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	notfullyevolved: {
 		effectType: 'ValidatorRule',
 		name: 'Not Fully Evolved',
-		desc: "Bans Pok&eacute;mon that are fully evolved or can't evolve",
+		desc: "Bans Pokemon that are fully evolved or can't evolve",
 		onValidateSet(set) {
 			const species = this.dex.species.get(set.species);
 			if (!species.nfe) {
@@ -1352,7 +1335,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	hppercentagemod: {
 		effectType: 'Rule',
 		name: 'HP Percentage Mod',
-		desc: "Shows the HP of Pok&eacute;mon in percentages",
+		desc: "Shows the HP of Pokemon in percentages",
 		onBegin() {
 			this.add('rule', 'HP Percentage Mod: HP is shown in percentages');
 			this.reportPercentages = true;
@@ -1361,7 +1344,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	exacthpmod: {
 		effectType: 'Rule',
 		name: 'Exact HP Mod',
-		desc: "Shows the exact HP of all Pok&eacute;mon",
+		desc: "Shows the exact HP of all Pokemon",
 		onBegin() {
 			this.add('rule', 'Exact HP Mod: Exact HP is shown');
 			this.reportExactHP = true;
@@ -1378,8 +1361,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	sleepclausemod: {
 		effectType: 'Rule',
 		name: 'Sleep Clause Mod',
-		desc: "Prevents players from putting more than one of their opponent's Pok&eacute;mon to sleep at a time, and bans Mega Gengar from using Hypnosis",
-		banlist: ['Hypnosis + Gengarite'],
+		desc: "Prevents players from putting more than one of their opponent's Pokemon to sleep at a time",
 		onBegin() {
 			this.add('rule', 'Sleep Clause Mod: Limit one foe put to sleep');
 		},
@@ -1392,7 +1374,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 					if (pokemon.hp && pokemon.status === 'slp') {
 						if (!pokemon.statusState.source?.isAlly(pokemon)) {
 							this.add('-message', 'Sleep Clause Mod activated.');
-							this.hint("Sleep Clause Mod prevents players from putting more than one of their opponent's Pokémon to sleep at a time");
+							this.hint("Sleep Clause Mod prevents players from putting more than one of their opponent's Pokemon to sleep at a time");
 							return false;
 						}
 					}
@@ -1403,7 +1385,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	stadiumsleepclause: {
 		effectType: 'Rule',
 		name: 'Stadium Sleep Clause',
-		desc: "Prevents players from putting one of their opponent's Pok\u00E9mon to sleep if any of the opponent's other Pok\u00E9mon are asleep (different from Sleep Clause Mod because putting your own Pok\u00E9mon to sleep is enough to prevent opponents from putting your others to sleep).",
+		desc: "Prevents players from putting two of their opponent's Pokemon to sleep at a time, even if the first is asleep from Rest",
 		onBegin() {
 			this.add('rule', 'Stadium Sleep Clause: Limit one foe put to sleep');
 		},
@@ -1424,15 +1406,15 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	switchpriorityclausemod: {
 		effectType: 'Rule',
 		name: 'Switch Priority Clause Mod',
-		desc: "Makes a faster Pokémon switch first when double-switching, unlike in Emerald link battles, where player 1's Pokémon would switch first",
+		desc: "Makes a faster Pokemon switch first when double-switching",
 		onBegin() {
-			this.add('rule', 'Switch Priority Clause Mod: Faster Pokémon switch first');
+			this.add('rule', 'Switch Priority Clause Mod: Faster Pokemon switch first');
 		},
 	},
 	desyncclausemod: {
 		effectType: 'Rule',
 		name: 'Desync Clause Mod',
-		desc: 'If a desync would happen, the move resolves to link battle behavior from the acting player\'s perspective. This rule covers online desyncs related to move selection, and offline disparities related to Bide and Psywave.',
+		desc: 'Causes moves to resolve to link battle behavior from the acting player\'s perspective if a desync would happen. This rule covers online desyncs related to move selection, and offline disparities related to Bide and Psywave',
 		onBegin() {
 			this.add('rule', 'Desync Clause Mod: Desyncs resolve to link battle behavior from the acting player\'s perspective.');
 		},
@@ -1442,7 +1424,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	deoxyscamouflageclausemod: {
 		effectType: 'Rule',
 		name: 'Deoxys Camouflage Clause Mod',
-		desc: "Reveals the Deoxys forme when it is sent in battle.",
+		desc: "Reveals the Deoxys forme when it is sent in battle",
 		// Hardcoded into effect, cannot be disabled.
 		onBegin() {
 			this.add('rule', 'Deoxys Camouflage Clause Mod: Reveals the Deoxys forme when it is sent in battle.');
@@ -1451,7 +1433,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	freezeclausemod: {
 		effectType: 'Rule',
 		name: 'Freeze Clause Mod',
-		desc: "Prevents players from freezing more than one of their opponent's Pok&eacute;mon at a time",
+		desc: "Prevents players from freezing more than one of their opponent's Pokemon at a time",
 		onBegin() {
 			this.add('rule', 'Freeze Clause Mod: Limit one foe frozen');
 		},
@@ -1472,9 +1454,9 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	nofreezemod: {
 		effectType: 'Rule',
 		name: 'No Freeze Mod',
-		desc: "Prevents moves from freezing Pok&eacute;mon",
+		desc: "Prevents moves from freezing Pokemon",
 		onBegin() {
-			this.add('rule', 'No Freeze Mod: Moves can\'t freeze Pok\u00e9mon');
+			this.add('rule', 'No Freeze Mod: Moves can\'t freeze Pokemon');
 		},
 		onSetStatus(status, target, source) {
 			if (status.id === 'frz') {
@@ -1486,15 +1468,15 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	sametypeclause: {
 		effectType: 'ValidatorRule',
 		name: 'Same Type Clause',
-		desc: "Forces all Pok&eacute;mon on a team to share a type with each other",
+		desc: "Forces all Pokemon on a team to share a type with each other",
 		onBegin() {
-			this.add('rule', 'Same Type Clause: Pokémon in a team must share a type');
+			this.add('rule', 'Same Type Clause: Pokemon in a team must share a type');
 		},
 		onValidateTeam(team) {
 			let typeTable: string[] = [];
 			for (const [i, set] of team.entries()) {
 				let species = this.dex.species.get(set.species);
-				if (!species.types) return [`Invalid pokemon ${set.name || set.species}`];
+				if (!species.types) return [`Invalid Pokemon ${set.name || set.species}`];
 				if (i === 0) {
 					typeTable = species.types;
 				} else {
@@ -1522,23 +1504,23 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	enforcesameteratype: {
 		effectType: 'ValidatorRule',
 		name: 'Enforce Same Tera Type',
-		desc: "Forces Pok&eacute;mon to have a Tera Type matching one of their original types.",
+		desc: "Forces Pokemon to have a Tera Type matching one of their original types",
 		// implemented in sametypeclause
 	},
 	samecolorclause: {
 		effectType: 'ValidatorRule',
 		name: 'Same Color Clause',
-		desc: "Forces all Pok&eacute;mon on a team to share a color",
+		desc: "Forces all Pokemon on a team to share a color",
 		onBegin() {
-			this.add('rule', 'Same Color Clause: Pokémon in a team must be the same color');
+			this.add('rule', 'Same Color Clause: Pokemon in a team must be the same color');
 		},
 		onValidateTeam(team) {
 			let color = "";
 			for (const [i, set] of team.entries()) {
 				let species = this.dex.species.get(set.species);
-				if (!species.color) return [`Invalid Pok\u00e9mon ${set.name || set.species}`];
+				if (!species.color) return [`Invalid Pokemon ${set.name || set.species}`];
 				if (color && species.color !== color) {
-					return [`All Pok\u00e9mon must share a color.`];
+					return [`All Pokemon must share a color.`];
 				}
 				color = species.color;
 				const item = this.dex.items.get(set.item);
@@ -1556,7 +1538,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	sameletterclause: {
 		effectType: 'ValidatorRule',
 		name: 'Same Letter Clause',
-		desc: "Forces all Pok&eacute;mon species on a team to start with the same letter",
+		desc: "Forces all Pokemon species on a team to start with the same letter",
 		onValidateTeam(team) {
 			let requiredLetter: string | null = null;
 			for (const set of team) {
@@ -1570,7 +1552,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 					requiredLetter = firstLetter;
 				} else if (firstLetter !== requiredLetter) {
 					return [
-						`All Pokémon must belong to species starting with the same letter (currently: ${requiredLetter}); ${species.name} starts with ${firstLetter}.`];
+						`All Pokemon must belong to species starting with the same letter (currently: ${requiredLetter}); ${species.name} starts with ${firstLetter}.`];
 				}
 			}
 		},
@@ -1578,7 +1560,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	megarayquazaclause: {
 		effectType: 'Rule',
 		name: 'Mega Rayquaza Clause',
-		desc: "Prevents Rayquaza from mega evolving",
+		desc: "Prevents Rayquaza from Mega Evolving",
 		onBegin() {
 			this.add('rule', 'Mega Rayquaza Clause: You cannot mega evolve Rayquaza');
 			for (const pokemon of this.getAllPokemon()) {
@@ -1592,10 +1574,19 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			}
 		},
 	},
+	terapagosterastallizationclause: {
+		effectType: 'Rule',
+		name: 'Terapagos Terastallization Clause',
+		desc: "Prevents Terapagos from Terastallizing.",
+		onBegin() {
+			this.add('rule', 'Terapagos Terastallization Clause: You cannot Terastallize Terapagos');
+		},
+		// hardcoded in battle-actions.canTerastallize()
+	},
 	dynamaxclause: {
 		effectType: 'Rule',
 		name: 'Dynamax Clause',
-		desc: "Prevents Pok&eacute;mon from Dynamaxing",
+		desc: "Prevents Pokemon from Dynamaxing",
 		onValidateSet(set) {
 			if (set.gigantamax) {
 				return [
@@ -1614,7 +1605,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	terastalclause: {
 		effectType: 'Rule',
 		name: 'Terastal Clause',
-		desc: "Prevents Pok&eacute;mon from Terastallizing",
+		desc: "Prevents Pokemon from Terastallizing",
 		onBegin() {
 			for (const pokemon of this.getAllPokemon()) {
 				pokemon.canTerastallize = null;
@@ -1631,7 +1622,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	inversemod: {
 		effectType: 'Rule',
 		name: 'Inverse Mod',
-		desc: "The mod for Inverse Battle which inverts the type effectiveness chart; weaknesses become resistances, while resistances and immunities become weaknesses",
+		desc: "Inverts type effectiveness: weaknesses become resistances, while resistances and immunities become weaknesses",
 		onNegateImmunity: false,
 		onBegin() {
 			this.add('rule', 'Inverse Mod: Weaknesses become resistances, while resistances and immunities become weaknesses.');
@@ -1639,7 +1630,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 		onEffectivenessPriority: 1,
 		onEffectiveness(typeMod, target, type, move) {
 			// The effectiveness of Freeze Dry on Water isn't reverted
-			if (move && move.id === 'freezedry' && type === 'Water') return;
+			if (move?.id === 'freezedry' && type === 'Water') return;
 			if (move && !this.dex.getImmunity(move, type)) return 1;
 			// Ignore normal effectiveness, prevents bug with Tera Shell
 			if (typeMod) return -typeMod;
@@ -1649,7 +1640,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	minsourcegen: {
 		effectType: 'ValidatorRule',
 		name: "Min Source Gen",
-		desc: "Pokemon must be obtained from this generation or later.",
+		desc: "Pokemon must be obtained from this generation or later",
 		hasValue: 'positive-integer',
 		onValidateRule(value) {
 			const minSourceGen = parseInt(value);
@@ -1674,7 +1665,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	stabmonsmovelegality: {
 		effectType: 'ValidatorRule',
 		name: 'STABmons Move Legality',
-		desc: "Allows Pok&eacute;mon to use any move that they or a previous evolution/out-of-battle forme share a type with",
+		desc: "Allows Pokemon to use any move that they or a previous evolution/out-of-battle forme share a type with",
 		ruleset: ['OM Unobtainable Moves'],
 		checkCanLearn(move, species, setSources, set) {
 			const nonstandard = move.isNonstandard === 'Past' && !this.ruleTable.has('natdexmod');
@@ -1725,7 +1716,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	alphabetcupmovelegality: {
 		effectType: 'ValidatorRule',
 		name: 'Alphabet Cup Move Legality',
-		desc: "Allows Pok&eacute;mon to use any move that shares the same first letter as their name or a previous evolution's name.",
+		desc: "Allows Pokemon to use any move that shares the same first letter as their name or a previous evolution's name",
 		ruleset: ['OM Unobtainable Moves'],
 		checkCanLearn(move, species, setSources, set) {
 			const nonstandard = move.isNonstandard === 'Past' && !this.ruleTable.has('natdexmod');
@@ -1746,7 +1737,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	sketchmonsmovelegality: {
 		effectType: 'ValidatorRule',
 		name: 'Sketchmons Move Legality',
-		desc: "Pok&eacute;mon can learn one of any move they don't normally learn.",
+		desc: "Pokemon can learn one of any move they don't normally learn",
 		ruleset: ['OM Unobtainable Moves'],
 		checkCanLearn(move, species, lsetData, set) {
 			const problem = this.checkCanLearn(move, species, lsetData, set);
@@ -1777,9 +1768,9 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	camomonsmod: {
 		effectType: 'Rule',
 		name: 'Camomons Mod',
-		desc: `Pok&eacute;mon have their types set to match their first two moves.`,
+		desc: `Pokemon have their types set to match their first two moves.`,
 		onBegin() {
-			this.add('rule', 'Camomons Mod: Pok\u00e9mon have their types set to match their first two moves.');
+			this.add('rule', 'Camomons Mod: Pokemon have their types set to match their first two moves.');
 		},
 		onModifySpeciesPriority: 2,
 		onModifySpecies(species, target, source, effect) {
@@ -1798,7 +1789,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	allowtradeback: {
 		effectType: 'ValidatorRule',
 		name: 'Allow Tradeback',
-		desc: "Allows Gen 1 pokemon to have moves from their Gen 2 learnsets",
+		desc: "Allows Gen 1 Pokemon to have moves from their Gen 2 learnsets",
 		// Implemented in team-validator.js
 	},
 	lgpenormalrules: {
@@ -1836,13 +1827,13 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	'sketchpostgen7moves': {
 		effectType: 'ValidatorRule',
 		name: 'Sketch Post-Gen 7 Moves',
-		desc: "Allows Pokémon who learn Sketch to learn any Gen 8+ move (normally, Sketch is not usable in Gen 8 or Gen 9 Pre-DLC2).",
+		desc: "Allows Pokemon who learn Sketch to learn any Gen 8+ move (normally, Sketch is not usable in Gen 8 or Gen 9 Pre-DLC2)",
 		// Implemented in sim/team-validator.ts
 	},
 	mimicglitchclause: {
 		effectType: 'ValidatorRule',
 		name: 'Mimic Glitch Clause',
-		desc: "Allows any Pokemon with access to Assist, Copycat, Metronome, Mimic, or Transform to gain access to almost any other move.",
+		desc: "Allows any Pokemon with access to Assist, Copycat, Metronome, Mimic, or Transform to gain access to almost any other move",
 		// Implemented in sim/team-validator.ts
 		onBegin() {
 			this.add('rule', 'Mimic Glitch Clause: Pokemon that learn Assist, Copycat, Metronome, Mimic, or Transform can have any move.');
@@ -1851,10 +1842,10 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	pomegglitchclause: {
 		effectType: 'ValidatorRule',
 		name: 'Pomeg Glitch Clause',
-		desc: "Allows any Pokémon from Generation 3 at level 5 or higher to have any of its level-up moves. This implementation is allowed only to enable an otherwise legal Pokémon to obtain moves it would not normally have access to at an earlier level.",
+		desc: "Allows any Pokemon from Generation 3 at level 5 or higher to have any of its level-up moves. This implementation is allowed only to enable an otherwise legal Pokemon to obtain moves it would not normally have access to at an earlier level",
 		// Implemented in sim/team-validator.ts
 		onBegin() {
-			this.add('rule', 'Pomeg Glitch Clause: Gen 3 Pokémon at level 5+ can have any of their level-up moves.');
+			this.add('rule', 'Pomeg Glitch Clause: Gen 3 Pokemon at level 5+ can have any of their level-up moves.');
 		},
 	},
 	overflowstatmod: {
@@ -1866,9 +1857,9 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	formeclause: {
 		effectType: 'ValidatorRule',
 		name: 'Forme Clause',
-		desc: "Prevents teams from having more than one Pok&eacute;mon of the same forme",
+		desc: "Prevents teams from having more than one Pokemon of the same forme",
 		onBegin() {
-			this.add('rule', 'Forme Clause: Limit one of each forme of a Pokémon');
+			this.add('rule', 'Forme Clause: Limit one of each forme of a Pokemon');
 		},
 		onValidateTeam(team) {
 			const formeTable = new Set<string>();
@@ -1885,7 +1876,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				}
 				if (formeTable.has(species.name)) {
 					return [
-						`You are limited to one of each forme of a Pokémon by Forme Clause.`,
+						`You are limited to one of each forme of a Pokemon by Forme Clause.`,
 						`(You have more than one of ${species.name})`,
 					];
 				}
@@ -1896,7 +1887,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	'350cupmod': {
 		effectType: 'Rule',
 		name: '350 Cup Mod',
-		desc: "If a Pok&eacute;mon's BST is 350 or lower, all of its stats get doubled.",
+		desc: "If a Pokemon's BST is 350 or lower, all of its stats get doubled",
 		onBegin() {
 			this.add('rule', '350 Cup Mod: If a Pokemon\'s BST is 350 or lower, all of its stats get doubled.');
 		},
@@ -1916,7 +1907,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	flippedmod: {
 		effectType: 'Rule',
 		name: 'Flipped Mod',
-		desc: "Every Pok&eacute;mon's stats are reversed. HP becomes Spe, Atk becomes Sp. Def, Def becomes Sp. Atk, and vice versa.",
+		desc: "Reverses every Pokemon's stats. HP becomes Spe, Atk becomes Sp. Def, Def becomes Sp. Atk, and vice versa",
 		onBegin() {
 			this.add('rule', 'Flipped Mod: Pokemon have their stats flipped (HP becomes Spe, vice versa).');
 		},
@@ -1933,7 +1924,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	scalemonsmod: {
 		effectType: 'Rule',
 		name: 'Scalemons Mod',
-		desc: "Every Pok&eacute;mon's stats, barring HP, are scaled to give them a BST as close to 600 as possible",
+		desc: "Scales Pokemon's stats, barring HP, to give them a BST as close to 600 as possible",
 		onBegin() {
 			this.add('rule', 'Scalemons Mod: Every Pokemon\'s stats, barring HP, are scaled to come as close to a BST of 600 as possible');
 		},
@@ -1954,7 +1945,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	teamtypepreview: {
 		effectType: 'Rule',
 		name: 'Team Type Preview',
-		desc: "Allows each player to see the Pok&eacute;mon on their opponent's team and those Pok&eacute;mon's types before they choose their lead Pok&eacute;mon",
+		desc: "Allows players to see the Pokemon on their opponent's team and those Pokemon's types before selecting their lead Pokemon",
 		onTeamPreview() {
 			this.add('clearpoke');
 			for (const side of this.sides) {
@@ -1979,7 +1970,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	openteamsheets: {
 		effectType: 'Rule',
 		name: 'Open Team Sheets',
-		desc: "Allows each player to see the Pok&eacute;mon and all non-stat information about them, before they choose their lead Pok&eacute;mon",
+		desc: "Allows players to see each other's Pokemon and all non-stat information about them, before selecting their lead Pokemon",
 		mutuallyExclusiveWith: 'forceopenteamsheets',
 		onValidateRule() {
 			if (!(this.ruleTable.has('teampreview') || this.ruleTable.has('teamtypepreview'))) {
@@ -2001,7 +1992,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	forceopenteamsheets: {
 		effectType: 'Rule',
 		name: 'Force Open Team Sheets',
-		desc: "Allows each player to see the Pok&eacute;mon and all non-stat information about them, before they choose their lead Pok&eacute;mon",
+		desc: "Allows players to see each other's Pokemon and all non-stat information about them, before selecting their lead Pokemon",
 		mutuallyExclusiveWith: 'openteamsheets',
 		onValidateRule() {
 			if (!(this.ruleTable.has('teampreview') || this.ruleTable.has('teamtypepreview'))) {
@@ -2015,7 +2006,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	aaarestrictedabilities: {
 		effectType: 'ValidatorRule',
 		name: 'AAA Restricted Abilities',
-		desc: "Allows validation for AAA formats to use restricted abilities instead of banned ones.",
+		desc: "Allows validation for AAA formats to use restricted Abilities instead of banned ones",
 		onValidateSet(set) {
 			const ability = this.dex.abilities.get(set.ability);
 			if (this.ruleTable.isRestricted(`ability:${ability.id}`)) {
@@ -2023,7 +2014,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				if (!Object.values(species.abilities).includes(ability.name)) {
 					return [
 						`The Ability "${ability.name}" is restricted.`,
-						`(Only Pok\u00e9mon that get ${ability.name} naturally can use it.)`,
+						`(Only Pokemon that get ${ability.name} naturally can use it.)`,
 					];
 				}
 			}
@@ -2032,7 +2023,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	eventmovesclause: {
 		effectType: 'ValidatorRule',
 		name: 'Event Moves Clause',
-		desc: "Bans moves only obtainable through events.",
+		desc: "Bans moves only obtainable through events",
 		onBegin() {
 			this.add('rule', 'Event Moves Clause: Event-only moves are banned');
 		},
@@ -2062,35 +2053,35 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	pickedteamsize: {
 		effectType: 'Rule',
 		name: 'Picked Team Size',
-		desc: "Team size (number of pokemon) that can be brought out of Team Preview",
+		desc: "Team size (number of Pokemon) that can be brought out of Team Preview",
 		hasValue: 'positive-integer',
 		// hardcoded in sim/side and sim/battle
 	},
 	minteamsize: {
 		effectType: 'ValidatorRule',
 		name: "Min Team Size",
-		desc: "Minimum team size (number of pokemon) that can be brought into Team Preview (or into the battle, in formats without Team Preview)",
+		desc: "Minimum team size (number of Pokemon) that can be brought into Team Preview (or into the battle, in formats without Team Preview)",
 		hasValue: 'positive-integer',
 		// hardcoded in sim/team-validator
 	},
 	evlimit: {
 		effectType: 'ValidatorRule',
 		name: "EV Limit",
-		desc: "Maximum total EVs on each pokemon.",
+		desc: "Maximum total EVs on each Pokemon",
 		hasValue: 'integer',
 		// hardcoded in sim/team-validator
 	},
 	maxteamsize: {
 		effectType: 'ValidatorRule',
 		name: "Max Team Size",
-		desc: "Maximum team size (number of pokemon) that can be brought into Team Preview (or into the battle, in formats without Team Preview)",
+		desc: "Maximum team size (number of Pokemon) that can be brought into Team Preview (or into the battle, in formats without Team Preview)",
 		hasValue: 'positive-integer',
 		// hardcoded in sim/team-validator
 	},
 	maxmovecount: {
 		effectType: 'ValidatorRule',
 		name: "Max Move Count",
-		desc: "Max number of moves allowed on a single pokemon (defaults to 4 in a normal game)",
+		desc: "Max number of moves allowed on a single Pokemon (defaults to 4 in a normal game)",
 		hasValue: 'positive-integer',
 		// hardcoded in sim/team-validator
 	},
@@ -2116,7 +2107,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			}
 			if (totalLowestLevels > maxTotalLevel) {
 				const thePokemon = pickedTeamSize === team.length ?
-					`all ${team.length} Pokémon` : `the ${pickedTeamSize} lowest-leveled Pokémon`;
+					`all ${team.length} Pokemon` : `the ${pickedTeamSize} lowest-leveled Pokemon`;
 				return [
 					`The combined levels of ${thePokemon} of your team is ${totalLowestLevels}, above the format's total level limit of ${maxTotalLevel}${this.ruleTable.blame('maxtotallevel')}.`,
 				];
@@ -2128,7 +2119,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			}
 			if (minTotalWithHighestLevel > maxTotalLevel) {
 				return [
-					`Your highest level Pokémon is unusable, because there's no way to create a team with it whose total level is less than the format's total level limit of ${maxTotalLevel}${this.ruleTable.blame('maxtotallevel')}.`,
+					`Your highest level Pokemon is unusable, because there's no way to create a team with it whose total level is less than the format's total level limit of ${maxTotalLevel}${this.ruleTable.blame('maxtotallevel')}.`,
 				];
 			}
 		},
@@ -2138,10 +2129,10 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			const maxTeamSize = ruleTable.pickedTeamSize || ruleTable.maxTeamSize;
 			const maxTeamSizeBlame = ruleTable.pickedTeamSize ? ruleTable.blame('pickedteamsize') : ruleTable.blame('maxteamsize');
 			if (maxTotalLevel >= ruleTable.maxLevel * maxTeamSize) {
-				throw new Error(`A Max Total Level of ${maxTotalLevel}${ruleTable.blame('maxtotallevel')} is too high (and will have no effect) with ${maxTeamSize}${maxTeamSizeBlame} Pokémon at max level ${ruleTable.maxLevel}${ruleTable.blame('maxlevel')}`);
+				throw new Error(`A Max Total Level of ${maxTotalLevel}${ruleTable.blame('maxtotallevel')} is too high (and will have no effect) with ${maxTeamSize}${maxTeamSizeBlame} Pokemon at max level ${ruleTable.maxLevel}${ruleTable.blame('maxlevel')}`);
 			}
 			if (maxTotalLevel <= ruleTable.minLevel * maxTeamSize) {
-				throw new Error(`A Max Total Level of ${maxTotalLevel}${ruleTable.blame('maxtotallevel')} is too low with ${maxTeamSize}${maxTeamSizeBlame} Pokémon at min level ${ruleTable.minLevel}${ruleTable.blame('minlevel')}`);
+				throw new Error(`A Max Total Level of ${maxTotalLevel}${ruleTable.blame('maxtotallevel')} is too low with ${maxTeamSize}${maxTeamSizeBlame} Pokemon at min level ${ruleTable.minLevel}${ruleTable.blame('minlevel')}`);
 			}
 		},
 		onChooseTeam(positions, pokemon, autoChoose) {
@@ -2151,35 +2142,35 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			let totalLevel = 0;
 			for (const pos of positions) totalLevel += pokemon[pos].level;
 			if (totalLevel > this.ruleTable.maxTotalLevel!) {
-				return `Your selected team has a total level of ${totalLevel}, but it can't be above ${this.ruleTable.maxTotalLevel}.`;
+				return `Your selected team has a total level of ${totalLevel}, but it can't be above ${this.ruleTable.maxTotalLevel!}.`;
 			}
 		},
 	},
 	minlevel: {
 		effectType: 'ValidatorRule',
 		name: 'Min Level',
-		desc: "Minimum level of brought Pokémon",
+		desc: "Minimum level of brought Pokemon",
 		hasValue: 'positive-integer',
 		// hardcoded in sim/team-validator
 	},
 	maxlevel: {
 		effectType: 'ValidatorRule',
 		name: 'Max Level',
-		desc: "Maximum level of brought Pokémon (if you're using both this and Adjust Level, this will control what level moves you have access to)",
+		desc: "Maximum level of brought Pokemon (if you're using both this and Adjust Level, this will control what level moves you have access to)",
 		hasValue: 'positive-integer',
 		// hardcoded in sim/team-validator
 	},
 	defaultlevel: {
 		effectType: 'ValidatorRule',
 		name: 'Default Level',
-		desc: "Default level of brought Pokémon (normally should be equal to Max Level, except Custom Games have a very high max level but still default to 100)",
+		desc: "Default level of brought Pokemon (normally should be equal to Max Level, except Custom Games have a very high max level but still default to 100)",
 		hasValue: 'positive-integer',
 		// hardcoded in sim/team-validator
 	},
 	adjustlevel: {
 		effectType: 'ValidatorRule',
 		name: 'Adjust Level',
-		desc: "All Pokémon will be set to exactly this level (but unlike Max Level and Min Level, it will still be able to learn moves from above this level) (when using this, Max Level is the level of the pokemon before it's level-adjusted down)",
+		desc: "All Pokemon will be set to exactly this level (but unlike Max Level and Min Level, it will still be able to learn moves from above this level) (when using this, Max Level is the level of the Pokemon before it's level-adjusted down)",
 		hasValue: 'positive-integer',
 		mutuallyExclusiveWith: 'adjustleveldown',
 		// hardcoded in sim/team-validator
@@ -2187,7 +2178,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	adjustleveldown: {
 		effectType: 'ValidatorRule',
 		name: 'Adjust Level Down',
-		desc: "Any Pokémon above this level will be set to this level (but unlike Max Level, it will still be able to learn moves from above this level)",
+		desc: "Any Pokemon above this level will be set to this level (but unlike Max Level, it will still be able to learn moves from above this level)",
 		hasValue: 'positive-integer',
 		mutuallyExclusiveWith: 'adjustlevel',
 		// hardcoded in sim/team-validator
@@ -2195,25 +2186,25 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	stadiumitemsclause: {
 		effectType: 'ValidatorRule',
 		name: 'Stadium Items Clause',
-		desc: "Bans items that are not usable in Pokemon Stadium 2.",
+		desc: "Bans items that are not usable in Pok&eacute;mon Stadium 2",
 		banlist: ['Fast Ball', 'Friend Ball', 'Great Ball', 'Heavy Ball', 'Level Ball', 'Love Ball', 'Lure Ball', 'Master Ball', 'Moon Ball', 'Park Ball', 'Poke Ball', 'Safari Ball', 'Ultra Ball', 'Fire Stone', 'Leaf Stone', 'Moon Stone', 'Sun Stone', 'Thunder Stone', 'Upgrade', 'Water Stone', 'Mail'],
 	},
 	nc2000movelegality: {
 		effectType: 'ValidatorRule',
 		name: "NC 2000 Move Legality",
-		desc: "Prevents Pok\u00e9mon from having moves that would only be obtainable in Pok\u00e9mon Crystal.",
+		desc: "Prevents Pokemon from having moves that would only be obtainable in Pok&eacute;mon Crystal",
 		// Implemented in mods/gen2/rulesets.ts
 	},
 	aptclause: {
 		effectType: 'ValidatorRule',
 		name: 'APT Clause',
-		desc: "Bans the combination of Agility and partial trapping moves like Wrap.",
+		desc: "Bans the combination of Agility and partial trapping moves like Wrap",
 		banlist: ['Agility + Wrap', 'Agility + Fire Spin', 'Agility + Bind', 'Agility + Clamp'],
 	},
 	nc1997movelegality: {
 		effectType: 'ValidatorRule',
 		name: "NC 1997 Move Legality",
-		desc: "Bans move combinations on Pok\u00e9mon that weren't legal in NC 1997.",
+		desc: "Bans move combinations on Pokemon that weren't legal in NC 1997",
 		// Implemented in mods/gen1jpn/rulesets.ts
 	},
 	stadiumpokecuprentals: {
@@ -2225,9 +2216,9 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	noswitching: {
 		effectType: 'Rule',
 		name: 'No Switching',
-		desc: 'All Pok\u00e9mon are trapped (cannot switch naturally, but can as the effect of an item, move, or Ability).',
+		desc: 'Traps all Pokemon (cannot switch naturally, but can as the effect of an item, move, or Ability).',
 		onBegin() {
-			this.add('rule', 'No Switching: All Pok\u00e9mon are trapped');
+			this.add('rule', 'No Switching: All Pokemon are trapped');
 		},
 		onTrapPokemon(pokemon) {
 			pokemon.trapped = true;
@@ -2236,7 +2227,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	guaranteedsecondarymod: {
 		effectType: 'Rule',
 		name: 'Guaranteed Secondary Mod',
-		desc: 'All moves\' secondary effect chances are set to 100% (Tri Attack and Dire Claw set a random status; Poison Touch is not a real secondary and remains at 30%).',
+		desc: 'Sets the secondary effect chances of moves to 100% (Tri Attack and Dire Claw set a random status; Poison Touch is not a real secondary and remains at 30%).',
 		onModifyMove(move) {
 			if (move.secondaries) {
 				this.debug('Freeze test: Guaranteeing secondary');
@@ -2249,7 +2240,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	chimera1v1rule: {
 		effectType: 'Rule',
 		name: 'Chimera 1v1 Rule',
-		desc: "Merges a team of six into a single Pok\u00e9mon depending on the order chosen at team preview: It gains the typing of the first, item of the second, ability of the third, stats of the fourth, the first two moves of the fifth, and the last two moves of the sixth.",
+		desc: "Merges a team of six into a single Pokemon depending on the order chosen at Team Preview: It gains the typing of the first, item of the second, Ability of the third, stats of the fourth, the first two moves of the fifth, and the last two moves of the sixth",
 		ruleset: ['Team Preview', 'Picked Team Size = 6'],
 		onValidateSet(set) {
 			if (!set.item) return;
@@ -2268,7 +2259,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			const gameType = this.format.gameType;
 			if (gameType === 'doubles' || gameType === 'triples') {
 				throw new Error(
-					`The game type '${gameType}' cannot be 1v1 because sides can have multiple active Pok\u00e9mon, so it is incompatible with Chimera 1v1.`
+					`The game type '${gameType}' cannot be 1v1 because sides can have multiple active Pokemon, so it is incompatible with Chimera 1v1.`
 				);
 			}
 		},
@@ -2296,9 +2287,9 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	bonustypemod: {
 		name: "Bonus Type Mod",
 		effectType: "Rule",
-		desc: `Pok&eacute;mon have their Tera Type added onto their current ones.`,
+		desc: `Pokemon have their Tera Type added onto their current ones.`,
 		onBegin() {
-			this.add('rule', 'Bonus Type Mod: Pok\u00e9mon have their Tera Type added onto their current ones.');
+			this.add('rule', 'Bonus Type Mod: Pokemon have their Tera Type added onto their current ones.');
 		},
 		onModifySpeciesPriority: 1,
 		onModifySpecies(species, target, source, effect) {
@@ -2319,9 +2310,9 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	firstbloodrule: {
 		effectType: "Rule",
 		name: "First Blood Rule",
-		desc: `The first team to have a Pok&eacute;mon faint loses.`,
+		desc: `The first team to have a Pokemon faint loses.`,
 		onBegin() {
-			this.add('rule', 'First Blood Rule: The first team to have a Pok\u00e9mon faint loses.');
+			this.add('rule', 'First Blood Rule: The first team to have a Pokemon faint loses.');
 		},
 		onFaint(target) {
 			this.lose(target.side);
@@ -2330,10 +2321,10 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	tiershiftmod: {
 		effectType: "Rule",
 		name: "Tier Shift Mod",
-		desc: `Pok&eacute;mon below OU get their stats, excluding HP, boosted. UU/RUBL get +15, RU/NUBL get +20, NU/PUBL get +25, and PU or lower get +30.`,
+		desc: `Pokemon below OU get their stats, excluding HP, boosted. UU/RUBL get +15, RU/NUBL get +20, NU/PUBL get +25, and PU or lower get +30.`,
 		ruleset: ['Overflow Stat Mod'],
 		onBegin() {
-			this.add('rule', 'Tier Shift Mod: Pok\u00e9mon get stat buffs depending on their tier, excluding HP.');
+			this.add('rule', 'Tier Shift Mod: Pokemon get stat buffs depending on their tier, excluding HP.');
 		},
 		onModifySpecies(species, target, source, effect) {
 			if (!species.baseStats) return;
@@ -2377,9 +2368,9 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	revelationmonsmod: {
 		effectType: "Rule",
 		name: "Revelationmons Mod",
-		desc: `The moves in the first slot(s) of a Pok&eacute;mon's set have their types changed to match the Pok&eacute;mon's type(s).`,
+		desc: `The moves in the first slot(s) of a Pokemon's set have their types changed to match the Pokemon's type(s).`,
 		onBegin() {
-			this.add('rule', 'Revelationmons Mod: The first moveslots have their types changed to match the Pok\u00e9mon\'s types');
+			this.add('rule', 'Revelationmons Mod: The first moveslots have their types changed to match the Pokemon\'s types');
 		},
 		onValidateSet(set) {
 			const species = this.dex.species.get(set.species);
@@ -2402,16 +2393,16 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			if (noModifyType.includes(move.id)) return;
 			for (const [i, type] of types.entries()) {
 				if (!this.dex.types.isName(type)) continue;
-				if (pokemon.moveSlots[i] && move.id === pokemon.moveSlots[i].id) move.type = type;
+				if (move.id === pokemon.moveSlots[i]?.id) move.type = type;
 			}
 		},
 	},
 	reevolutionmod: {
 		effectType: "Rule",
 		name: "Re-Evolution Mod",
-		desc: "Pok&eacute;mon gain the stat changes they would gain from evolving again.",
+		desc: "Pokemon gain the stat changes they would gain from evolving again",
 		onBegin() {
-			this.add('rule', 'Re-Evolution Mod: Pok\u00e9mon gain the boosts they would gain from evolving again');
+			this.add('rule', 'Re-Evolution Mod: Pokemon gain the boosts they would gain from evolving again');
 		},
 		onModifySpecies(species, target) {
 			const newSpecies = this.dex.deepClone(species);
@@ -2446,12 +2437,12 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	brokenrecordmod: {
 		effectType: "Rule",
 		name: "Broken Record Mod",
-		desc: `Pok&eacute;mon can hold a TR to use that move in battle.`,
+		desc: `Pokemon can hold a TR to use that move in battle.`,
 		onValidateSet(set) {
 			if (!set.item) return;
 			const item = this.dex.items.get(set.item);
 			if (!/^tr\d\d/i.test(item.name)) return;
-			const moveName = item.desc.split('move ')[1].split('.')[0];
+			const moveName = this.dex.text.get(item).desc.split('move ')[1].split('.')[0];
 			if (set.moves.map(this.toID).includes(this.toID(moveName))) {
 				return [
 					`${set.species} can't run ${item.name} (${moveName}) as its item because it already has that move in its moveset.`,
@@ -2465,7 +2456,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				const item = this.dex.items.get(set.item).name;
 				if (!/^tr\d\d/i.test(item)) continue;
 				if (trs.has(item)) {
-					return [`Your team already has a Pok\u00e9mon with ${item}.`];
+					return [`Your team already has a Pokemon with ${item}.`];
 				}
 				trs.add(item);
 			}
@@ -2517,7 +2508,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			for (const pokemon of this.getAllPokemon()) {
 				const item = pokemon.getItem();
 				if (/^tr\d\d/i.test(item.name)) {
-					const move = this.dex.moves.get(item.desc.split('move ')[1].split('.')[0]);
+					const move = this.dex.moves.get(this.dex.text.get(item).desc.split('move ')[1].split('.')[0]);
 					const pp = this.calculatePP(move);
 					pokemon.moveSlots = (pokemon as any).baseMoveSlots = [
 						...pokemon.baseMoveSlots, {
@@ -2538,7 +2529,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	forceofthefallenmod: {
 		effectType: 'Rule',
 		name: 'Force of the Fallen Mod',
-		desc: `Pok&eacute;mon pass the move in their last moveslot to their allies when they are KOed.`,
+		desc: `Pokemon pass the move in their last moveslot to their allies when they are KOed.`,
 		onValidateSet(set, format, setHas, teamHas) {
 			const lastMoveslot = this.dex.moves.get(set.moves[set.moves.length - 1]);
 			if (this.ruleTable.isRestricted(`move:${lastMoveslot.id}`)) {
@@ -2651,6 +2642,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	godlygiftmod: {
 		effectType: 'Rule',
 		name: "Godly Gift Mod",
+		desc: "Each Pokemon receives one base stat from a God (Restricted Pokemon) depending on its position in the team. If there is no restricted Pokemon, it uses the Pokemon in the first slot",
 		onValidateTeam(team) {
 			const gods = new Set<string>();
 			for (const set of team) {
@@ -2697,7 +2689,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				const isGod = this.ruleTable.isRestrictedSpecies(godSpecies);
 				return isGod;
 			}) || target.side.team[0];
-			const stat = Dex.stats.ids()[target.side.team.indexOf(target.set)];
+			const stat = this.dex.stats.ids()[target.side.team.indexOf(target.set)];
 			const newSpecies = this.dex.deepClone(species);
 			let godSpecies = this.dex.species.get(god.species);
 			if (typeof godSpecies.battleOnly === 'string') {
@@ -2728,7 +2720,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	convergencelegality: {
 		effectType: 'ValidatorRule',
 		name: "Convergence Legality",
-		desc: `Allows all Pok&eacute;mon that have identical types to share moves and abilities.`,
+		desc: `Allows all Pokemon that have identical types to share moves and abilities.`,
 		onValidateSet(set, format) {
 			const curSpecies = this.dex.species.get(set.species);
 			const obtainableAbilityPool = new Set<string>();
@@ -2786,8 +2778,13 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				if (species.requiredMove && !set.moves.map(this.toID).includes(this.toID(species.requiredMove))) {
 					return [`${set.name ? `${set.name} (${species.name})` : species.name} is required to have ${species.requiredMove}.`];
 				}
-				set.species = (species.id === 'xerneas' ? 'Xerneas-Neutral' :
-					species.id === 'zygardecomplete' ? 'Zygarde' : species.battleOnly) as string;
+				set.species = (
+					species.id === 'xerneas' ? 'Xerneas-Neutral' :
+					typeof species.battleOnly === 'string' ? species.battleOnly :
+					species.battleOnly ? species.battleOnly[0] :
+					// should never happen?
+					set.species
+				);
 				species = this.dex.species.get(set.species);
 			}
 			for (const moveid of set.moves) {
@@ -2808,18 +2805,18 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	speciesrevealclause: {
 		effectType: 'Rule',
 		name: 'Species Reveal Clause',
-		desc: "Reveals a Pok&eacute;mon's true species in hackmons-based metagames.",
+		desc: "Reveals a Pokemon's true species in hackmons-based metagames",
 		// Hardcoded into effect, cannot be disabled, ties into team preview
 		onBegin() {
-			this.add('rule', 'Species Reveal Clause: Reveals a Pok\u00e9mon\'s true species in hackmons-based metagames.');
+			this.add('rule', 'Species Reveal Clause: Reveals a Pokemon\'s true species in hackmons-based metagames.');
 		},
 	},
 	franticfusionsmod: {
 		effectType: 'Rule',
 		name: "Frantic Fusions Mod",
-		desc: `Pok&eacute;mon nicknamed after another Pok&eacute;mon get their stats buffed by 1/4 of that Pok&eacute;mon's stats, barring HP, and access to their abilities.`,
+		desc: `Pokemon nicknamed after another Pokemon get their stats buffed by 1/4 of that Pokemon's stats, barring HP, and access to their abilities.`,
 		onBegin() {
-			this.add('rule', 'Frantic Fusions Mod: Pok\u00e9mon nicknamed after another Pok\u00e9mon get buffed stats and more abilities.');
+			this.add('rule', 'Frantic Fusions Mod: Pokemon nicknamed after another Pokemon get buffed stats and more abilities.');
 		},
 		onValidateSet(set) {
 			const species = this.dex.species.get(set.species);
@@ -2851,11 +2848,11 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			}
 			for (const [fusionName, number] of donors) {
 				if (number > 1) {
-					return [`You can only fuse with any Pok\u00e9 once.`, `(You have ${number} Pok\u00e9mon fused with ${fusionName}.)`];
+					return [`You can only fuse with any Pok\u00e9 once.`, `(You have ${number} Pokemon fused with ${fusionName}.)`];
 				}
 				const fusion = this.dex.species.get(fusionName);
 				if (this.ruleTable.isBannedSpecies(fusion) || fusion.battleOnly) {
-					return [`Pok\u00e9mon can't fuse with banned Pok\u00e9mon.`, `(${fusionName} is banned.)`];
+					return [`Pokemon can't fuse with banned Pokemon.`, `(${fusionName} is banned.)`];
 				}
 				if (fusion.isNonstandard &&
 					!(this.ruleTable.has(`+tag:${this.toID(fusion.isNonstandard)}`) ||
@@ -2884,9 +2881,9 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	proteanpalacemod: {
 		effectType: 'Rule',
 		name: "Protean Palace Mod",
-		desc: `Pok&eacute;mon become the type of the move they use.`,
+		desc: `Pokemon become the type of the move they use.`,
 		onBegin() {
-			this.add('rule', 'Protean Palace Mod: Pok\u00e9mon become the type of the move they use.');
+			this.add('rule', 'Protean Palace Mod: Pokemon become the type of the move they use.');
 		},
 		onPrepareHit(source, target, move) {
 			if (move.hasBounced || move.flags['futuremove'] || move.sourceEffect === 'snatch') return;
@@ -2900,7 +2897,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	bestof: {
 		effectType: 'ValidatorRule',
 		name: 'Best Of',
-		desc: "Allows players to define a best-of series where the winner of the series is the winner of the majority of games.",
+		desc: "Allows players to define a best-of series where the winner of the series is the winner of the majority of games",
 		hasValue: 'positive-integer',
 		onValidateRule(value) {
 			const num = Number(value);
@@ -2916,16 +2913,16 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	illusionlevelmod: {
 		effectType: 'Rule',
 		name: "Illusion Level Mod",
-		desc: `Changes the Illusion ability to disguise the Pok&eacute;mon's level instead of leaking it.`,
+		desc: `Changes the Illusion Ability to disguise the Pokemon's level instead of leaking it.`,
 		onBegin() {
-			this.add('rule', "Illusion Level Mod: Illusion disguises the Pok\u00e9mon's true level");
+			this.add('rule', "Illusion Level Mod: Illusion disguises the Pokemon's true level");
 		},
 		// Implemented in Pokemon#getDetails
 	},
 	allowedpokemoves: {
 		effectType: 'ValidatorRule',
 		name: "Allowed Pokemoves",
-		desc: "Allows players to define the amount of Pokemoves allowed per set.",
+		desc: "Allows players to define the amount of Pokemoves allowed per set",
 		hasValue: 'positive-integer',
 		onValidateRule(value) {
 			const num = Number(value);
@@ -2939,7 +2936,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	uniquepokemoves: {
 		effectType: 'ValidatorRule',
 		name: "Unique Pokemoves",
-		desc: "Allows players to define how many times a Pokemon can be used as a Pokemove per team.",
+		desc: "Allows players to define how many times a Pokemon can be used as a Pokemove per team",
 		hasValue: 'positive-integer',
 		onValidateRule(value) {
 			const num = Number(value);
@@ -2964,8 +2961,8 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			for (const [moveid, num] of pokemoves) {
 				if (num <= uniquePokemoves) continue;
 				problems.push(
-					`You have ${num} Pok\u00e9mon with ${this.dex.species.get(moveid).name} as a Pokemove.`,
-					`(Each Pok\u00e9mon can only be used as a Pokemove ${uniquePokemoves} time${uniquePokemoves === 1 ? '' : 's'} per team.)`
+					`You have ${num} Pokemon with ${this.dex.species.get(moveid).name} as a Pokemove.`,
+					`(Each Pokemon can only be used as a Pokemove ${uniquePokemoves} time${uniquePokemoves === 1 ? '' : 's'} per team.)`
 				);
 			}
 			return problems;
@@ -2974,7 +2971,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	ferventimpersonationmod: {
 		effectType: 'Rule',
 		name: "Fervent Impersonation Mod",
-		desc: `Nickname a Pok&eacute;mon after another Pok&eacute;mon that it shares a moveset with, and it will transform into the Pok&eacute;mon it's nicknamed after once it drops to or below 50% health.`,
+		desc: `Nickname a Pokemon after another Pokemon that it shares a moveset with, and it will transform into the Pokemon it's nicknamed after once it drops to or below 50% health.`,
 		onValidateTeam(team, format, teamHas) {
 			const exhaustedSpecies = new Set<string>();
 			for (const set of team) {
@@ -2982,7 +2979,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				const impersonation = this.dex.species.get(set.name);
 				if (exhaustedSpecies.has(species.baseSpecies) ||
 					(exhaustedSpecies.has(impersonation.baseSpecies) && impersonation.baseSpecies !== species.baseSpecies)) {
-					return [`You have more than one Pok\u00e9mon nicknamed after ${impersonation.baseSpecies}.`];
+					return [`You have more than one Pokemon nicknamed after ${impersonation.baseSpecies}.`];
 				}
 				exhaustedSpecies.add(species.baseSpecies);
 				if (impersonation.exists && impersonation.baseSpecies !== species.baseSpecies) {
@@ -2996,14 +2993,14 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			if (this.ruleTable.isRestrictedSpecies(species)) {
 				return [
 					`${species.name} can't be used as a base species.`,
-					`(Restricted Pok\u00e9mon can only be used as impersonations.)`,
+					`(Restricted Pokemon can only be used as impersonations.)`,
 				];
 			}
 			const rt = this.ruleTable;
 			if ((this.toID(set.name) !== species.id && this.toID(set.name) !== impersonation.id) ||
 				(impersonation.isNonstandard && !(rt.has(`+tag:${this.toID(impersonation.isNonstandard)}`) ||
 					rt.has(`+pokemon:${impersonation.id}`) || rt.has(`+basepokemon:${this.toID(impersonation.baseSpecies)}`)))) {
-				return [`All Pok\u00e9mon must either have no nickname or must be nicknamed after a Pok\u00e9mon.`];
+				return [`All Pokemon must either have no nickname or must be nicknamed after a Pokemon.`];
 			}
 		},
 		checkCanLearn(move, species, setSources, set) {
@@ -3040,7 +3037,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	badnboostedmod: {
 		effectType: 'Rule',
 		name: "Bad 'n Boosted Mod",
-		desc: "All of a Pok&eacute;mon's base stats below 70 are doubled.",
+		desc: "All of a Pokemon's base stats below 70 are doubled",
 		onBegin() {
 			this.add('rule', 'Bad \'n Boosted Mod: All of a Pokemon\'s base stats below 70 are doubled.');
 		},
@@ -3060,7 +3057,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	datapreview: {
 		effectType: 'Rule',
 		name: 'Data Preview',
-		desc: 'When a new Pokémon switches in for the first time, information about its types, stats and Abilities is displayed to both players.',
+		desc: 'When a new Pokemon switches in for the first time, information about its types, stats and Abilities is displayed to both players.',
 		onSwitchIn(pokemon) {
 			const species = pokemon.illusion?.species || pokemon.species;
 			const gen = this.gen;
@@ -3073,17 +3070,17 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			let buf = '<li class="result">';
 			buf += `<span class="col numcol">${species.tier}</span> `;
 			buf += `<span class="col iconcol"><psicon pokemon="${species.id}"/></span> `;
-			buf += `<span class="col pokemonnamecol" style="white-space:nowrap"><a href="https://${Config.routes.dex}/pokemon/${species.id}" target="_blank">${species.name}</a></span> `;
+			buf += `<span class="col pokemonnamecol" style="white-space:nowrap"><a href="https://dex.pokemonshowdown.com/pokemon/${species.id}" target="_blank">${species.name}</a></span> `;
 			buf += '<span class="col typecol">';
 			if (species.types) {
 				for (const type of species.types) {
-					buf += `<img src="https://${Config.routes.client}/sprites/types/${type}.png" alt="${type}" height="14" width="32">`;
+					buf += `<img src="https://play.pokemonshowdown.com/sprites/types/${type}.png" alt="${type}" height="14" width="32">`;
 				}
 			}
 			buf += '</span> ';
 			if (gen >= 3) {
 				buf += '<span style="float:left;min-height:26px">';
-				if (species.abilities['1'] && (gen >= 4 || Dex.abilities.get(species.abilities['1']).gen === 3)) {
+				if (species.abilities['1'] && (gen >= 4 || this.dex.abilities.get(species.abilities['1']).gen === 3)) {
 					buf += `<span class="col twoabilitycol">${species.abilities['0']}<br />${species.abilities['1']}</span>`;
 				} else {
 					buf += `<span class="col abilitycol">${species.abilities['0']}</span>`;
@@ -3115,7 +3112,11 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			buf += '</span>';
 			buf += '</li>';
 			buf = `<div class="message"><ul class="utilichart">${buf}<li style="clear:both"></li></ul></div>`;
-			this.add('-start', pokemon, 'typechange', pokemon.getTypes(true).join('/'), '[silent]');
+			if (pokemon.illusion) {
+				this.add('-start', pokemon, 'typechange', pokemon.illusion.getTypes(true).join('/'), '[silent]');
+			} else {
+				this.add('-start', pokemon, 'typechange', pokemon.getTypes(true).join('/'), '[silent]');
+			}
 			this.add(`raw|${buf}`);
 		},
 		onDamagingHit(damage, target, source, move) {
@@ -3127,17 +3128,17 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				let buf = '<li class="result">';
 				buf += `<span class="col numcol">${species.tier}</span> `;
 				buf += `<span class="col iconcol"><psicon pokemon="${species.id}"/></span> `;
-				buf += `<span class="col pokemonnamecol" style="white-space:nowrap"><a href="https://${Config.routes.dex}/pokemon/${species.id}" target="_blank">${species.name}</a></span> `;
+				buf += `<span class="col pokemonnamecol" style="white-space:nowrap"><a href="https://dex.pokemonshowdown.com/pokemon/${species.id}" target="_blank">${species.name}</a></span> `;
 				buf += '<span class="col typecol">';
 				if (species.types) {
 					for (const type of species.types) {
-						buf += `<img src="https://${Config.routes.client}/sprites/types/${type}.png" alt="${type}" height="14" width="32">`;
+						buf += `<img src="https://play.pokemonshowdown.com/sprites/types/${type}.png" alt="${type}" height="14" width="32">`;
 					}
 				}
 				buf += '</span> ';
 				if (gen >= 3) {
 					buf += '<span style="float:left;min-height:26px">';
-					if (species.abilities['1'] && (gen >= 4 || Dex.abilities.get(species.abilities['1']).gen === 3)) {
+					if (species.abilities['1'] && (gen >= 4 || this.dex.abilities.get(species.abilities['1']).gen === 3)) {
 						buf += `<span class="col twoabilitycol">${species.abilities['0']}<br />${species.abilities['1']}</span>`;
 					} else {
 						buf += `<span class="col abilitycol">${species.abilities['0']}</span>`;

@@ -405,8 +405,8 @@ describe('Freeze', () => {
 			assert.equal(battle.p2.active[0].status, 'frz');
 			assert.cantMove(() => battle.p2.choose('move tackle'));
 			battle.makeChoices('move firepunch', 'move fight');
-			assert(battle.log.some(line => line.includes('Desync Clause Mod activated')));
-			assert(battle.log.some(line => line === '|move|p2a: Poliwhirl|Fissure|p1a: Jynx'));
+			assert.log(battle, 'Desync Clause Mod activated');
+			assert.log(battle, '|move|p2a: Poliwhirl|Fissure|p1a: Jynx');
 			assert.bounded(battle.p1.active[0].maxhp - battle.p1.active[0].hp, [51, 60]);
 			assert.equal(battle.p2.active[0].moveSlots[0].pp, 55);
 
@@ -424,7 +424,7 @@ describe('Freeze', () => {
 			assert.cantMove(() => battle.p2.choose('move tackle'));
 			assert.cantMove(() => battle.p2.choose('move toxic'));
 			battle.makeChoices('move firepunch', 'move fight');
-			assert(!battle.log.some(line => line.includes('Desync Clause Mod activated')));
+			assert.false.log(battle, 'Desync Clause Mod activated');
 			assert.equal(battle.p2.active[0].moveSlots[0].pp, 55);
 			assert.equal(battle.p2.active[0].moveSlots[1].pp, 15);
 
@@ -442,8 +442,8 @@ describe('Freeze', () => {
 			assert.equal(battle.p2.active[0].status, 'frz');
 			assert.cantMove(() => battle.p2.choose('move tackle'));
 			battle.makeChoices('move firepunch', 'move fight');
-			assert(battle.log.some(line => line.includes('Desync Clause Mod activated')));
-			assert(battle.log.some(line => line.includes('|move|p2a: Poliwhirl|Toxic|p1a: Jynx'))); // Poliwhirl uses Bulbasaur's Toxic
+			assert.log(battle, 'Desync Clause Mod activated');
+			assert.log(battle, '|move|p2a: Poliwhirl|Toxic|p1a: Jynx'); // Poliwhirl uses Bulbasaur's Toxic
 			assert.equal(battle.p2.active[0].moveSlots[0].pp, 55);
 
 			// Player 2 lastSelectedMove = 'tackle', lastSelectedMoveSlot = 0 (tackle)
@@ -460,7 +460,7 @@ describe('Freeze', () => {
 			assert.equal(battle.p2.active[0].status, 'frz');
 			assert.cantMove(() => battle.p2.choose('move tackle'));
 			battle.makeChoices('move firepunch', 'move fight');
-			assert(!battle.log.some(line => line.includes('Desync Clause Mod activated')));
+			assert.false.log(battle, 'Desync Clause Mod activated');
 			assert.equal(battle.p2.active[0].moveSlots[0].pp, 55);
 		});
 	});

@@ -87,6 +87,11 @@ const PRIORITY_POKEMON = [
 	'aegislash', 'banette', 'breloom', 'cacturne', 'doublade', 'dusknoir', 'golisopod', 'honchkrow', 'mimikyu', 'scizor', 'scizormega', 'shedinja',
 ];
 
+/** Pokemon who should never be in the lead slot */
+const NO_LEAD_POKEMON = [
+	'dugtrio', 'gothitelle', 'wobbuffet',
+];
+
 export class RandomGen7Teams extends RandomGen8Teams {
 	override randomSets: { [species: string]: RandomTeamsTypes.RandomSpeciesData } = require('./sets.json');
 
@@ -371,10 +376,12 @@ export class RandomGen7Teams extends RandomGen8Teams {
 			}
 		}
 
-		// Enforce Thunder Wave on Prankster users
-		if (movePool.includes('thunderwave') && abilities.includes('Prankster')) {
-			counter = this.addMove('thunderwave', moves, types, abilities, teamDetails, species, isLead,
-				movePool, preferredType, role);
+		// Enforce Thunder Wave and Encore on Prankster users
+		for (const moveid of ['encore', 'thunderwave']) {
+			if (movePool.includes(moveid) && abilities.includes('Prankster')) {
+				counter = this.addMove(moveid, moves, types, abilities, teamDetails, species, isLead,
+					movePool, preferredType, role);
+			}
 		}
 
 		// Enforce Shadow Sneak on Kecleon
@@ -671,8 +678,7 @@ export class RandomGen7Teams extends RandomGen8Teams {
 			if (species.name === 'Mew') return 'Mewnium Z';
 			if (species.name === 'Mimikyu') return 'Mimikium Z';
 			if (species.name === 'Necrozma-Dusk-Mane' || species.name === 'Necrozma-Dawn-Wings') {
-				if (moves.has('autotomize') && moves.has('sunsteelstrike')) return 'Solganium Z';
-				if (moves.has('autotomize') && moves.has('moongeistbeam')) return 'Lunalium Z';
+				if (!moves.has('outrage')) return (species.name === 'Necrozma-Dusk-Mane') ? 'Solganium Z' : 'Lunalium Z';
 				return 'Ultranecrozium Z';
 			}
 			// General Z-Crystals
@@ -1109,14 +1115,14 @@ export class RandomGen7Teams extends RandomGen8Teams {
 					(this.dex.getEffectiveness('Ice', species) > -2 && types.includes('Water'))
 				);
 				// Dynamically scale limits for different team sizes. The default and minimum value is 1.
-				const limitFactor = Math.round(this.maxTeamSize / 6) || 1;
+				const limit = (base: number) => Math.max(1, Math.round(base * this.maxTeamSize / 6));
 
 				if (restrict) {
 					if (!isMonotype && !this.forceMonotype) {
 						// Limit two of any type
 						let skip = false;
 						for (const typeName of types) {
-							if (typeCount[typeName] >= 2 * limitFactor) {
+							if (typeCount[typeName] >= limit(2)) {
 								skip = true;
 								break;
 							}
@@ -1128,14 +1134,14 @@ export class RandomGen7Teams extends RandomGen8Teams {
 							// it's weak to the type
 							if (this.dex.getEffectiveness(typeName, species) > 0) {
 								if (!typeWeaknesses[typeName]) typeWeaknesses[typeName] = 0;
-								if (typeWeaknesses[typeName] >= 3 * limitFactor) {
+								if (typeWeaknesses[typeName] >= limit(3)) {
 									skip = true;
 									break;
 								}
 							}
 							if (this.dex.getEffectiveness(typeName, species) > 0) {
 								if (!typeDoubleWeaknesses[typeName]) typeDoubleWeaknesses[typeName] = 0;
-								if (typeDoubleWeaknesses[typeName] >= limitFactor) {
+								if (typeDoubleWeaknesses[typeName] >= limit(1)) {
 									skip = true;
 									break;
 								}
@@ -1149,17 +1155,17 @@ export class RandomGen7Teams extends RandomGen8Teams {
 							Object.values(species.abilities).filter(a => ['Dry Skin', 'Fluffy'].includes(a)).length
 						) {
 							if (!typeWeaknesses['Fire']) typeWeaknesses['Fire'] = 0;
-							if (typeWeaknesses['Fire'] >= 3 * limitFactor) continue;
+							if (typeWeaknesses['Fire'] >= limit(3)) continue;
 						}
 
 						// Limit four weak to Freeze-Dry
 						if (weakToFreezeDry) {
 							if (!typeWeaknesses['Freeze-Dry']) typeWeaknesses['Freeze-Dry'] = 0;
-							if (typeWeaknesses['Freeze-Dry'] >= 4 * limitFactor) continue;
+							if (typeWeaknesses['Freeze-Dry'] >= limit(4)) continue;
 						}
 
 						// Limit one level 100 Pokemon
-						if (!this.adjustLevel && (this.getLevel(species) === 100) && numMaxLevelPokemon >= limitFactor) {
+						if (!this.adjustLevel && (this.getLevel(species) === 100) && numMaxLevelPokemon >= limit(1)) {
 							continue;
 						}
 
@@ -1168,7 +1174,7 @@ export class RandomGen7Teams extends RandomGen8Teams {
 					}
 
 					// Limit three of any type combination in Monotype
-					if (!this.forceMonotype && isMonotype && (typeComboCount[typeCombo] >= 3 * limitFactor)) continue;
+					if (!this.forceMonotype && isMonotype && (typeComboCount[typeCombo] >= limit(3))) continue;
 				}
 
 				const set = this.randomSet(
@@ -1185,8 +1191,18 @@ export class RandomGen7Teams extends RandomGen8Teams {
 				// Zoroark copies the last Pokemon and should not be generated in that slot
 				if (set.ability === 'Illusion' && pokemon.length < 1) continue;
 
-				// Okay, the set passes, add it to our team
-				pokemon.unshift(set);
+				// Prevent Shedinja from generating for Chimera 1v1 (for Randomized Format Spotlight)
+				if (set.ability === 'Wonder Guard' && ruleTable.has('chimera1v1rule')) continue;
+
+				// Some Pokemon should not be in the lead slot; otherwise, the set passes, add it to the team.
+				if (
+					NO_LEAD_POKEMON.includes(species.id) &&
+					pokemon.length === this.maxTeamSize - 1 && !ruleTable.has('pickedteamsize') && !ruleTable.has('teampreview')
+				) {
+					pokemon.push(set);
+				} else {
+					pokemon.unshift(set);
+				}
 
 				// Don't bother tracking details for the last Pokemon
 				if (pokemon.length === this.maxTeamSize) break;
@@ -1462,7 +1478,7 @@ export class RandomGen7Teams extends RandomGen8Teams {
 
 			let types = species.types;
 			// Dynamically scale limits for different team sizes. The default and minimum value is 1.
-			const limitFactor = Math.round(this.maxTeamSize / 6) || 1;
+			const limit = (base: number) => Math.max(1, Math.round(base * this.maxTeamSize / 6));
 
 			// Enforce Monotype
 			if (isMonotype) {
@@ -1480,7 +1496,7 @@ export class RandomGen7Teams extends RandomGen8Teams {
 				// If not Monotype, limit to two of each type
 				let skip = false;
 				for (const typeName of types) {
-					if (teamData.typeCount[typeName] >= 2 * limitFactor && this.randomChance(4, 5)) {
+					if (teamData.typeCount[typeName] >= limit(2) && this.randomChance(4, 5)) {
 						skip = true;
 						break;
 					}
@@ -1493,7 +1509,7 @@ export class RandomGen7Teams extends RandomGen8Teams {
 				// Drought and Drizzle don't count towards the type combo limit
 					typeCombo = set.ability;
 				}
-				if (teamData.typeComboCount[typeCombo] >= limitFactor) continue;
+				if (teamData.typeComboCount[typeCombo] >= limit(1)) continue;
 			}
 
 			// Okay, the set passes, add it to our team
@@ -1707,13 +1723,13 @@ export class RandomGen7Teams extends RandomGen8Teams {
 			if (teamData.megaCount + (teamData.zCount ? teamData.zCount : 0) >= 3 && speciesFlags.megaOnly) continue;
 
 			// Dynamically scale limits for different team sizes. The default and minimum value is 1.
-			const limitFactor = Math.round(this.maxTeamSize / 6) || 1;
+			const limit = (base: number) => Math.max(1, Math.round(base * this.maxTeamSize / 6));
 
 			// Limit 2 of any type
 			const types = species.types;
 			let skip = false;
 			for (const type of types) {
-				if (teamData.typeCount[type] >= 2 * limitFactor && this.randomChance(4, 5)) {
+				if (teamData.typeCount[type] >= limit(2) && this.randomChance(4, 5)) {
 					skip = true;
 					break;
 				}
@@ -1736,7 +1752,7 @@ export class RandomGen7Teams extends RandomGen8Teams {
 				// Drought and Drizzle don't count towards the type combo limit
 				typeCombo = set.ability;
 			}
-			if (teamData.typeComboCount[typeCombo] >= limitFactor) continue;
+			if (teamData.typeComboCount[typeCombo] >= limit(1)) continue;
 
 			// Okay, the set passes, add it to our team
 			pokemon.push(set);

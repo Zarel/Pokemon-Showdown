@@ -181,7 +181,7 @@ describe('Encore', () => {
 		battle.makeChoices();
 		// This causes the Counter redirection and Encore redirection to screw up somehow
 		battle.makeChoices('move counter, move sleeptalk', 'move encore 1, move aerialace 1');
-		assert(battle.log.every(line => !line.includes('Raichu|Destiny Bond')));
+		assert.false.log(battle, 'Raichu|Destiny Bond');
 	});
 
 	it(`should affect a Pokemon that spent turns asleep after its last move`, () => {

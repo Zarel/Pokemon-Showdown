@@ -4,6 +4,7 @@ import * as ConfigLoader from '../config-loader';
 import type { Punishment } from '../punishments';
 import type { PartialModlogEntry, ModlogID } from '../modlog';
 import { runPunishments } from './helptickets-auto';
+import { TLkey } from '../../sim/dex-text';
 
 const TICKET_FILE = 'config/tickets.json';
 const SETTINGS_FILE = 'config/chat-plugins/ticket-settings.json';
@@ -256,7 +257,7 @@ export class HelpTicket extends Rooms.SimpleRoomGame {
 		if (!this.ticket.open) return;
 		if (toID(this.ticket.claimed) === user.id) {
 			if (this.claimQueue.length) {
-				this.ticket.claimed = this.claimQueue.shift() || null;
+				this.ticket.claimed = this.claimQueue.shift()!;
 				this.room.modlog({ action: 'TICKETCLAIM', isGlobal: false, loggedBy: toID(this.ticket.claimed) });
 				this.addText(`This ticket is now claimed by ${this.ticket.claimed}.`, user);
 			} else {
@@ -287,8 +288,8 @@ export class HelpTicket extends Rooms.SimpleRoomGame {
 		if (
 			(!user.isStaff || this.ticket.userid === user.id) && (message.length < 3 || blockedMessages.includes(toID(message)))
 		) {
-			this.room.add(`|c|~Staff|${this.room.tr`Hello! The global staff team would be happy to help you, but you need to explain what's going on first.`}`);
-			this.room.add(`|c|~Staff|${this.room.tr`Please post the information I requested above so a global staff member can come to help.`}`);
+			this.room.add(`|c|~Staff|${this.room.TL`Hello! The global staff team would be happy to help you, but you need to explain what's going on first.`}`);
+			this.room.add(`|c|~Staff|${this.room.TL`Please post the information I requested above so a global staff member can come to help.`}`);
 			this.room.update();
 			return false;
 		}
@@ -297,7 +298,7 @@ export class HelpTicket extends Rooms.SimpleRoomGame {
 			this.activationTime = Date.now();
 			if (!this.ticket.claimed) this.lastUnclaimedStart = Date.now();
 			notifyStaff();
-			this.room.add(`|c|~Staff|${this.room.tr`Thank you for the information, global staff will be here shortly. Please stay in the room.`}`).update();
+			this.room.add(`|c|~Staff|${this.room.TL`Thank you for the information, global staff will be here shortly. Please stay in the room.`}`).update();
 			switch (this.ticket.type) {
 			case 'PM Harassment':
 				this.room.add(
@@ -368,12 +369,12 @@ export class HelpTicket extends Rooms.SimpleRoomGame {
 			// Don't show anything after the first linebreak for multiline messages
 			const entry = this.room.log.log[i].split('\n')[0].split('|');
 			entry.shift(); // Remove empty string
-			if (!/c:?/.test(entry[0])) continue;
+			if (entry[0] !== 'c' && entry[0] !== 'c:') continue;
 			if (entry[0] === 'c:') entry.shift(); // c: includes a timestamp and needs an extra shift
 			entry.shift();
 			const user = entry.shift();
 			let message = entry.join('|');
-			message = message.startsWith('/log ') ? message.slice(5) : `${user}: ${message}`;
+			message = message.startsWith('/log ') ? message.slice(5) : `${user || ''}: ${message}`;
 			hoverText.push(Utils.html`${message}`);
 			if (hoverText.length >= 3) break;
 		}
@@ -760,7 +761,7 @@ function notifyUnclaimedTicket(hasAssistRequest: boolean) {
 
 		if (ticket.needsDelayWarning && !ticket.claimed && delayWarnings[ticket.type]) {
 			ticketRoom.add(
-				`|c|~Staff|${ticketRoom.tr(delayWarningPreamble)}${ticketRoom.tr(delayWarnings[ticket.type])}`
+				`|c|~Staff|${ticketRoom.TL(delayWarningPreamble)}${ticketRoom.TL(delayWarnings[ticket.type])}`
 			).update();
 			ticket.needsDelayWarning = false;
 		}
@@ -997,65 +998,71 @@ for (const room of Rooms.rooms.values()) {
 // convert old-style Staff-room ticketbans to regular ones
 void convertRoomPunishments();
 
-const delayWarningPreamble = `Hi! All global staff members are busy right now and we apologize for the delay. `;
+const delayWarningPreamble = TLkey`Hi! All global staff members are busy right now and we apologize for the delay. `;
 const delayWarnings: { [k: string]: string } = {
-	'PM Harassment': `Please make sure you have given us the permission to check the PMs between you and the user you reported. You can also provide any relevant context; for example, a replay of a battle with the person you're reporting.`,
-	'Battle Harassment': `Please save the replay of the battle and provide a link to it in this chat, so we can see the harassment even if the battle expires. You can save the replay by clicking on the "Upload and share replay" button once the battle has ended.`,
-	'Inappropriate Username': `Make sure you have provided the correct username, and if its meaning or why it is offensive is not obvious, please explain why it should not be allowed.`,
-	'Inappropriate Pokemon Nicknames': `Please save the replay of the battle and provide a link to it in this chat, so we can see the nicknames even if the battle expires. You can save the replay by clicking on the "Upload and share replay" button once the battle has ended.`,
-	'Appeal': `Please clearly explain why you should be unlocked and we will review it as soon as possible.`,
-	'IP-Appeal': `Please give us all relevant information on how you are connecting to Pokémon Showdown (if it is through mobile data, at home, a school or work network, etc), and we will review your case as soon as possible.`,
-	'Public Room Assistance Request': `Please tell us which room you need assistance with and a global staff member will join your room as soon as possible.`,
-	other: `If your issue pertains to battle mechanics or is a question about Pokémon Showdown, you can ask in the <<help>> chatroom.`,
+	'PM Harassment': TLkey`Please make sure you have given us the permission to check the PMs between you and the user you reported. You can also provide any relevant context; for example, a replay of a battle with the person you're reporting.`,
+	'Battle Harassment': TLkey`Please save the replay of the battle and provide a link to it in this chat, so we can see the harassment even if the battle expires. You can save the replay by clicking on the "Upload and share replay" button once the battle has ended.`,
+	'Inappropriate Username': TLkey`Make sure you have provided the correct username, and if its meaning or why it is offensive is not obvious, please explain why it should not be allowed.`,
+	'Inappropriate Pokemon Nicknames': TLkey`Please save the replay of the battle and provide a link to it in this chat, so we can see the nicknames even if the battle expires. You can save the replay by clicking on the "Upload and share replay" button once the battle has ended.`,
+	'Appeal': TLkey`Please clearly explain why you should be unlocked and we will review it as soon as possible.`,
+	'IP-Appeal': TLkey`Please give us all relevant information on how you are connecting to Pokémon Showdown (if it is through mobile data, at home, a school or work network, etc), and we will review your case as soon as possible.`,
+	'Public Room Assistance Request': TLkey`Please tell us which room you need assistance with and a global staff member will join your room as soon as possible.`,
+	other: TLkey`If your issue pertains to battle mechanics or is a question about Pokémon Showdown, you can ask in the <<help>> chatroom.`,
 };
 const ticketTitles: { [k: string]: string } = {
-	pmharassment: `PM Harassment`,
-	battleharassment: `Battle Harassment`,
-	inapname: `Inappropriate Username`,
-	inappokemon: `Inappropriate Pokemon Nicknames`,
-	appeal: `Appeal`,
-	ipappeal: `IP-Appeal`,
-	roomhelp: `Public Room Assistance Request`,
-	other: `Other`,
+	pmharassment: TLkey`PM Harassment`,
+	battleharassment: TLkey`Battle Harassment`,
+	inapname: TLkey`Inappropriate Username`,
+	inappokemon: TLkey`Inappropriate Pokemon Nicknames`,
+	appeal: TLkey`Appeal`,
+	ipappeal: TLkey`IP-Appeal`,
+	roomhelp: TLkey`Public Room Assistance Request`,
+	registerbot: TLkey`Bot Registration Request`,
+	notbot: TLkey`Bot Status Dispute`,
+	other: TLkey`Other`,
 };
 const ticketPages: { [k: string]: string } = {
-	report: `I want to report someone`,
-	pmharassment: `Someone is harassing me in PMs`,
-	battleharassment: `Someone is harassing me in a battle`,
-	inapname: `Someone is using an offensive username`,
-	inappokemon: `Someone is using offensive Pokemon nicknames`,
-	cheating: `Someone is hacking or cheating in my battle`,
+	report: TLkey`I want to report someone`,
+	pmharassment: TLkey`Someone is harassing me in PMs`,
+	battleharassment: TLkey`Someone is harassing me in a battle`,
+	inapname: TLkey`Someone is using an offensive username`,
+	inappokemon: TLkey`Someone is using offensive Pokemon nicknames`,
+	cheating: TLkey`Someone is hacking or cheating in my battle`,
 
-	appeal: `I want to appeal a punishment`,
-	permalock: `I want to appeal my permalock`,
-	lock: `I want to appeal my lock`,
-	ip: `I'm locked because I have the same IP as someone I don't recognize.`,
-	homeip: `I'm locked because someone in my home was punished.`,
-	device: `I'm locked because someone misused my device or account.`,
-	mobileip: `I am using mobile data.`,
-	public: `I am at a public place (school, library, workplace, etc) or was locked in one.`,
-	timeleft: `I want to know how long is left on my lock.`,
-	reason: `I want to know why I was locked.`,
-	startedit: `The other user started it.`,
-	semilock: `I can't talk in chat because of my ISP`,
-	hostfilter: `I'm locked because of a proxy or VPN`,
-	hasautoconfirmed: `Yes, I have an autoconfirmed account`,
-	lacksautoconfirmed: `No, I don't have an autoconfirmed account`,
-	appealother: `I want to appeal a mute/roomban/blacklist`,
+	appeal: TLkey`I want to appeal a punishment`,
+	permalock: TLkey`I want to appeal my permalock`,
+	lock: TLkey`I want to appeal my lock`,
+	ip: TLkey`I'm locked because I have the same IP as someone I don't recognize.`,
+	homeip: TLkey`I'm locked because someone in my home was punished.`,
+	device: TLkey`I'm locked because someone misused my device or account.`,
+	mobileip: TLkey`I am using mobile data.`,
+	public: TLkey`I am at a public place (school, library, workplace, etc) or was locked in one.`,
+	timeleft: TLkey`I want to know how long is left on my lock.`,
+	reason: TLkey`I want to know why I was locked.`,
+	startedit: TLkey`The other user started it.`,
+	semilock: TLkey`I can't talk in chat because of my ISP`,
+	hostfilter: TLkey`I'm locked because of a proxy or VPN`,
+	hasautoconfirmed: TLkey`Yes, I have an autoconfirmed account`,
+	lacksautoconfirmed: TLkey`No, I don't have an autoconfirmed account`,
+	appealother: TLkey`I want to appeal a mute/roomban/blacklist`,
 
-	misc: `Something else`,
-	password: `I lost my password`,
-	roomhelp: `I need global staff to help watch a public room`,
-	other: `Other`,
+	misc: TLkey`Something else`,
+	password: TLkey`I lost my password`,
+	roomhelp: TLkey`I need global staff to help watch a public room`,
+	registerbot: TLkey`I want to register my bot`,
+	notbot: TLkey`I've been wrongly flagged as a bot`,
+	other: TLkey`Other`,
 
-	confirmpmharassment: `Report harassment in a private message (PM)`,
-	confirmbattleharassment: `Report harassment in a battle`,
-	confirminapname: `Report an inappropriate username`,
-	confirminappokemon: `Report inappropriate Pokemon nicknames`,
-	confirmappeal: `Appeal your lock`,
-	confirmipappeal: `Appeal IP lock`,
-	confirmroomhelp: `Call a Global Staff member to help`,
-	confirmother: `Call a Global Staff member`,
+	confirmpmharassment: TLkey`Report harassment in a private message (PM)`,
+	confirmbattleharassment: TLkey`Report harassment in a battle`,
+	confirminapname: TLkey`Report an inappropriate username`,
+	confirminappokemon: TLkey`Report inappropriate Pokemon nicknames`,
+	confirmappeal: TLkey`Appeal your lock`,
+	confirmipappeal: TLkey`Appeal IP lock`,
+	confirmroomhelp: TLkey`Call a Global Staff member to help`,
+	confirmregisterbot: TLkey`I want to register my bot`,
+	confirmnotbot: TLkey`I've been wrongly flagged as a bot`,
+	confirmother: TLkey`Call a Global Staff member`,
 };
 const cheatingScenarios = [
 	[
@@ -1433,6 +1440,63 @@ export const textTickets: { [k: string]: TextTicketInfo } = {
 			writeTickets();
 		},
 	},
+	registerbot: {
+		title: "What is the username of the bot you wish to register?",
+		contextMessage: (
+			"What is a Pokemon Showdown username we can contact you as the bot owner at? " +
+			"It is required, and cannot be the same as the bot's username."
+		),
+		async checker(input, context, pageId, user) {
+			input = toID(input);
+			context = toID(context);
+			if (!input || !context || input.length > 18 || context.length > 18) {
+				return [
+					'You must provide both the username of the bot and a username we can contact you at.',
+					'You have not provided both a valid bot and a valid owner name.',
+				];
+			}
+			if (user.locked || user.semilocked || user.namelocked) {
+				return ['Punished users may not register bots.'];
+			}
+			const exists = (userid: string) => Net(`https://${Config.routes.root}/users/${userid}.json`).get().catch(() => false);
+			if (input === context) {
+				return ['Bot username and owner username must not be the same.'];
+			}
+			if (!(await exists(input))) {
+				return ['Bot username must first be registered (given a password) with /register.'];
+			}
+			if (!(await exists(context))) {
+				return ['Owner username must first be registered (given a password) with /register.'];
+			}
+			return true;
+		},
+		getReviewDisplay(ticket, staff, conn, state) {
+			if (!staff.can('rangeban')) throw new Chat.ErrorMessage(`Only upper staff can handle these tickets.`);
+			const [bot, owner] = ticket.text.map(toID);
+			let buf = `Request made by: ${owner}${owner !== ticket.userid ? ` (ticket by ${ticket.userid})` : ''}`;
+			buf += `<button name="send" value="/modlog global,user=${owner}">Modlog</button><br />`;
+			buf += `Bot user: ${bot} <button name="send" value="/modlog global,user=${bot}">Modlog</button><br />`;
+			buf += `Confirmed they're indeed a bot? Confirmed the user is well-behaved? `;
+			buf += `<button name="send" value="/setbot ${owner},${bot}">Register</button><br />`;
+			return buf;
+		},
+	},
+	notbot: {
+		title: "Do you feel you've wrongfully been flagged as a bot?",
+		contextMessage: "Please tell us a bit about what you were doing when this happened.",
+		checker(input, context, pageid, user) {
+			if (!user.isUserBot) {
+				return ['You are not flagged as a bot.'];
+			}
+			return true;
+		},
+		getReviewDisplay(ticket) {
+			return (
+				`Confirmed they aren't a bot? ` +
+				`<button class="button" name="send" value="/notbot ${ticket.userid}">Remove status</button><br />`
+			);
+		},
+	},
 };
 
 export const pages: Chat.PageTable = {
@@ -1442,12 +1506,12 @@ export const pages: Chat.PageTable = {
 				const buf = `>view-help-request${query.length ? '-' + query.join('-') : ''}\n` +
 					`|init|html\n` +
 					`|title|Request Help\n` +
-					`|pagehtml|<div class="pad"><h2>${this.tr`Request help from global staff`}</h2><p>${this.tr`Please <button name="login" class="button">Log In</button> to request help.`}</p></div>`;
+					`|pagehtml|<div class="pad"><h2>${this.TL`Request help from global staff`}</h2><p>${this.TL`Please <button name="login" class="button">Log In</button> to request help.`}</p></div>`;
 				connection.send(buf);
 				return Rooms.RETRY_AFTER_LOGIN;
 			}
-			this.title = this.tr`Request Help`;
-			let buf = `<div class="pad"><h2>${this.tr`Request help from global staff`}</h2>`;
+			this.title = this.TL`Request Help`;
+			let buf = `<div class="pad"><h2>${this.TL`Request help from global staff`}</h2>`;
 
 			const ticketBan = Punishments.isTicketBanned(user);
 			if (ticketBan) {
@@ -1467,7 +1531,7 @@ export const pages: Chat.PageTable = {
 						if (!helpRoom.auth.has(user.id)) helpRoom.auth.set(user.id, '+');
 						user.joinRoom(`help-${ticket.userid}` as RoomID);
 					}
-					connection.popup(this.tr`You already have a Help ticket.`);
+					connection.popup(this.TL`You already have a Help ticket.`);
 					return this.close();
 				}
 			}
@@ -1484,15 +1548,15 @@ export const pages: Chat.PageTable = {
 				if (page && page in ticketPages && !page.startsWith('confirm')) {
 					let prevPageLink = query.slice(0, i).join('-');
 					if (prevPageLink) prevPageLink = `-${prevPageLink}`;
-					buf += `<p><a href="/view-help-request${prevPageLink}${!isFirst ? meta : ''}" target="replace"><button class="button">${this.tr`Back`}</button></a> <button class="button disabled" disabled>${this.tr(ticketPages[page])}</button></p>`;
+					buf += `<p><a href="/view-help-request${prevPageLink}${!isFirst ? meta : ''}" target="replace"><button class="button">${this.TL`Back`}</button></a> <button class="button disabled" disabled>${this.TL(ticketPages[page])}</button></p>`;
 				}
 				switch (page) {
 				case '':
-					buf += `<p><b>${this.tr`What's going on?`}</b></p>`;
+					buf += `<p><b>${this.TL`What's going on?`}</b></p>`;
 					if (isStaff) {
-						buf += `<p class="message-error">${this.tr`Global staff cannot make Help requests. This form is only for reference.`}</p>`;
+						buf += `<p class="message-error">${this.TL`Global staff cannot make Help requests. This form is only for reference.`}</p>`;
 					} else {
-						buf += `<p class="message-error">${this.tr`Abuse of Help requests can result in punishments.`}</p>`;
+						buf += `<p class="message-error">${this.TL`Abuse of Help requests can result in punishments.`}</p>`;
 					}
 					if (!isLast) break;
 					buf += `<p><Button>report</Button></p>`;
@@ -1500,7 +1564,7 @@ export const pages: Chat.PageTable = {
 					buf += `<p><Button>misc</Button></p>`;
 					break;
 				case 'report':
-					buf += `<p><b>${this.tr`What do you want to report someone for?`}</b></p>`;
+					buf += `<p><b>${this.TL`What do you want to report someone for?`}</b></p>`;
 					if (!isLast) break;
 					buf += `<p><Button>pmharassment</Button></p>`;
 					buf += `<p><Button>battleharassment</Button></p>`;
@@ -1509,7 +1573,7 @@ export const pages: Chat.PageTable = {
 					buf += `<p><Button>cheating</Button></p>`;
 					break;
 				case 'pmharassment':
-					buf += `<p>${this.tr`If someone is harassing you in private messages (PMs), click the button below and a global staff member will take a look. If you are being harassed in a chatroom, please ask a room staff member to handle it.`}`;
+					buf += `<p>${this.TL`If someone is harassing you in private messages (PMs), click the button below and a global staff member will take a look. If you are being harassed in a chatroom, please ask a room staff member to handle it.`}`;
 					if (!this.pageid.includes('confirm')) {
 						buf += ` If it's a minor issue, consider using <code>/ignore [username]</code> instead.`;
 					}
@@ -1518,23 +1582,23 @@ export const pages: Chat.PageTable = {
 					buf += `<p><Button>confirmpmharassment</Button></p>`;
 					break;
 				case 'battleharassment':
-					buf += `<p>${this.tr`If someone is harassing you in a battle, click the button below and a global staff member will take a look. If you are being harassed in a chatroom, please ask a room staff member to handle it.`}`;
+					buf += `<p>${this.TL`If someone is harassing you in a battle, click the button below and a global staff member will take a look. If you are being harassed in a chatroom, please ask a room staff member to handle it.`}`;
 					if (!this.pageid.includes('confirm')) {
 						buf += ` If it's a minor issue, consider using <code>/ignore [username]</code> instead.`;
 					}
 					buf += `</p>`;
-					buf += `<p>${this.tr`Please save a replay of the battle if it has ended, or provide a link to the battle if it is still ongoing.`}</p>`;
+					buf += `<p>${this.TL`Please save a replay of the battle if it has ended, or provide a link to the battle if it is still ongoing.`}</p>`;
 					if (!isLast) break;
 					buf += `<p><Button>confirmbattleharassment</Button></p>`;
 					break;
 				case 'inapname':
-					buf += `<p>${this.tr`If a user has an inappropriate name, click the button below and a global staff member will take a look.`}</p>`;
+					buf += `<p>${this.TL`If a user has an inappropriate name, click the button below and a global staff member will take a look.`}</p>`;
 					if (!isLast) break;
 					buf += `<p><Button>confirminapname</Button></p>`;
 					break;
 				case 'inappokemon':
-					buf += `<p>${this.tr`If a user has inappropriate Pokemon nicknames, click the button below and a global staff member will take a look.`}</p>`;
-					buf += `<p>${this.tr`Please save a replay of the battle if it has ended, or provide a link to the battle if it is still ongoing.`}</p>`;
+					buf += `<p>${this.TL`If a user has inappropriate Pokemon nicknames, click the button below and a global staff member will take a look.`}</p>`;
+					buf += `<p>${this.TL`Please save a replay of the battle if it has ended, or provide a link to the battle if it is still ongoing.`}</p>`;
 					if (!isLast) break;
 					buf += `<p><Button>confirminappokemon</Button></p>`;
 					break;
@@ -1548,7 +1612,7 @@ export const pages: Chat.PageTable = {
 					buf += `<p style="text-align: center"><button class="button" name="send" value="/j help"><strong>Join the Help Room</strong></button></p>`;
 					break;
 				case 'appeal':
-					// buf += `<p><b>${this.tr`What would you like to appeal?`}</b></p>`;
+					// buf += `<p><b>${this.TL`What would you like to appeal?`}</b></p>`;
 					if (!isLast) break;
 					if (user.locked || isStaff) {
 						const hostfiltered = user.locked === '#hostfilter' || (user.latestHostType === 'proxy' && user.locked !== user.id);
@@ -1588,17 +1652,17 @@ export const pages: Chat.PageTable = {
 					buf += `<p><Button>other</Button></p>`;
 					break;
 				case 'permalock':
-					buf += `<p>${this.tr`Permalocks are usually for repeated incidents of poor behavior over an extended period of time, and rarely for a single severe infraction. Please keep this in mind when appealing a permalock.`}</p>`;
-					buf += `<p>${this.tr`Please visit the <a href="https://www.smogon.com/forums/threads/discipline-appeal-rules.3583479/">Discipline Appeals</a> page to appeal your permalock.`}</p>`;
+					buf += `<p>${this.TL`Permalocks are usually for repeated incidents of poor behavior over an extended period of time, and rarely for a single severe infraction. Please keep this in mind when appealing a permalock.`}</p>`;
+					buf += `<p>${this.TL`Please visit the <a href="https://www.smogon.com/forums/threads/discipline-appeal-rules.3583479/">Discipline Appeals</a> page to appeal your permalock.`}</p>`;
 					break;
 				case 'lock':
-					buf += `<p>${this.tr`If you want to appeal your lock or namelock, click the button below and a global staff member will be with you shortly.`}</p>`;
+					buf += `<p>${this.TL`If you want to appeal your lock or namelock, click the button below and a global staff member will be with you shortly.`}</p>`;
 					buf += `<p>You will have to explain in detail why your punishment is unjustified and why we would want to unlock you. Insufficient explanations such as "lol this is bs unlock me" will not be considered.</p>`;
 					if (!isLast) break;
 					buf += `<p><Button>confirmappeal</Button></p>`;
 					break;
 				case 'ip':
-					buf += `<p>${this.tr`If you are locked or namelocked under a name you don't recognize, click the button below to call a global staff member so we can check.`}</p>`;
+					buf += `<p>${this.TL`If you are locked or namelocked under a name you don't recognize, click the button below to call a global staff member so we can check.`}</p>`;
 					if (!isLast) break;
 					buf += `<p><Button>confirmipappeal</Button></p>`;
 					break;
@@ -1656,60 +1720,70 @@ export const pages: Chat.PageTable = {
 					buf += `<p>If someone broke the rules during the interaction with led to your lock, they should have been punished as well when we addressed the report concerning you.</p>`;
 					break;
 				case 'hostfilter':
-					buf += `<p>${this.tr`We automatically lock proxies and VPNs to prevent evasion of punishments and other attacks on our server. To get unlocked, you need to disable your proxy or VPN.`}</p>`;
-					buf += `<p>${this.tr`If you must use a proxy / VPN to access Pokemon Showdown (e.g. your school blocks the site normally), you will only be able to battle, not chat. When you go home, you will be unlocked and able to freely chat again.`}</p>`;
+					buf += `<p>${this.TL`We automatically lock proxies and VPNs to prevent evasion of punishments and other attacks on our server. To get unlocked, you need to disable your proxy or VPN.`}</p>`;
+					buf += `<p>${this.TL`If you must use a proxy / VPN to access Pokemon Showdown (e.g. your school blocks the site normally), you will only be able to battle, not chat. When you go home, you will be unlocked and able to freely chat again.`}</p>`;
 					buf += `<p>For more detailed information, view the  <a href="//${Config.routes.root}/pages/proxyhelp">proxy help guide</a>.</p>`;
-					buf += `<p>${this.tr`If you are certain that you are not currently using a proxy / VPN, please continue and open a ticket. Please explain in detail how you are connecting to Pokemon Showdown.`}</p>`;
+					buf += `<p>${this.TL`If you are certain that you are not currently using a proxy / VPN, please continue and open a ticket. Please explain in detail how you are connecting to Pokemon Showdown.`}</p>`;
 					buf += `<p><Button>confirmipappeal</Button></p>`;
 					break;
 				case 'semilock':
-					buf += `<p>${this.tr`Do you have an autoconfirmed account? An account is autoconfirmed when it has won at least one rated battle and has been registered for one week or longer.`}</p>`;
+					buf += `<p>${this.TL`Do you have an autoconfirmed account? An account is autoconfirmed when it has won at least one rated battle and has been registered for one week or longer.`}</p>`;
 					if (!isLast) break;
 					buf += `<p><Button>hasautoconfirmed</Button> <Button>lacksautoconfirmed</Button></p>`;
 					break;
 				case 'hasautoconfirmed':
-					buf += `<p>${this.tr`Login to your autoconfirmed account by using the <code>/nick</code> command in any chatroom, and the semilock will automatically be removed. Afterwards, you can use the <code>/nick</code> command to switch back to your current username without being semilocked again.`}</p>`;
-					buf += `<p>${this.tr`If the semilock does not go away, you can try asking a global staff member for help.`}</p>`;
+					buf += `<p>${this.TL`Login to your autoconfirmed account by using the <code>/nick</code> command in any chatroom, and the semilock will automatically be removed. Afterwards, you can use the <code>/nick</code> command to switch back to your current username without being semilocked again.`}</p>`;
+					buf += `<p>${this.TL`If the semilock does not go away, you can try asking a global staff member for help.`}</p>`;
 					break;
 				case 'lacksautoconfirmed':
-					buf += `<p>${this.tr`If you don't have an autoconfirmed account, you will need to contact a global staff member to appeal your semilock.`}</p>`;
+					buf += `<p>${this.TL`If you don't have an autoconfirmed account, you will need to contact a global staff member to appeal your semilock.`}</p>`;
 					break;
 				case 'appealother':
-					buf += `<p>${this.tr`Please PM the staff member who punished you. If you don't know who punished you, ask another room staff member; they will redirect you to the correct user. If you are banned or blacklisted from the room, use <code>/roomauth [name of room]</code> to get a list of room staff members. Bold names are online.`}</p>`;
-					buf += `<p><strong>${this.tr`Do not PM staff if you are locked (signified by the symbol <code>‽</code> in front of your username). Locks are a different type of punishment; to appeal a lock, make a help ticket by clicking the Back button and then selecting the most relevant option.`}</strong></p>`;
+					buf += `<p>${this.TL`Please PM the staff member who punished you. If you don't know who punished you, ask another room staff member; they will redirect you to the correct user. If you are banned or blacklisted from the room, use <code>/roomauth [name of room]</code> to get a list of room staff members. Bold names are online.`}</p>`;
+					buf += `<p><strong>${this.TL`Do not PM staff if you are locked (signified by the symbol <code>‽</code> in front of your username). Locks are a different type of punishment; to appeal a lock, make a help ticket by clicking the Back button and then selecting the most relevant option.`}</strong></p>`;
 					break;
 				case 'misc':
-					buf += `<p><b>${this.tr`Maybe one of these options will be helpful?`}</b></p>`;
+					buf += `<p><b>${this.TL`Maybe one of these options will be helpful?`}</b></p>`;
 					if (!isLast) break;
 					buf += `<p><Button>password</Button></p>`;
 					if (user.trusted || isStaff) buf += `<p><Button>roomhelp</Button></p>`;
+					buf += `<p><Button>registerbot</Button></p>`;
+					buf += `<p><Button>notbot</Button></p>`;
 					buf += `<p><Button>other</Button></p>`;
 					break;
 				case 'password':
 					buf += `<p>The password reset process is no longer open to the public.</p>`;
 					break;
 				case 'roomhelp':
-					buf += `<p>${this.tr`If you are a room driver or up in a public room, and you need help watching the chat, one or more global staff members would be happy to assist you!`}</p>`;
+					buf += `<p>${this.TL`If you are a room driver or up in a public room, and you need help watching the chat, one or more global staff members would be happy to assist you!`}</p>`;
 					buf += `<p><Button>confirmroomhelp</Button></p>`;
 					break;
+				case 'registerbot':
+					buf += `<p>${this.TL`If you are a bot developer, and would like to register your bot on the ladder, please fill out the form below and we'll be happy to assist!`}</p>`;
+					buf += `<p><Button>confirmregisterbot</Button></p>`;
+					break;
+				case 'notbot':
+					buf += `<p>${this.TL`If you are not a bot, and believe you have been wrongly flagged as such, please fill out this form to dispute this status.`}</p>`;
+					buf += `<p><Button>confirmnotbot</Button></p>`;
+					break;
 				case 'other':
-					buf += `<p>${this.tr`If your issue is not handled above, click the button below to talk to a global staff member. Please be ready to explain the situation.`}</p>`;
+					buf += `<p>${this.TL`If your issue is not handled above, click the button below to talk to a global staff member. Please be ready to explain the situation.`}</p>`;
 					if (!isLast) break;
 					buf += `<p><Button>confirmother</Button></p>`;
 					break;
 				default:
 					if (!page.startsWith('confirm') || !ticketTitles[page.slice(7)]) {
-						buf += `<p>${this.tr`Malformed help request.`}</p>`;
-						buf += `<a href="/view-help-request" target="replace"><button class="button">${this.tr`Back`}</button></a>`;
+						buf += `<p>${this.TL`Malformed help request.`}</p>`;
+						buf += `<a href="/view-help-request" target="replace"><button class="button">${this.TL`Back`}</button></a>`;
 						break;
 					}
-					const type = this.tr(ticketTitles[page.slice(7)]);
+					const type = this.TL(ticketTitles[page.slice(7)]);
 					const submitMeta = Utils.splitFirst(meta, '-', 2).join('|'); // change the delimiter as some ticket titles include -
 					const textTicket = textTickets[page.slice(7)];
 					if (textTicket) {
-						buf += `<p><b>${this.tr(textTicket.title)}</b></p>`;
+						buf += `<p><b>${this.TL(textTicket.title)}</b></p>`;
 						if (textTicket.disclaimer) {
-							buf += `<p>${this.tr(textTicket.disclaimer)}</p>`;
+							buf += `<p>${this.TL(textTicket.disclaimer)}</p>`;
 						}
 						buf += `<form data-submitsend="/helpticket submit ${ticketTitles[page.slice(7)]} ${submitMeta} | {text} | {context}">`;
 						buf += `<textarea style="width: 100%" name="text"></textarea><br />`;
@@ -1721,9 +1795,9 @@ export const pages: Chat.PageTable = {
 						buf += `<textarea style="width: 100%" name="context"></textarea><br />`;
 						buf += `<br /><button class="button notifying" type="submit">Submit ticket</button></form>`;
 					} else {
-						buf += `<p><b>${this.tr`Are you sure you want to submit a ticket for ${type}?`}</b></p>`;
-						buf += `<p><button class="button notifying" name="send" value="/helpticket submit ${ticketTitles[page.slice(7)]} ${submitMeta}">${this.tr`Yes, contact global staff`}</button> <a href="/view-help-request-${query.slice(0, i).join('-')}${meta}" target="replace">`;
-						buf += `<button class="button">${this.tr`No, cancel`}</button></a></p>`;
+						buf += `<p><b>${this.TL`Are you sure you want to submit a ticket for ${type}?`}</b></p>`;
+						buf += `<p><button class="button notifying" name="send" value="/helpticket submit ${ticketTitles[page.slice(7)]} ${submitMeta}">${this.TL`Yes, contact global staff`}</button> <a href="/view-help-request-${query.slice(0, i).join('-')}${meta}" target="replace">`;
+						buf += `<button class="button">${this.TL`No, cancel`}</button></a></p>`;
 					}
 					if (textTicket || page.includes('confirmpmharassment')) {
 						buf += `<p>`;
@@ -1738,7 +1812,7 @@ export const pages: Chat.PageTable = {
 			buf = buf.replace(
 				/<Button>([a-z]+)<\/Button>/g,
 				(match, id) => (
-					`<a class="button" href="/view-help-request${curPageLink}-${id}${meta}" target="replace">${this.tr(ticketPages[id])}</a>`
+					`<a class="button" href="/view-help-request${curPageLink}-${id}${meta}" target="replace">${this.TL(ticketPages[id])}</a>`
 				)
 			);
 			return buf;
@@ -1798,11 +1872,11 @@ export const pages: Chat.PageTable = {
 		},
 		tickets(query, user, connection) {
 			if (!user.named) return Rooms.RETRY_AFTER_LOGIN;
-			this.title = this.tr`Ticket List`;
+			this.title = this.TL`Ticket List`;
 			this.checkCan('lock');
-			let buf = `<div class="pad ladder"><button class="button" name="send" value="/helpticket list" style="float:left"><i class="fa fa-refresh"></i> ${this.tr`Refresh`}</button> <button class="button" name="send" value="/helpticket stats" style="float: right"><i class="fa fa-th-list"></i> ${this.tr`Help Ticket Stats`}</button><br /><br />`;
-			buf += `<table style="margin-left: auto; margin-right: auto"><tbody><tr><th colspan="5"><h2 style="margin: 5px auto">${this.tr`Help tickets`}</h1></th></tr>`;
-			buf += `<tr><th>${this.tr`Status`}</th><th>${this.tr`Creator`}</th><th>${this.tr`Ticket Type`}</th><th>${this.tr`Claimed by`}</th><th>${this.tr`Action`}</th></tr>`;
+			let buf = `<div class="pad ladder"><button class="button" name="send" value="/helpticket list" style="float:left"><i class="fa fa-refresh"></i> ${this.TL`Refresh`}</button> <button class="button" name="send" value="/helpticket stats" style="float: right"><i class="fa fa-th-list"></i> ${this.TL`Help Ticket Stats`}</button><br /><br />`;
+			buf += `<table style="margin-left: auto; margin-right: auto"><tbody><tr><th colspan="5"><h2 style="margin: 5px auto">${this.TL`Help tickets`}</h1></th></tr>`;
+			buf += `<tr><th>${this.TL`Status`}</th><th>${this.TL`Creator`}</th><th>${this.TL`Ticket Type`}</th><th>${this.TL`Claimed by`}</th><th>${this.TL`Action`}</th></tr>`;
 
 			const sortedTickets = HelpTicket.list(ticket => [
 				ticket.open,
@@ -1811,17 +1885,17 @@ export const pages: Chat.PageTable = {
 			let count = 0;
 			for (const ticket of sortedTickets) {
 				if (count >= 100 && query[0] !== 'all') {
-					buf += `<tr><td colspan="5">${this.tr`And ${sortedTickets.length - count} more tickets.`} <a class="button" href="/view-help-tickets-all" target="replace">${this.tr`View all tickets`}</a></td></tr>`;
+					buf += `<tr><td colspan="5">${this.TL`And ${sortedTickets.length - count} more tickets.`} <a class="button" href="/view-help-tickets-all" target="replace">${this.TL`View all tickets`}</a></td></tr>`;
 					break;
 				}
-				let icon = `<span style="color:gray"><i class="fa fa-check-circle-o"></i> ${this.tr`Closed`}</span>`;
+				let icon = `<span style="color:gray"><i class="fa fa-check-circle-o"></i> ${this.TL`Closed`}</span>`;
 				if (ticket.open) {
 					if (!ticket.active && !ticket.text) {
-						icon = `<span style="color:gray"><i class="fa fa-circle-o"></i> ${this.tr`Inactive`}</span>`;
+						icon = `<span style="color:gray"><i class="fa fa-circle-o"></i> ${this.TL`Inactive`}</span>`;
 					} else if (ticket.claimed) {
-						icon = `<span style="color:green"><i class="fa fa-circle-o"></i> ${this.tr`Claimed`}</span>`;
+						icon = `<span style="color:green"><i class="fa fa-circle-o"></i> ${this.TL`Claimed`}</span>`;
 					} else {
-						icon = `<span style="color:orange"><i class="fa fa-circle-o"></i> <strong>${this.tr`Unclaimed`}</strong></span>`;
+						icon = `<span style="color:orange"><i class="fa fa-circle-o"></i> <strong>${this.TL`Unclaimed`}</strong></span>`;
 					}
 				}
 
@@ -1849,17 +1923,17 @@ export const pages: Chat.PageTable = {
 					buf += `<a class="button" ${title} href="/view-help-text-${ticket.userid}">${!ticket.claimed && ticket.open ? `Claim` : `View`}</a>`;
 				} else if (room) {
 					const ticketGame = room.getGame(HelpTicket)!;
-					buf += `<a href="/${roomid}"><button class="button" ${ticketGame.getPreview()}>${this.tr(!ticket.claimed && ticket.open ? 'Claim' : 'View')}</button></a> `;
+					buf += `<a href="/${roomid}"><button class="button" ${ticketGame.getPreview()}>${!ticket.claimed && ticket.open ? this.TL`Claim` : this.TL`View`}</button></a> `;
 				}
 				if (logUrl) {
-					buf += `<a href="${logUrl}"><button class="button">${this.tr`Log`}</button></a>`;
+					buf += `<a href="${logUrl}"><button class="button">${this.TL`Log`}</button></a>`;
 				}
 				buf += '</td></tr>';
 				count++;
 			}
 			buf += `</div></table><div class="ladder pad">`;
 			buf += `<table style="margin-left: auto; margin-right: auto"><tbody>`;
-			buf += `<tr><th colspan="5"><h2 style="margin: 5px auto">${this.tr`Ticket Bans`}<i class="fa fa-ban"></i></h2></th></tr>`;
+			buf += `<tr><th colspan="5"><h2 style="margin: 5px auto">${this.TL`Ticket Bans`}<i class="fa fa-ban"></i></h2></th></tr>`;
 			buf += `<tr><th>Userids</th><th>IPs</th><th>Expires</th><th>Reason</th></tr>`;
 			const ticketBans = Utils.sortBy(
 				[...Punishments.getPunishments()].filter(([id, entry]) => entry.punishType === 'TICKETBAN'),
@@ -1878,7 +1952,7 @@ export const pages: Chat.PageTable = {
 		},
 		async text(query, user, connection) {
 			if (!user.named) return Rooms.RETRY_AFTER_LOGIN;
-			this.title = this.tr`Queued Tickets`;
+			this.title = this.TL`Queued Tickets`;
 			this.checkCan('lock');
 			const userid = query.shift();
 			if (!userid) {
@@ -1894,7 +1968,7 @@ export const pages: Chat.PageTable = {
 			const ticketInfo = textTickets[HelpTicket.getTypeId(ticket.type)];
 			this.title = `[Text Ticket] ${ticket.userid}`;
 			let buf = `<div class="pad">`;
-			buf += `<button class="button" name="send" value="/join ${this.pageid}" style="float:right"><i class="fa fa-refresh"></i> ${this.tr`Refresh`}</button>`;
+			buf += `<button class="button" name="send" value="/join ${this.pageid}" style="float:right"><i class="fa fa-refresh"></i> ${this.TL`Refresh`}</button>`;
 			buf += `<h2>Issue: ${ticket.type}</h2>`;
 			if (!ticket.claimed && ticket.open) {
 				ticket.claimed = user.id;
@@ -1945,7 +2019,10 @@ export const pages: Chat.PageTable = {
 					buf += `<details class="readmore"><summary><strong>Responses</strong></summary>`;
 					const responseKeys = Object.keys(responses);
 					for (const [i, name] of responseKeys.entries()) {
-						buf += `<button class="button" name="send" value="/helpticket resolve ${ticket.userid},${responses[name]}">${name}</button>`;
+						// this is a little cheat, it's the iOS " since we can't put actual quotes in there or it breaks the button
+						// but PS chat formatting doesn't allow &quot;
+						const sanitized = responses[name].replace(/"/g, String.fromCharCode(8220));
+						buf += Utils.html`<button class="button" name="send" value="/helpticket resolve ${ticket.userid},${sanitized}">${name}</button>`;
 						if (responseKeys[i + 1]) buf += `<br />`;
 					}
 					buf += `</details></div><br />`;
@@ -1979,7 +2056,7 @@ export const pages: Chat.PageTable = {
 			const logs = await HelpTicket.getTextLogs(['userid', userid], date);
 			this.title = `[Ticket Logs] ${userid}${date ? ` (${date})` : ''}`;
 			let buf = `<div class="pad"><h2>Ticket logs for ${userid}${date ? ` in the month of ${date}` : ''}</h2>`;
-			buf += `<button class="button" name="send" value="/join ${this.pageid}"><i class="fa fa-refresh"></i> ${this.tr`Refresh`}</button>`;
+			buf += `<button class="button" name="send" value="/join ${this.pageid}"><i class="fa fa-refresh"></i> ${this.TL`Refresh`}</button>`;
 			buf += `<hr />`;
 
 			if (!logs.length) {
@@ -2039,7 +2116,7 @@ export const pages: Chat.PageTable = {
 		stats(query, user, connection) {
 			// view-help-stats-TABLE-YYYY-MM-COL
 			if (!user.named) return Rooms.RETRY_AFTER_LOGIN;
-			this.title = this.tr`Ticket Stats`;
+			this.title = this.TL`Ticket Stats`;
 			this.checkCan('lock');
 
 			let [table, yearString, monthString, col] = query;
@@ -2056,7 +2133,7 @@ export const pages: Chat.PageTable = {
 			const dateUrl = Chat.toTimestamp(date).split(' ')[0].split('-', 2).join('-');
 
 			const rawTicketStats = Monitor.logPath(`tickets/${dateUrl}.tsv`).readIfExistsSync();
-			if (!rawTicketStats) return `<div class="pad"><br />${this.tr`No ticket stats found.`}</div>`;
+			if (!rawTicketStats) return `<div class="pad"><br />${this.TL`No ticket stats found.`}</div>`;
 
 			// Calculate next/previous month for stats and validate stats exist for the month
 
@@ -2082,19 +2159,19 @@ export const pages: Chat.PageTable = {
 
 			let buttonBar = '';
 			if (Monitor.logPath(`tickets/${prevString}.tsv`).readIfExistsSync()) {
-				buttonBar += `<a class="button" href="/view-help-stats-${table}-${prevString}" target="replace" style="float: left">&lt; ${this.tr`Previous Month`}</a>`;
+				buttonBar += `<a class="button" href="/view-help-stats-${table}-${prevString}" target="replace" style="float: left">&lt; ${this.TL`Previous Month`}</a>`;
 			} else {
-				buttonBar += `<a class="button disabled" style="float: left">&lt; ${this.tr`Previous Month`}</a>`;
+				buttonBar += `<a class="button disabled" style="float: left">&lt; ${this.TL`Previous Month`}</a>`;
 			}
-			buttonBar += `<a class="button${table === 'tickets' ? ' disabled"' : `" href="/view-help-stats-tickets-${dateUrl}" target="replace"`}>${this.tr`Ticket Stats`}</a> <a class="button ${table === 'staff' ? ' disabled"' : `" href="/view-help-stats-staff-${dateUrl}" target="replace"`}>${this.tr`Staff Stats`}</a>`;
+			buttonBar += `<a class="button${table === 'tickets' ? ' disabled"' : `" href="/view-help-stats-tickets-${dateUrl}" target="replace"`}>${this.TL`Ticket Stats`}</a> <a class="button ${table === 'staff' ? ' disabled"' : `" href="/view-help-stats-staff-${dateUrl}" target="replace"`}>${this.TL`Staff Stats`}</a>`;
 			if (Monitor.logPath(`tickets/${nextString}.tsv`).readIfExistsSync()) {
-				buttonBar += `<a class="button" href="/view-help-stats-${table}-${nextString}" target="replace" style="float: right">${this.tr`Next Month`} &gt;</a>`;
+				buttonBar += `<a class="button" href="/view-help-stats-${table}-${nextString}" target="replace" style="float: right">${this.TL`Next Month`} &gt;</a>`;
 			} else {
-				buttonBar += `<a class="button disabled" style="float: right">${this.tr`Next Month`} &gt;</a>`;
+				buttonBar += `<a class="button disabled" style="float: right">${this.TL`Next Month`} &gt;</a>`;
 			}
 
 			let buf = `<div class="pad ladder"><div style="text-align: center">${buttonBar}</div><br />`;
-			buf += `<table style="margin-left: auto; margin-right: auto"><tbody><tr><th colspan="${table === 'tickets' ? 7 : 3}"><h2 style="margin: 5px auto">${this.tr`Help Ticket Stats`} - ${date.toLocaleString('en-us', { month: 'long', year: 'numeric' })}</h1></th></tr>`;
+			buf += `<table style="margin-left: auto; margin-right: auto"><tbody><tr><th colspan="${table === 'tickets' ? 7 : 3}"><h2 style="margin: 5px auto">${this.TL`Help Ticket Stats`} - ${date.toLocaleString('en-us', { month: 'long', year: 'numeric' })}</h1></th></tr>`;
 			if (table === 'tickets') {
 				if (!['type', 'totaltickets', 'total', 'initwait', 'wait', 'resolution', 'result'].includes(col)) col = 'type';
 				buf += `<tr><th><Button>type</Button></th><th><Button>totaltickets</Button></th><th><Button>total</Button></th><th><Button>initwait</Button></th><th><Button>wait</Button></th><th><Button>resolution</Button></th><th><Button>result</Button></th></tr>`;
@@ -2169,7 +2246,7 @@ export const pages: Chat.PageTable = {
 				});
 
 				for (const type of sortedStats) {
-					const resolution = `${this.tr`Resolved`}: ${typeStats[type].resolved}%<br/>${this.tr`Unresolved`}: ${typeStats[type].unresolved}%<br/>${this.tr`Dead`}: ${typeStats[type].dead}%`;
+					const resolution = `${this.TL`Resolved`}: ${typeStats[type].resolved}%<br/>${this.TL`Unresolved`}: ${typeStats[type].unresolved}%<br/>${this.TL`Dead`}: ${typeStats[type].dead}%`;
 					buf += `<tr><td>${type}</td><td>${typeStats[type].totaltickets}</td><td>${Chat.toDurationString(typeStats[type].total, { hhmmss: true })}</td><td>${Chat.toDurationString(typeStats[type].initwait, { hhmmss: true }) || '-'}</td><td>${Chat.toDurationString(typeStats[type].wait, { hhmmss: true }) || '-'}</td><td>${resolution}</td><td>${typeStats[type].result}%</td></tr>`;
 				}
 			} else {
@@ -2199,20 +2276,20 @@ export const pages: Chat.PageTable = {
 			}
 			buf += `</tbody></table></div>`;
 			const headerTitles: { [id: string]: string } = {
-				type: 'Type',
-				totaltickets: 'Total Tickets',
-				total: 'Average Total Time',
-				initwait: 'Average Initial Wait',
-				wait: 'Average Total Wait',
-				resolution: 'Resolutions',
-				result: 'Positive Result',
-				staff: 'Staff ID',
-				num: 'Number of Tickets',
-				time: 'Average Time Per Ticket',
+				type: this.TL("Type", "kind"),
+				totaltickets: this.TL`Total Tickets`,
+				total: this.TL`Average Total Time`,
+				initwait: this.TL`Average Initial Wait`,
+				wait: this.TL`Average Total Wait`,
+				resolution: this.TL`Resolutions`,
+				result: this.TL`Positive Result`,
+				staff: this.TL`Staff ID`,
+				num: this.TL`Number of Tickets`,
+				time: this.TL`Average Time Per Ticket`,
 			};
 			buf = buf.replace(/<Button>([a-z]+)<\/Button>/g, (match, id) => {
-				if (col === id) return this.tr(headerTitles[id]);
-				return `<a class="button" href="/view-help-stats-${table}-${dateUrl}-${id}" target="replace">${this.tr(headerTitles[id])}</a>`;
+				if (col === id) return headerTitles[id];
+				return `<a class="button" href="/view-help-stats-${table}-${dateUrl}-${id}" target="replace">${headerTitles[id]}</a>`;
 			});
 			return buf;
 		},
@@ -2224,7 +2301,7 @@ export const commands: Chat.ChatCommands = {
 		if (!this.runBroadcast()) return;
 		const meta = this.pmTarget ? `-user-${this.pmTarget.id}` : this.room ? `-room-${this.room.roomid}` : '';
 		if (this.broadcasting) {
-			return this.sendReplyBox(`<button name="joinRoom" value="view-help-request--report${meta}" class="button"><strong>${this.tr`Report someone`}</strong></button>`);
+			return this.sendReplyBox(`<button name="joinRoom" value="view-help-request--report${meta}" class="button"><strong>${this.TL`Report someone`}</strong></button>`);
 		}
 
 		return this.parse(`/join view-help-request--report${meta}`);
@@ -2234,7 +2311,7 @@ export const commands: Chat.ChatCommands = {
 		if (!this.runBroadcast()) return;
 		const meta = this.pmTarget ? `-user-${this.pmTarget.id}` : this.room ? `-room-${this.room.roomid}` : '';
 		if (this.broadcasting) {
-			return this.sendReplyBox(`<button name="joinRoom" value="view-help-request--appeal${meta}" class="button"><strong>${this.tr`Appeal a punishment`}</strong></button>`);
+			return this.sendReplyBox(`<button name="joinRoom" value="view-help-request--appeal${meta}" class="button"><strong>${this.TL`Appeal a punishment`}</strong></button>`);
 		}
 
 		return this.parse(`/join view-help-request--appeal${meta}`);
@@ -2249,12 +2326,12 @@ export const commands: Chat.ChatCommands = {
 			if (!this.runBroadcast()) return;
 			const meta = this.pmTarget ? `-user-${this.pmTarget.id}` : this.room ? `-room-${this.room.roomid}` : '';
 			if (this.broadcasting) {
-				return this.sendReplyBox(`<button name="joinRoom" value="view-help-request${meta}" class="button"><strong>${this.tr`Request help`}</strong></button>`);
+				return this.sendReplyBox(`<button name="joinRoom" value="view-help-request${meta}" class="button"><strong>${this.TL`Request help`}</strong></button>`);
 			}
 			if (user.can('lock')) {
 				return this.parse('/join view-help-request'); // Globals automatically get the form for reference.
 			}
-			if (!user.named) throw new Chat.ErrorMessage(this.tr`You need to choose a username before doing this.`);
+			if (!user.named) throw new Chat.ErrorMessage(this.TL`You need to choose a username before doing this.`);
 			return this.parse(`/join view-help-request${meta}`);
 		},
 		createhelp: [`/helpticket create - Creates a new ticket requesting help from global staff.`],
@@ -2262,9 +2339,9 @@ export const commands: Chat.ChatCommands = {
 		submittext: 'submit',
 		async submit(target, room, user, connection, cmd) {
 			if (user.can('lock') && !user.can('bypassall')) {
-				return this.popupReply(this.tr`Global staff can't make tickets. They can only use the form for reference.`);
+				return this.popupReply(this.TL`Global staff can't make tickets. They can only use the form for reference.`);
 			}
-			if (!user.named) return this.popupReply(this.tr`You need to choose a username before doing this.`);
+			if (!user.named) return this.popupReply(this.TL`You need to choose a username before doing this.`);
 			const ticketBan = Punishments.isTicketBanned(user);
 			if (ticketBan) {
 				return this.popupReply(HelpTicket.getBanMessage(user.id, ticketBan));
@@ -2285,25 +2362,20 @@ export const commands: Chat.ChatCommands = {
 				this.popupReply(`You already have a pending ticket, please wait.`);
 				return this.parse(`/join help-${ticket.userid}`);
 			}
-			if (Monitor.countTickets(user.latestIp)) {
-				const maxTickets = Punishments.isSharedIp(user.latestIp) ? `50` : `5`;
-				return this.popupReply(this.tr`Due to high load, you are limited to creating ${maxTickets} tickets every hour.`);
-			}
 			let [
 				ticketType, reportTargetType, reportTarget, text, contextString,
 			] = Utils.splitFirst(target, '|', 4).map(s => s.trim());
 			reportTarget = Utils.escapeHTML(reportTarget);
 			if (!Object.values(ticketTitles).includes(ticketType)) return this.parse('/helpticket');
 			const contexts: { [k: string]: string } = {
-				'PM Harassment': `Hi! Who was harassing you in private messages?`,
-				'Battle Harassment': `Hi! Who was harassing you, and in which battle did it happen? Please post a link to the battle or a replay of the battle.`,
-				'Inappropriate Username': `Hi! Tell us the username that is inappropriate.`,
-				'Inappropriate Pokemon Nicknames': `Hi! Which user has Pokemon with inappropriate nicknames, and in which battle? Please post a link to the battle or a replay of the battle.`,
-				Appeal: `Hi! Can you please explain why you feel your punishment is undeserved?`,
-				'IP-Appeal': `Hi! How are you connecting to Showdown right now? At home, at school, on a phone using mobile data, or some other way?`,
-				'Public Room Assistance Request': `Hi! Which room(s) do you need us to help you watch?`,
-				Other: `Hi! What seems to be the problem? Tell us about any people involved,` +
-					` and if this happened in a specific place on the site.`,
+				'PM Harassment': this.TL`Hi! Who was harassing you in private messages?`,
+				'Battle Harassment': this.TL`Hi! Who was harassing you, and in which battle did it happen? Please post a link to the battle or a replay of the battle.`,
+				'Inappropriate Username': this.TL`Hi! Tell us the username that is inappropriate.`,
+				'Inappropriate Pokemon Nicknames': this.TL`Hi! Which user has Pokemon with inappropriate nicknames, and in which battle? Please post a link to the battle or a replay of the battle.`,
+				Appeal: this.TL`Hi! Can you please explain why you feel your punishment is undeserved?`,
+				'IP-Appeal': this.TL`Hi! How are you connecting to Showdown right now? At home, at school, on a phone using mobile data, or some other way?`,
+				'Public Room Assistance Request': this.TL`Hi! Which room(s) do you need us to help you watch?`,
+				Other: this.TL`Hi! What seems to be the problem? Tell us about any people involved, and if this happened in a specific place on the site.`,
 			};
 			const staffContexts: { [k: string]: string } = {
 				'IP-Appeal': `<p><strong>${user.name}'s IP Addresses</strong>: ${user.ips.map(ip => `<a href="https://whatismyipaddress.com/ip/${ip}" target="_blank">${ip}</a>`).join(', ')}</p>`,
@@ -2345,10 +2417,14 @@ export const commands: Chat.ChatCommands = {
 					this.parse(`/join view-${pageId}`);
 					return this.popupReply(`|html|` + validation.join('<br />'));
 				}
+				if (Monitor.countTickets(user.latestIp)) {
+					const maxTickets = Punishments.isSharedIp(user.latestIp) ? `50` : `5`;
+					return this.popupReply(this.TL`Due to high load, you are limited to creating ${maxTickets} tickets every hour.`);
+				}
 				ticket.text = [text, contextString];
 				ticket.active = true;
 				Chat.runHandlers('onTicketCreate', ticket, user);
-				// eslint-disable-next-line require-atomic-updates
+				// oxlint-disable-next-line ps/require-atomic-updates
 				tickets[user.id] = ticket;
 				await HelpTicket.modlog({
 					action: 'TEXTTICKET OPEN',
@@ -2392,8 +2468,8 @@ export const commands: Chat.ChatCommands = {
 				case 'PM Harassment':
 					if (!Config.pmLogButton) break;
 					pmRequestButton = Config.pmLogButton(user.id, toID(reportTarget));
-					contexts['PM Harassment'] = this.tr`Hi! Please click the button below to give global staff permission to check PMs.` +
-						this.tr` Or if ${reportTarget} is not the user you want to report, please tell us the name of the user who you want to report.`;
+					contexts['PM Harassment'] = this.TL`Hi! Please click the button below to give global staff permission to check PMs.` +
+						this.TL` Or if ${reportTarget} is not the user you want to report, please tell us the name of the user who you want to report.`;
 					break;
 				case 'Inappropriate Username':
 					staffIntroButtons = Utils.html`<button class="button" name="send" value="/forcerename ${reportTarget}">Force-rename ${reportTarget}</button> `;
@@ -2404,8 +2480,8 @@ export const commands: Chat.ChatCommands = {
 			if (ticket.type === 'Appeal') {
 				staffIntroButtons += Utils.html`<button class="button" name="send" value="/modlog room=global, user='${user.name}'">Global Modlog for ${user.name}</button>`;
 			}
-			const introMsg = Utils.html`<h2 style="margin:0">${this.tr`Help Ticket`} - ${user.name}</h2>` +
-				`<p><b>${this.tr`Issue`}</b>: ${ticket.type}<br />${this.tr`A Global Staff member will be with you shortly.`}</p>`;
+			const introMsg = Utils.html`<h2 style="margin:0">${this.TL`Help Ticket`} - ${user.name}</h2>` +
+				`<p><b>${this.TL`Issue`}</b>: ${ticket.type}<br />${this.TL`A Global Staff member will be with you shortly.`}</p>`;
 			const staffMessage = [
 				`<p>${closeButtons} <details><summary class="button">More Options</summary> ${staffIntroButtons}`,
 				`<button class="button" name="send" value="/modlog room=global, user='${ticket.userid}'"><small>Global Modlog for ${ticket.creator}</small></button>`,
@@ -2471,12 +2547,12 @@ export const commands: Chat.ChatCommands = {
 			switch (ticket.type) {
 			case 'IP-Appeal':
 				if (user.locked === '#hostfilter') {
-					context += ` (Have you looked at https://${Config.routes.root}/pages/proxyhelp?)`;
+					context += this.TL` (Have you looked at https://${Config.routes.root}/pages/proxyhelp?)`;
 				}
 				break;
 			}
 			if (context) {
-				helpRoom.add(`|c|~Staff|${this.tr(context)}`);
+				helpRoom.add(`|c|~Staff|${context}`);
 				helpRoom.update();
 			}
 			if (pmRequestButton) {
@@ -2583,7 +2659,7 @@ export const commands: Chat.ChatCommands = {
 			ticket.notes[user.id] = note;
 			writeTickets();
 			notifyStaff();
-			if (!room || room.roomid !== 'staff') this.sendReply(`Added the note "${note}" to ${ticketId}'s ticket.`);
+			if (room?.roomid !== 'staff') this.sendReply(`Added the note "${note}" to ${ticketId}'s ticket.`);
 			this.room = Rooms.get('staff') || null;
 			this.addGlobalModAction(`${user.name} added the note "${note}" to ${ticket.userid}'s helpticket.`);
 			this.globalModlog(`HELPTICKET NOTE`, ticket.userid, note);
@@ -2608,7 +2684,7 @@ export const commands: Chat.ChatCommands = {
 			if (!note) {
 				throw new Chat.ErrorMessage(`${staff === user.id ? 'you do' : `'${staff}' does`} not have a note on that ticket.`);
 			}
-			if (!room || room.roomid !== 'staff') {
+			if (room?.roomid !== 'staff') {
 				this.sendReply(`You removed the note '${note}' (by ${staff}) on ${ticket.userid}'s ticket.`);
 			}
 			delete ticket.notes[staff];
@@ -2719,7 +2795,7 @@ export const commands: Chat.ChatCommands = {
 			let result = rest !== 'false';
 			const ticket = tickets[toID(targetUsername)];
 			if (!ticket?.open || (ticket.userid !== user.id && !user.can('lock'))) {
-				throw new Chat.ErrorMessage(this.tr`${targetUsername} does not have an open ticket.`);
+				throw new Chat.ErrorMessage(this.TL`${targetUsername} does not have an open ticket.`);
 			}
 			if (typeof ticket.text !== 'undefined') {
 				return this.parse(`/helpticket resolve ${target}`);
@@ -2750,10 +2826,10 @@ export const commands: Chat.ChatCommands = {
 
 			const punishment = Punishments.roomUserids.nestedGet('staff', toID(targetUsername));
 			if (!targetUser && !Punishments.search(toID(targetUsername)).length) {
-				throw new Chat.ErrorMessage(this.tr`User '${targetUsername}' not found.`);
+				throw new Chat.ErrorMessage(this.TL`User '${targetUsername}' not found.`);
 			}
 			if (reason.length > 300) {
-				throw new Chat.ErrorMessage(this.tr`The reason is too long. It cannot exceed 300 characters.`);
+				throw new Chat.ErrorMessage(this.TL`The reason is too long. It cannot exceed 300 characters.`);
 			}
 
 			let username;
@@ -2847,12 +2923,11 @@ export const commands: Chat.ChatCommands = {
 			this.checkCan('lock');
 			target = toID(target);
 			const targetID: ID = Users.get(target)?.id || target as ID;
-			const banned = Punishments.isTicketBanned(targetID);
-			if (!banned) {
-				throw new Chat.ErrorMessage(this.tr`${target} is not ticket banned.`);
+			const affected = HelpTicket.unban(targetID);
+			if (!affected) {
+				throw new Chat.ErrorMessage(this.TL`${target} is not ticket banned.`);
 			}
 
-			const affected = HelpTicket.unban(targetID);
 			this.addModAction(`${affected} was ticket unbanned by ${user.name}.`);
 			this.globalModlog("UNTICKETBAN", toID(target));
 			Users.get(target)?.popup(`${user.name} has ticket unbanned you.`);
@@ -2862,22 +2937,22 @@ export const commands: Chat.ChatCommands = {
 		ignore(target, room, user) {
 			this.checkCan('lock');
 			if (user.settings.ignoreTickets) {
-				throw new Chat.ErrorMessage(this.tr`You are already ignoring help ticket notifications. Use /helpticket unignore to receive notifications again.`);
+				throw new Chat.ErrorMessage(this.TL`You are already ignoring help ticket notifications. Use /helpticket unignore to receive notifications again.`);
 			}
 			user.settings.ignoreTickets = true;
 			user.update();
-			this.sendReply(this.tr`You are now ignoring help ticket notifications.`);
+			this.sendReply(this.TL`You are now ignoring help ticket notifications.`);
 		},
 		ignorehelp: [`/helpticket ignore - Ignore notifications for unclaimed help tickets. Requires: % @ ~`],
 
 		unignore(target, room, user) {
 			this.checkCan('lock');
 			if (!user.settings.ignoreTickets) {
-				throw new Chat.ErrorMessage(this.tr`You are not ignoring help ticket notifications. Use /helpticket ignore to stop receiving notifications.`);
+				throw new Chat.ErrorMessage(this.TL`You are not ignoring help ticket notifications. Use /helpticket ignore to stop receiving notifications.`);
 			}
 			user.settings.ignoreTickets = false;
 			user.update();
-			this.sendReply(this.tr`You will now receive help ticket notifications.`);
+			this.sendReply(this.TL`You will now receive help ticket notifications.`);
 		},
 		unignorehelp: [`/helpticket unignore - Stop ignoring notifications for help tickets. Requires: % @ ~`],
 
@@ -2886,7 +2961,7 @@ export const commands: Chat.ChatCommands = {
 			this.checkCan('makeroom');
 			if (!target) return this.parse(`/help helpticket delete`);
 			const ticket = tickets[toID(target)];
-			if (!ticket) throw new Chat.ErrorMessage(this.tr`${target} does not have a ticket.`);
+			if (!ticket) throw new Chat.ErrorMessage(this.TL`${target} does not have a ticket.`);
 			const targetRoom = Rooms.get(`help-${ticket.userid}`);
 			if (targetRoom) {
 				targetRoom.getGame(HelpTicket)!.deleteTicket(user);
@@ -2895,7 +2970,7 @@ export const commands: Chat.ChatCommands = {
 				writeTickets();
 				notifyStaff();
 			}
-			this.sendReply(this.tr`You deleted ${target}'s ticket.`);
+			this.sendReply(this.TL`You deleted ${target}'s ticket.`);
 		},
 		deletehelp: [`/helpticket delete [user] - Deletes a user's ticket. Requires: ~`],
 

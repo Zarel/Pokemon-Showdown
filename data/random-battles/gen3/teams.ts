@@ -26,6 +26,11 @@ const MOVE_PAIRS = [
 	['batonpass', 'spiderweb'],
 ];
 
+/** Pokemon who should never be in the lead slot */
+const NO_LEAD_POKEMON = [
+	'dugtrio', 'wobbuffet',
+];
+
 export class RandomGen3Teams extends RandomGen4Teams {
 	battleHasDitto: boolean;
 	battleHasWobbuffet: boolean;
@@ -489,8 +494,6 @@ export class RandomGen3Teams extends RandomGen4Teams {
 
 		const salacReqs = species.baseStats.spe >= 60 && species.baseStats.spe <= 100 && !counter.get('priority');
 
-		if (moves.has('bulkup') && moves.has('substitute') && counter.get('Status') === 2 && salacReqs) return 'Salac Berry';
-
 		if (moves.has('swordsdance') && moves.has('substitute') && counter.get('Status') === 2) {
 			if (salacReqs) return 'Salac Berry';
 			if (species.baseStats.spe > 100 && counter.get('Physical') >= 2) return 'Liechi Berry';
@@ -671,11 +674,14 @@ export class RandomGen3Teams extends RandomGen4Teams {
 		const typeCount: { [k: string]: number } = {};
 		const typeWeaknesses: { [k: string]: number } = {};
 		const typeDoubleWeaknesses: { [k: string]: number } = {};
+		const typeResistances: { [k: string]: number } = {};
 		const teamDetails: RandomTeamsTypes.TeamDetails = {};
 		let numMaxLevelPokemon = 0;
 
 		const pokemonList = Object.keys(this.randomSets);
 		const [pokemonPool, baseSpeciesPool] = this.getPokemonPool(type, pokemon, isMonotype, pokemonList);
+		let leadsRemaining = 1;
+		if (ruleTable.has('pickedteamsize') || ruleTable.has('teampreview')) leadsRemaining = 0;
 		while (baseSpeciesPool.length && pokemon.length < this.maxTeamSize) {
 			const baseSpecies = this.sampleNoReplace(baseSpeciesPool);
 			const species = this.dex.species.get(this.sample(pokemonPool[baseSpecies]));
@@ -693,12 +699,12 @@ export class RandomGen3Teams extends RandomGen4Teams {
 
 			if (!isMonotype && !this.forceMonotype) {
 				// Dynamically scale limits for different team sizes. The default and minimum value is 1.
-				const limitFactor = Math.round(this.maxTeamSize / 6) || 1;
+				const limit = (base: number) => Math.max(1, Math.round(base * this.maxTeamSize / 6));
 
 				// Limit two of any type
 				let skip = false;
 				for (const typeName of types) {
-					if (typeCount[typeName] >= 2 * limitFactor) {
+					if (typeCount[typeName] >= limit(2)) {
 						skip = true;
 						break;
 					}
@@ -706,18 +712,20 @@ export class RandomGen3Teams extends RandomGen4Teams {
 				if (skip) continue;
 
 				// Limit three weak to any type, and one double weak to any type
+				// Gen 2: limit two weak to any type, or three if the team already resists or is immune to it
 				for (const typeName of this.dex.types.names()) {
 					// it's weak to the type
 					if (this.dex.getEffectiveness(typeName, species) > 0) {
 						if (!typeWeaknesses[typeName]) typeWeaknesses[typeName] = 0;
-						if (typeWeaknesses[typeName] >= 3 * limitFactor) {
+						const weakLimit = (this.gen === 2 && !typeResistances[typeName]) ? limit(2) : limit(3);
+						if (typeWeaknesses[typeName] >= weakLimit) {
 							skip = true;
 							break;
 						}
 					}
 					if (this.dex.getEffectiveness(typeName, species) > 1) {
 						if (!typeDoubleWeaknesses[typeName]) typeDoubleWeaknesses[typeName] = 0;
-						if (typeDoubleWeaknesses[typeName] >= limitFactor) {
+						if (typeDoubleWeaknesses[typeName] >= limit(1)) {
 							skip = true;
 							break;
 						}
@@ -726,7 +734,7 @@ export class RandomGen3Teams extends RandomGen4Teams {
 				if (skip) continue;
 
 				// Limit one level 100 Pokemon
-				if (!this.adjustLevel && (this.getLevel(species) === 100) && numMaxLevelPokemon >= limitFactor) {
+				if (!this.adjustLevel && (this.getLevel(species) === 100) && numMaxLevelPokemon >= limit(1)) {
 					continue;
 				}
 
@@ -734,9 +742,23 @@ export class RandomGen3Teams extends RandomGen4Teams {
 				if (!this.getPokemonCompatibility(species, pokemon)) continue;
 			}
 
-			// Okay, the set passes, add it to our team
-			const set = this.randomSet(species, teamDetails);
-			pokemon.push(set);
+			let set: RandomTeamsTypes.RandomSet;
+
+			// Some Pokemon shouldn't be in the lead slot
+			if (leadsRemaining) {
+				if (NO_LEAD_POKEMON.includes(species.id)) {
+					if (pokemon.length + leadsRemaining === this.maxTeamSize) continue;
+					set = this.randomSet(species, teamDetails, false);
+					pokemon.push(set);
+				} else {
+					set = this.randomSet(species, teamDetails, true);
+					pokemon.unshift(set);
+					leadsRemaining--;
+				}
+			} else {
+				set = this.randomSet(species, teamDetails, false);
+				pokemon.push(set);
+			}
 
 			// Don't bother tracking details for the last Pokemon
 			if (pokemon.length === this.maxTeamSize) break;
@@ -761,6 +783,10 @@ export class RandomGen3Teams extends RandomGen4Teams {
 				}
 				if (this.dex.getEffectiveness(typeName, species) > 1) {
 					typeDoubleWeaknesses[typeName]++;
+				}
+				// it resists or is immune to the type
+				if (this.dex.getEffectiveness(typeName, species) < 0 || !this.dex.getImmunity(typeName, species)) {
+					typeResistances[typeName] = (typeResistances[typeName] || 0) + 1;
 				}
 			}
 

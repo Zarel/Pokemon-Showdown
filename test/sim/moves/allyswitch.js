@@ -67,7 +67,7 @@ describe(`Ally Switch`, () => {
 		]]);
 
 		battle.makeChoices();
-		assert(battle.log.some(line => line.includes('|-fail|')), `It should fail in singles`);
+		assert.log(battle, '|-fail|', `It should fail in singles`);
 
 		battle = common.createBattle({ gameType: 'multi' }, [[
 			{ species: 'Wynaut', moves: ['allyswitch'] },
@@ -80,7 +80,7 @@ describe(`Ally Switch`, () => {
 		]]);
 
 		battle.makeChoices();
-		assert(battle.log.some(line => line.includes('|-fail|')), `It should fail in multis`);
+		assert.log(battle, '|-fail|', `It should fail in multis`);
 
 		battle = common.createBattle({ gameType: 'freeforall' }, [[
 			{ species: 'wynaut', moves: ['allyswitch'] },
@@ -93,7 +93,7 @@ describe(`Ally Switch`, () => {
 		]]);
 
 		battle.makeChoices();
-		assert(battle.log.some(line => line.includes('|-fail|')), `It should fail in FFAs`);
+		assert.log(battle, '|-fail|', `It should fail in FFAs`);
 	});
 
 	it(`should have a chance to fail when used successively`, () => {
@@ -142,6 +142,6 @@ describe(`Ally Switch`, () => {
 		battle.makeChoices('move allyswitch, move calmmind', 'auto');
 		battle.makeChoices('move calmmind, move protect', 'auto');
 
-		assert(battle.log.every(line => !line.startsWith('|-fail')));
+		assert.false.log(battle, '|-fail');
 	});
 });

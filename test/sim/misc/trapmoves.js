@@ -339,7 +339,7 @@ describe('Partial Trapping Moves [Gen 1]', () => {
 			if (!battle.p1.active[0].volatiles['partiallytrapped']) break;
 			battle.makeChoices();
 		}
-		assert.false(battle.log.some(line => line.includes('Desync Clause Mod activated!')));
+		assert.false.log(battle, 'Desync Clause Mod activated!');
 		// check if that target is freed and the trapper can choose other moves
 		assert(!battle.p1.active[0].volatiles['partiallytrapped']);
 		assert.equal(battle.p2.activeRequest.active[0].moves.length, 1);
@@ -382,9 +382,9 @@ describe('Partial Trapping Moves [Gen 1]', () => {
 			{ species: 'alakazam', moves: ['metronome'] },
 		]]);
 		battle.makeChoices(); // trap with Metronome
-		assert(battle.log.slice(-15).some(line => line === '|move|p2a: Alakazam|Wrap|p1a: Dragonite|[from] Metronome'));
+		assert(battle.log.slice(-15).some(line => line === '|move|p2a: Alakazam|Wrap|p1a: Dragonite|[from] move: Metronome'));
 		battle.makeChoices('switch 2', 'move wrap');
-		assert.false(battle.log.some(line => line.includes('Desync Clause Mod activated!')));
+		assert.false.log(battle, 'Desync Clause Mod activated!');
 		// default to Metronome
 		assert(battle.log.slice(-15).some(line => line.includes('|move|p2a: Alakazam|Metronome|')));
 		// check if that target is freed and the trapper can choose other moves

@@ -45,7 +45,7 @@ describe('Intimidate', () => {
 		battle.makeChoices('', 'switch 3, pass');
 
 		const activate = '|-ability|p2a: Gyarados|Intimidate|boost';
-		assert.equal(battle.log.filter(m => m === activate).length, 0);
+		assert.false.log(battle, activate);
 		assert.statStage(battle.p1.active[0], 'atk', 0);
 		assert.statStage(battle.p1.active[1], 'atk', 0);
 

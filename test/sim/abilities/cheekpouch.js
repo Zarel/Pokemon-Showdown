@@ -28,6 +28,6 @@ describe(`Cheek Pouch`, () => {
 			{ species: 'pichu', moves: ['glare'] },
 		]]);
 		battle.makeChoices();
-		assert(battle.log.every(line => !line.startsWith('|-heal')));
+		assert.false.log(battle, '|-heal');
 	});
 });

@@ -55,7 +55,7 @@ describe('Two Turn Moves [Gen 1]', () => {
 		assert(aerodactyl.volatiles['disable'].time > 1);
 		assert(aerodactyl.volatiles['twoturnmove']);
 		battle.makeChoices();
-		assert(battle.log.some(line => line.includes('|cant|p1a: Aerodactyl|Disable|Sky Attack')));
+		assert.log(battle, '|cant|p1a: Aerodactyl|Disable|Sky Attack');
 		assert.equal(aerodactyl.moveSlots[0].pp, 8);
 		assert(!aerodactyl.volatiles['twoturnmove']);
 	});
@@ -68,7 +68,7 @@ describe('Two Turn Moves [Gen 1]', () => {
 		]]);
 		const blastoise = battle.p1.active[0];
 		battle.makeChoices();
-		assert(battle.log.some(line => line.includes('|move|p1a: Blastoise|Skull Bash||[from] Metronome|[still]')));
+		assert.log(battle, '|move|p1a: Blastoise|Skull Bash||[from] move: Metronome|[still]');
 		assert.equal(blastoise.moveSlots[0].pp, 16);
 		battle.makeChoices();
 		assert.equal(blastoise.moveSlots[0].pp, 15);
@@ -83,7 +83,7 @@ describe('Two Turn Moves [Gen 1]', () => {
 			{ species: "Pidgeot", moves: ['gust'] },
 		]]);
 		battle.makeChoices();
-		assert(battle.log.some(line => line.includes("Aerodactyl can't be hit")));
+		assert.log(battle, "Aerodactyl can't be hit");
 		assert.fullHP(battle.p1.active[0]);
 		battle.makeChoices();
 		assert.false.fullHP(battle.p1.active[0]);

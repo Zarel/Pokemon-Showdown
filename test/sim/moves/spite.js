@@ -34,8 +34,6 @@ describe('Spite', () => {
 		const gengar = battle.p1.active[0];
 		assert.equal(gengar.getMoveData(Dex.moves.get('shadowball')).pp, 19);
 
-		const log = battle.getDebugLog();
-		const shadowBallIndex = log.indexOf('Shadow Ball');
-		assert.notEqual(shadowBallIndex, -1, 'Shadow Ball should have been revealed when Spite deducted PP.');
+		assert.log(battle, 'Shadow Ball', 'Shadow Ball should have been revealed when Spite deducted PP.');
 	});
 });

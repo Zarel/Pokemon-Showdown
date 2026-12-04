@@ -85,7 +85,7 @@ describe('Prankster', () => {
 			{ species: "Houndoom", ability: 'pressure', moves: ['willowisp'] },
 		]]);
 		battle.makeChoices('move willowisp', 'move willowisp');
-		assert.false(battle.log.some(line => line.includes('hint')), `Prankster should not leak the ability via hint`);
+		assert.false.log(battle, 'hint', `Prankster should not leak the ability via hint`);
 	});
 });
 
