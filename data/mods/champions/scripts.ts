@@ -1,5 +1,3 @@
-const isNotCommanding = (pokemon: Pokemon) => !pokemon.volatiles['commanding'];
-
 export const Scripts: ModdedBattleScriptsData = {
 	gen: 9,
 	init() {
@@ -114,7 +112,7 @@ export const Scripts: ModdedBattleScriptsData = {
 			return pokemon;
 		} else if (move.target === 'adjacentAlly') {
 			if (this.gameType === 'singles') return null;
-			const adjacentAllies = pokemon.adjacentAllies().filter(isNotCommanding);
+			const adjacentAllies = pokemon.adjacentAllies().filter(ally => !ally.volatiles['commanding']);
 			return adjacentAllies.length ? this.sample(adjacentAllies) : null;
 		}
 		if (this.gameType === 'singles') return pokemon.side.foe.active[0];
@@ -123,14 +121,14 @@ export const Scripts: ModdedBattleScriptsData = {
 			if (move.target === 'adjacentFoe' || move.target === 'normal' || move.target === 'randomNormal') {
 				// even if a move can target an ally, auto-resolution will never make it target an ally
 				// i.e. if both your opponents faint before you use Flamethrower, it will fail instead of targeting your ally
-				const adjacentFoes = pokemon.adjacentFoes().filter(isNotCommanding);
+				const adjacentFoes = pokemon.adjacentFoes().filter(foe => !foe.volatiles['commanding']);
 				if (adjacentFoes.length) return this.sample(adjacentFoes);
 				// no valid target at all, return slot directly across for any possible redirection
 				return pokemon.side.foe.active[pokemon.side.foe.active.length - 1 - pokemon.position];
 			}
 		}
 
-		const foes = pokemon.side.foes().filter(isNotCommanding);
+		const foes = pokemon.side.foes().filter(foe => !foe.volatiles['commanding']);
 		return foes.length ? this.sample(foes) : pokemon.side.foe.active[0];
 	},
 	pokemon: {
@@ -156,26 +154,26 @@ export const Scripts: ModdedBattleScriptsData = {
 			case 'allySide':
 			case 'allyTeam':
 				if (!move.target.startsWith('foe')) {
-					targets.push(...this.alliesAndSelf().filter(isNotCommanding));
+					targets.push(...this.alliesAndSelf().filter(ally => !ally.volatiles['commanding']));
 				}
 				if (!move.target.startsWith('ally')) {
-					targets.push(...this.foes(true).filter(isNotCommanding));
+					targets.push(...this.foes(true));
 				}
 				if (targets.length && !targets.includes(target)) {
 					this.battle.retargetLastMove(targets[targets.length - 1]);
 				}
 				break;
 			case 'allAdjacent':
-				targets.push(...this.adjacentAllies().filter(isNotCommanding));
+				targets.push(...this.adjacentAllies().filter(ally => !ally.volatiles['commanding']));
 				// falls through
 			case 'allAdjacentFoes':
-				targets.push(...this.adjacentFoes().filter(isNotCommanding));
+				targets.push(...this.adjacentFoes().filter(foe => !foe.volatiles['commanding']));
 				if (targets.length && !targets.includes(target)) {
 					this.battle.retargetLastMove(targets[targets.length - 1]);
 				}
 				break;
 			case 'allies':
-				targets = this.alliesAndSelf().filter(isNotCommanding);
+				targets = this.alliesAndSelf().filter(ally => !ally.volatiles['commanding']);
 				break;
 			default:
 				const selectedTarget = target;
@@ -211,7 +209,7 @@ export const Scripts: ModdedBattleScriptsData = {
 				pressureTargets = [];
 			}
 			if (move.flags['mustpressure']) {
-				pressureTargets = this.foes().filter(isNotCommanding);
+				pressureTargets = this.foes().filter(foe => !foe.volatiles['commanding']);
 			}
 
 			return { targets, pressureTargets };
