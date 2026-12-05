@@ -75,6 +75,14 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 			}
 		},
 	},
+	drashberry: {
+		inherit: true,
+		isNonstandard: null,
+	},
+	eggantberry: {
+		inherit: true,
+		isNonstandard: null,
+	},
 	enigmaberry: {
 		name: "Enigma Berry",
 		spritenum: 124,
@@ -109,6 +117,10 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 				pokemon.eatItem();
 			}
 		},
+	},
+	ginemaberry: {
+		inherit: true,
+		isNonstandard: null,
 	},
 	hardstone: {
 		inherit: true,
@@ -298,6 +310,10 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 			}
 		},
 	},
+	pumkinberry: {
+		inherit: true,
+		isNonstandard: null,
+	},
 	quickclaw: {
 		inherit: true,
 		onBeforeTurn: undefined, // no inherit
@@ -404,6 +420,10 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 			}
 		},
 	},
+	tougaberry: {
+		inherit: true,
+		isNonstandard: null,
+	},
 	twistedspoon: {
 		inherit: true,
 		onBasePower: undefined, // no inherit
@@ -424,5 +444,9 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 				pokemon.eatItem();
 			}
 		},
+	},
+	yagoberry: {
+		inherit: true,
+		isNonstandard: null,
 	},
 };

@@ -7877,6 +7877,171 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 		isNonstandard: "Future",
 	},
 
+	// Gen 3 e-Reader Berries
+
+	drashberry: {
+		name: "Drash Berry",
+		// spritenum: TODO,
+		isBerry: true,
+		naturalGift: {
+			basePower: 100,
+			type: "Bug",
+		},
+		onUpdate(pokemon) {
+			if (pokemon.status === 'psn' || pokemon.status === 'tox') {
+				pokemon.eatItem();
+			}
+		},
+		onEat(pokemon) {
+			if (pokemon.status === 'psn' || pokemon.status === 'tox') {
+				pokemon.cureStatus();
+			}
+		},
+		onTakeItem() {
+			return this.activeMove?.id === 'knockoff';
+		},
+		num: 208,
+		gen: 3,
+		tags: ["True Past"],
+		isNonstandard: "Past",
+	},
+	eggantberry: {
+		name: "Eggant Berry",
+		// spritenum: TODO,
+		isBerry: true,
+		naturalGift: {
+			basePower: 100,
+			type: "Bug",
+		},
+		onUpdate(pokemon) {
+			if (pokemon.volatiles['attract']) {
+				pokemon.eatItem();
+			}
+		},
+		onEat(pokemon) {
+			if (pokemon.removeVolatile('attract')) {
+				this.add('-end', pokemon, 'move: Attract', '[from] item: Eggant Berry');
+			}
+		},
+		onTakeItem() {
+			return this.activeMove?.id === 'knockoff';
+		},
+		num: 208,
+		gen: 3,
+		tags: ["True Past"],
+		isNonstandard: "Past",
+	},
+	ginemaberry: {
+		name: "Ginema Berry",
+		// spritenum: TODO,
+		isBerry: true,
+		naturalGift: {
+			basePower: 100,
+			type: "Bug",
+		},
+		onUpdate(pokemon) {
+			let stat: BoostID;
+			for (stat in pokemon.boosts) {
+				if (pokemon.boosts[stat] < 0) {
+					pokemon.eatItem();
+					break;
+				}
+			}
+		},
+		onEat(pokemon) {
+			const boosts: SparseBoostsTable = {};
+			let stat: BoostID;
+			for (stat in pokemon.boosts) {
+				if (pokemon.boosts[stat] < 0) boosts[stat] = 0;
+			}
+			pokemon.setBoost(boosts);
+			this.add('-clearnegativeboost', pokemon, '[silent]');
+		},
+		onTakeItem() {
+			return this.activeMove?.id === 'knockoff';
+		},
+		num: 208,
+		gen: 3,
+		tags: ["True Past"],
+		isNonstandard: "Past",
+	},
+	pumkinberry: {
+		name: "Pumkin Berry",
+		// spritenum: TODO,
+		isBerry: true,
+		naturalGift: {
+			basePower: 100,
+			type: "Bug",
+		},
+		onUpdate(pokemon) {
+			if (pokemon.status === 'frz') {
+				pokemon.eatItem();
+			}
+		},
+		onEat(pokemon) {
+			if (pokemon.status === 'frz') {
+				pokemon.cureStatus();
+			}
+		},
+		onTakeItem() {
+			return this.activeMove?.id === 'knockoff';
+		},
+		num: 208,
+		gen: 3,
+		tags: ["True Past"],
+		isNonstandard: "Past",
+	},
+	tougaberry: {
+		name: "Touga Berry",
+		// spritenum: TODO,
+		isBerry: true,
+		naturalGift: {
+			basePower: 100,
+			type: "Bug",
+		},
+		onUpdate(pokemon) {
+			if (pokemon.volatiles['confusion']) {
+				pokemon.eatItem();
+			}
+		},
+		onEat(pokemon) {
+			pokemon.removeVolatile('confusion');
+		},
+		onTakeItem() {
+			return this.activeMove?.id === 'knockoff';
+		},
+		num: 208,
+		gen: 3,
+		tags: ["True Past"],
+		isNonstandard: "Past",
+	},
+	yagoberry: {
+		name: "Yago Berry",
+		// spritenum: TODO,
+		isBerry: true,
+		naturalGift: {
+			basePower: 100,
+			type: "Bug",
+		},
+		onUpdate(pokemon) {
+			if (pokemon.status === 'brn') {
+				pokemon.eatItem();
+			}
+		},
+		onEat(pokemon) {
+			if (pokemon.status === 'brn') {
+				pokemon.cureStatus();
+			}
+		},
+		onTakeItem() {
+			return this.activeMove?.id === 'knockoff';
+		},
+		num: 208,
+		gen: 3,
+		tags: ["True Past"],
+		isNonstandard: "Past",
+	},
+
 	// Gen 2 items
 
 	berry: {
