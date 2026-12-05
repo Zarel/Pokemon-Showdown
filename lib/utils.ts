@@ -188,11 +188,12 @@ export function compare(a: Comparable, b: Comparable): number {
 		return (a ? 1 : 2) - (b ? 1 : 2);
 	}
 	if (Array.isArray(a)) {
-		for (let i = 0; i < a.length; i++) {
-			const comparison = compare(a[i], (b as Comparable[])[i]);
+		const bArray = b as Comparable[];
+		for (let i = 0; i < Math.min(a.length, bArray.length); i++) {
+			const comparison = compare(a[i], bArray[i]);
 			if (comparison) return comparison;
 		}
-		return 0;
+		return a.length - bArray.length;
 	}
 	if ('reverse' in a) {
 		return compare((b as { reverse: string }).reverse, a.reverse);
