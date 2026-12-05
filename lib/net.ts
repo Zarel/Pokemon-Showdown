@@ -148,7 +148,7 @@ export class NetStream extends Streams.ReadWriteStream {
 		let out = '';
 		for (const key in data) {
 			if (out) out += `&`;
-			out += `${key}=${encodeURIComponent(`${data[key]}`)}`;
+			out += `${encodeURIComponent(key)}=${encodeURIComponent(`${data[key]}`)}`;
 		}
 		return out;
 	}
