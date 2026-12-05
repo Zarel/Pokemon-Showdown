@@ -81,8 +81,8 @@ export class RandomPlayerAI extends BattlePlayer {
 				canDynamax = canDynamax && !!active.canDynamax;
 				canTerastallize = canTerastallize && !!active.canTerastallize;
 
-				// Determine whether we should change form if we do end up switching
-				const change = (canMegaEvo || canUltraBurst || canDynamax) && this.prng.random() < this.mega;
+				// Determine whether we should change form if we choose a move
+				const change = (canMegaEvo || canUltraBurst || canDynamax || canTerastallize) && this.prng.random() < this.mega;
 				// If we've already dynamaxed or if we're planning on potentially dynamaxing
 				// we need to use the maxMoves instead of our regular moves
 
