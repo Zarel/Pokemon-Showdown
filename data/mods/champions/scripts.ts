@@ -132,6 +132,7 @@ export const Scripts: ModdedBattleScriptsData = {
 		return foes.length ? this.sample(foes) : pokemon.side.foe.active[0];
 	},
 	pokemon: {
+		// Exclude commanding Pokemon before spread damage is calculated
 		getSmartTargets(target: Pokemon, move: ActiveMove) {
 			const target2 = target.adjacentAllies()[0];
 			if (!target2 || target2 === this || !target2.hp || target2.volatiles['commanding']) {
