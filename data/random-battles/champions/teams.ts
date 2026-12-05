@@ -255,7 +255,7 @@ export class RandomChampionsTeams extends RandomTeams {
 			const doublesIncompatiblePairs = [
 				// In order of decreasing generalizability
 				[SPEED_CONTROL, SPEED_CONTROL],
-				[SETUP, ['fakeout', 'helpinghand']],
+				[SETUP, 'helpinghand'],
 				[RECOVERY_MOVES, ['healpulse', 'lifedew']],
 				['healpulse', 'lifedew'],
 				['coaching', 'helpinghand'],
@@ -274,7 +274,7 @@ export class RandomChampionsTeams extends RandomTeams {
 			[statusMoves, ['healingwish', 'switcheroo', 'trick']],
 			[SETUP, PIVOT_MOVES],
 			[SETUP, HAZARDS],
-			[SETUP, ['defog', 'haze', 'toxic']],
+			[SETUP, ['defog', 'fakeout', 'haze', 'toxic']],
 			[PHYSICAL_SETUP, PHYSICAL_SETUP],
 			[SPEED_SETUP, ['aquajet', 'quickattack']],
 			['curse', ['irondefense', 'rapidspin']],

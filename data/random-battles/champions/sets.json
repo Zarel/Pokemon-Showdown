@@ -1539,17 +1539,7 @@
         "sets": [
             {
                 "role": "Fast Attacker",
-                "movepool": ["Close Combat", "Facade", "Knock Off", "Quick Attack", "Swords Dance"],
-                "abilities": ["Toxic Boost"]
-            },
-            {
-                "role": "Wallbreaker",
-                "movepool": ["Close Combat", "Facade", "Fake Out", "Knock Off"],
-                "abilities": ["Toxic Boost"]
-            },
-            {
-                "role": "Wallbreaker",
-                "movepool": ["Facade", "Fake Out", "Knock Off", "Quick Attack"],
+                "movepool": ["Close Combat", "Facade", "Fake Out", "Knock Off", "Quick Attack", "Swords Dance"],
                 "abilities": ["Toxic Boost"]
             }
         ]
