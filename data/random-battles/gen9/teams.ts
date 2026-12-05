@@ -1476,6 +1476,7 @@ export class RandomTeams {
 	}
 
 	getForme(species: Species): string {
+		if (species.baseSpecies === 'Tatsugiri') return 'Tatsugiri' + this.sample(['', '-Droopy', '-Stretchy']);
 		if (typeof species.battleOnly === 'string') {
 			// Only change the forme. The species has custom moves, and may have different typing and requirements.
 			return species.battleOnly;
@@ -1489,9 +1490,7 @@ export class RandomTeams {
 		}
 		if (species.baseSpecies === 'Basculin') return 'Basculin' + this.sample(['', '-Blue-Striped']);
 		if (species.baseSpecies === 'Magearna') return 'Magearna' + this.sample(['', '-Original']);
-		if (
-			species.baseSpecies === 'Squawkabilly' &&
-			(this.format.mod.startsWith('champions') || this.format.gameType !== 'singles')) {
+		if (species.baseSpecies === 'Squawkabilly' && this.format.gameType !== 'singles') {
 			return 'Squawkabilly' + this.sample(['', '-Blue', '-White', '-Yellow']);
 		}
 		if (species.baseSpecies === 'Keldeo' && this.gen <= 7) return 'Keldeo' + this.sample(['', '-Resolute']);
