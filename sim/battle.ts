@@ -1039,7 +1039,7 @@ export class Battle {
 		// during the SwitchIn event instead of running the Start event during switch-ins
 		if (target instanceof Pokemon && callbackName === 'onSwitchIn') {
 			if (callback === undefined && !(effect as any).onAnySwitchIn && (
-				['Ability', 'Item'].includes(effect.effectType) ||
+				['Ability', 'Item', 'Species'].includes(effect.effectType) ||
 				(effect.effectType === 'Status' && ['ability', 'item'].includes(effect.id.split(':')[0]))
 			)) {
 				callback = (effect as any).onStart;
@@ -1152,7 +1152,7 @@ export class Battle {
 				effect: item, callback, state: pokemon.itemState, end: pokemon.clearItem, effectHolder: pokemon,
 			}, callbackName));
 		}
-		const species = pokemon.baseSpecies;
+		const species = this.gen >= 5 ? pokemon.baseSpecies : pokemon.species;
 		callback = this.getCallback(pokemon, species, callbackName);
 		if (callback !== undefined) {
 			handlers.push(this.resolvePriority({
