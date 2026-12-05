@@ -5,6 +5,18 @@
 export const Scripts: ModdedBattleScriptsData = {
 	inherit: 'gen3',
 	gen: 2,
+	init() {
+		let newCategory = '';
+		for (const i in this.data.Moves) {
+			if (!this.data.Moves[i]) console.log(i);
+			if (this.data.Moves[i].category === 'Status') continue;
+			const type = this.data.Moves[i].type;
+			newCategory = this.modData('TypeChart', this.toID(type)).num >= 20 ? 'Special' : 'Physical';
+			if (newCategory !== this.data.Moves[i].category) {
+				this.modData('Moves', i).category = newCategory;
+			}
+		}
+	},
 	pokemon: {
 		inherit: true,
 		getStat(statName, unboosted, unmodified, fastReturn) {
@@ -619,17 +631,13 @@ export const Scripts: ModdedBattleScriptsData = {
 			}
 
 			if (move.id === 'present') {
-				const typeIndexes: { [k: string]: number } = {
-					Normal: 0, Fighting: 1, Flying: 2, Poison: 3, Ground: 4, Rock: 5, Bug: 7, Ghost: 8, Steel: 9,
-					Fire: 20, Water: 21, Grass: 22, Electric: 23, Psychic: 24, Ice: 25, Dragon: 26, Dark: 27,
+				const getIndex = (p: Pokemon) => {
+					const t = p.getTypes().slice(0, 2).slice(-1)[0];
+					return this.dex.types.get(t).num;
 				};
 				attack = 10;
-
-				const attackerLastType = attacker.getTypes().slice(-1)[0];
-				const defenderLastType = defender.getTypes().slice(-1)[0];
-
-				defense = typeIndexes[attackerLastType] || 1;
-				level = typeIndexes[defenderLastType] || 1;
+				defense = getIndex(attacker);
+				level = getIndex(defender);
 				this.battle.hint("Gen 2 Present has a glitched damage calculation using the secondary types of the Pokemon for the Attacker's Level and Defender's Defense.", true);
 			}
 

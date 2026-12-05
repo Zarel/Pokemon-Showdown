@@ -18,6 +18,10 @@ export const Scripts: ModdedBattleScriptsData = {
 	init() {
 		for (const i in this.data.Pokedex) {
 			const poke = this.modData('Pokedex', i);
+			// preserve Modern Gen 1
+			if (poke.num >= 0 && poke.num <= 151 && !poke.forme) {
+				poke.baseStats = { ...poke.baseStats, spd: poke.baseStats.spa };
+			}
 			poke.gender = 'N';
 			poke.eggGroups = null;
 		}
