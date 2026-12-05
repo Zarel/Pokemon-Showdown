@@ -531,7 +531,11 @@ export class BattleTextStream extends Streams.ReadWriteStream {
 		}
 	}
 
-	override _writeEnd() {
+	override async _writeEnd() {
+		if (this.currentMessage) {
+			await this.battleStream.write(this.currentMessage);
+			this.currentMessage = '';
+		}
 		return this.battleStream.writeEnd();
 	}
 }
