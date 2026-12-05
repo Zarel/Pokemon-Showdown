@@ -1724,9 +1724,9 @@ export class Battle {
 				}
 				this.runEvent('DisableMove', pokemon);
 				for (const moveSlot of pokemon.moveSlots) {
-					const activeMove = this.dex.getActiveMove(moveSlot.id);
-					this.singleEvent('DisableMove', activeMove, null, pokemon);
-					if (activeMove.flags['cantusetwice'] && pokemon.lastMove?.id === moveSlot.id) {
+					const move = this.dex.moves.get(moveSlot.id);
+					this.singleEvent('DisableMove', move as ActiveMove, null, pokemon);
+					if (move.flags['cantusetwice'] && pokemon.lastMove?.id === moveSlot.id) {
 						pokemon.disableMove(pokemon.lastMove.id);
 					}
 				}
