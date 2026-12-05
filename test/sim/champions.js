@@ -60,6 +60,58 @@ describe('Champions abilities', () => {
 			assert.fullHP(tatsugiri);
 			assert.equal(dondozo.timesAttacked, 3);
 		});
+
+		it(`should make Dondozo's attacks fail when targeting its own Tatsugiri`, () => {
+			battle = createChampionsBattle({ gameType: 'doubles' }, [[
+				{ species: 'Dondozo', moves: ['wavecrash'] },
+				{ species: 'Tatsugiri', ability: 'commander', moves: ['sleeptalk'] },
+			], [
+				{ species: 'Wobbuffet', moves: ['sleeptalk'] },
+				{ species: 'Wynaut', moves: ['sleeptalk'] },
+			]]);
+			const tatsugiri = battle.p1.active[1];
+			assert(tatsugiri.volatiles['commanding']);
+			battle.makeChoices('move wavecrash -2, pass', 'auto');
+
+			assert.log(battle, '|-fail|p1a: Dondozo');
+			assert.false.log(battle, '|-miss|p1a: Dondozo');
+			assert.fullHP(tatsugiri);
+		});
+
+		it(`should make Dondozo take full damage from spread moves while Tatsugiri is commanding`, () => {
+			battle = createChampionsBattle({ gameType: 'doubles' }, [[
+				{ species: 'Clefable', moves: ['dazzlinggleam'] },
+				{ species: 'Wynaut', moves: ['sleeptalk'] },
+			], [
+				{ species: 'Tatsugiri', ability: 'commander', moves: ['sleeptalk'] },
+				{ species: 'Dondozo', ability: 'shellarmor', moves: ['sleeptalk'] },
+			]]);
+			const [tatsugiri, dondozo] = battle.p2.active;
+			assert(tatsugiri.volatiles['commanding']);
+			battle.makeChoices();
+
+			assert.fullHP(tatsugiri);
+			assert.bounded(dondozo.maxhp - dondozo.hp, [31, 37]);
+		});
+
+		it(`should let Dondozo deal full damage with spread moves against a lone foe while Tatsugiri is commanding`, () => {
+			battle = createChampionsBattle({ gameType: 'doubles' }, [[
+				{ species: 'Dondozo', moves: ['surf'] },
+				{ species: 'Tatsugiri', ability: 'commander', moves: ['sleeptalk'] },
+			], [
+				{ species: 'Wobbuffet', ability: 'shellarmor', moves: ['sleeptalk'] },
+				{ species: 'Wynaut', moves: ['sleeptalk'] },
+			]]);
+			const tatsugiri = battle.p1.active[1];
+			const [wobbuffet, wynaut] = battle.p2.active;
+			wynaut.faint();
+			battle.resolveFaints();
+			assert(tatsugiri.volatiles['commanding']);
+			battle.makeChoices();
+
+			assert.fullHP(tatsugiri);
+			assert.bounded(wobbuffet.maxhp - wobbuffet.hp, [111, 132]);
+		});
 	});
 
 	describe('Emergency Exit', () => {
