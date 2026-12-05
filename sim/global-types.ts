@@ -310,7 +310,7 @@ interface ModdedBattlePokemon {
 	) => boolean;
 	hasType?: (this: Pokemon, type: string | string[]) => boolean;
 	getAbility?: (this: Pokemon) => Ability;
-	getActionSpeed?: (this: Pokemon) => number;
+	getActionSpeed?: (this: Pokemon, checkQuickClaw?: boolean) => number;
 	getItem?: (this: Pokemon) => Item;
 	getMoveRequestData?: (this: Pokemon) => {
 		moves: { move: string, id: ID, target?: string, disabled?: boolean }[],

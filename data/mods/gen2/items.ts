@@ -323,4 +323,10 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		inherit: true,
 		isNonstandard: null,
 	},
+	quickclaw: {
+		inherit: true,
+		onFractionalPriority() {
+			if (this.quickClawRoll) return 0.1;
+		},
+	},
 };

@@ -95,4 +95,32 @@ describe('Weather damage calculation', () => {
 			'ability: Solar Power',
 		]);
 	});
+
+	describe('[Gen 4]', () => {
+		it(`should use Quick Claw to order weather damage`, () => {
+			battle = common.gen(4).createBattle({ forceRandomChance: true }, [[
+				{ species: 'Snorlax', item: 'quickclaw', moves: ['sandstorm'] },
+			], [
+				{ species: 'Mew', moves: ['splash'] },
+			]]);
+			battle.makeChoices();
+			assert.logOrder(battle, [
+				'|-damage|p1a: Snorlax|',
+				'|-damage|p2a: Mew|',
+			]);
+		});
+
+		it(`should damage a Pokemon with Stall before a Lagging Tail holder in weather`, () => {
+			battle = common.gen(4).createBattle([[
+				{ species: 'Snorlax', item: 'laggingtail', moves: ['sandstorm'] },
+			], [
+				{ species: 'Sableye', ability: 'stall', moves: ['splash'] },
+			]]);
+			battle.makeChoices();
+			assert.logOrder(battle, [
+				'|-damage|p2a: Sableye|',
+				'|-damage|p1a: Snorlax|',
+			]);
+		});
+	});
 });

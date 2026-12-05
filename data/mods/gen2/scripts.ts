@@ -7,6 +7,15 @@ export const Scripts: ModdedBattleScriptsData = {
 	gen: 2,
 	pokemon: {
 		inherit: true,
+		getActionSpeed(checkQuickClaw = true) {
+			let speed = this.getStat('spe', false, false);
+			const trickRoomCheck = this.battle.ruleTable.has('twisteddimensionmod') ?
+				!this.battle.field.getPseudoWeather('trickroom') : this.battle.field.getPseudoWeather('trickroom');
+			if (trickRoomCheck) {
+				speed = -speed;
+			}
+			return speed;
+		},
 		getStat(statName, unboosted, unmodified, fastReturn) {
 			// @ts-expect-error type checking prevents 'hp' from being passed, but we're paranoid
 			if (statName === 'hp') throw new Error("Please read `maxhp` directly");
