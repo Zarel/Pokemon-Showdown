@@ -238,6 +238,11 @@ interface ModdedBattleActions {
 		this: BattleActions, targets: SpreadMoveTargets, pokemon: Pokemon, move: ActiveMove,
 		moveData?: ActiveMove, isSecondary?: boolean, isSelf?: boolean
 	) => [SpreadMoveDamage, SpreadMoveTargets];
+	spreadMoveHitSteps?: (
+		this: BattleActions, targets: Pokemon[], pokemon: Pokemon, move: ActiveMove,
+		moveSteps: ((targets: Pokemon[], pokemon: Pokemon, move: ActiveMove)
+		=> (number | boolean | "" | undefined)[] | undefined)[],
+	) => boolean;
 	switchIn?: (
 		this: BattleActions, pokemon: Pokemon, pos: number, sourceEffect: Effect | null, isDrag?: boolean
 	) => boolean;
