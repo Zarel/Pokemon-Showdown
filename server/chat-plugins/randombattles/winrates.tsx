@@ -97,7 +97,7 @@ export function getSpeciesName(set: PokemonSet, format: Format) {
 		return 'Dudunsparce';
 	} else if (species === "Maushold-Four") {
 		return 'Maushold';
-	} else if (species === "Greninja-Bond") {
+	} else if (species === "Greninja-Bond" && item.name !== "Greninjite") {
 		return 'Greninja';
 	} else if (species === "Keldeo-Resolute") {
 		return 'Keldeo';
@@ -109,7 +109,7 @@ export function getSpeciesName(set: PokemonSet, format: Format) {
 		return 'Sinistcha';
 	} else if (species.startsWith("Squawkabilly-")) {
 		if (species === "Squawkabilly-Blue") return "Squawkabilly";
-		return format.id === 'gen9randombattle' ? "Squawkabilly-Yellow" : "Squawkabilly";
+		return format.gameType === 'singles' ? "Squawkabilly-Yellow" : "Squawkabilly";
 	} else if (species.startsWith("Basculin-")) {
 		return "Basculin";
 	} else if (species.startsWith("Sawsbuck-")) {
@@ -124,8 +124,8 @@ export function getSpeciesName(set: PokemonSet, format: Format) {
 		return "Minior";
 	} else if (species.startsWith("Toxtricity-")) {
 		return 'Toxtricity';
-	} else if (species.startsWith("Tatsugiri-")) {
-		return 'Tatsugiri';
+	} else if (species.startsWith("Tatsugiri")) {
+		return item.name === 'Tatsugirinite' ? 'Tatsugiri-Curly-Mega' : 'Tatsugiri';
 	} else if (species.startsWith("Alcremie-")) {
 		return 'Alcremie';
 	} else if (species === "Zacian" && item.name === "Rusted Sword") {
